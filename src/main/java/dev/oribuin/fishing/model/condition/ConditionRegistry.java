@@ -17,6 +17,7 @@ import dev.oribuin.fishing.model.condition.impl.TimeCondition;
 import dev.oribuin.fishing.model.condition.impl.WeatherCondition;
 import dev.oribuin.fishing.model.condition.impl.WorldCondition;
 import dev.oribuin.fishing.model.fish.Fish;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -85,7 +86,7 @@ public class ConditionRegistry {
      *
      * @return Results in true if the player can catch the fish
      */
-    public static boolean check(Fish fish, FishEventWrapper wrapper) {
+    public static boolean check(@NotNull Fish fish, @NotNull FishEventWrapper wrapper) {
         for (CatchCondition condition : fish.getConditions()) {
             if (!condition.shouldRun(fish)) {
                 continue; // Don't run the condition they don't have 

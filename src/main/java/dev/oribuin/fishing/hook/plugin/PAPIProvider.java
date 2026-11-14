@@ -39,7 +39,6 @@ public class PAPIProvider extends PlaceholderExpansion {
      *
      * @param player The player who's requested
      * @param params The fishing parameters
-     *
      * @return The returning placeholders
      */
     @Override
@@ -70,7 +69,6 @@ public class PAPIProvider extends PlaceholderExpansion {
      *
      * @param player The player to apply the PlaceholderAPI to.
      * @param text   The text to apply the PlaceholderAPI to.
-     *
      * @return The text with the PlaceholderAPI applied.
      */
     public static String apply(@Nullable OfflinePlayer player, String text) {
@@ -85,7 +83,6 @@ public class PAPIProvider extends PlaceholderExpansion {
      * @param first  The first player to apply the PlaceholderAPI to.
      * @param second The second player to apply the PlaceholderAPI to.
      * @param text   The text to apply the PlaceholderAPI to.
-     *
      * @return The text with the PlaceholderAPI applied.
      */
     public static String applyRelational(@Nullable Player first, Player second, String text) {

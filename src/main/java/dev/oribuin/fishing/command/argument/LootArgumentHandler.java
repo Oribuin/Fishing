@@ -30,7 +30,8 @@ public class LootArgumentHandler implements ArgumentParser<CommandSender, FishLo
         String input = commandInput.peekString();
         FishLoot loot = LootRegistry.REGISTRY.get(input);
         commandInput.readString();
-        if (input.isEmpty() || loot == null) return ArgumentParseResult.failure(new AugmentParserException(input, commandContext));
+        if (input.isEmpty() || loot == null)
+            return ArgumentParseResult.failure(new AugmentParserException(input, commandContext));
 
         return ArgumentParseResult.success(loot);
     }

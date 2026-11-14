@@ -21,7 +21,6 @@ import java.util.Base64;
 import java.util.UUID;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal", "UnstableApiUsage" })
 public final class TextureItemType extends ConstructComponent<ResolvableProfile> {
 
     private transient Placeholders placeholders;
@@ -86,7 +85,6 @@ public final class TextureItemType extends ConstructComponent<ResolvableProfile>
      * Create a {@link ResolvableProfile} from a base64 texture
      *
      * @param provided The base64 texture link
-     *
      * @return The {@link ResolvableProfile} if available, empty otherwise
      */
     @SuppressWarnings("deprecation")
@@ -112,7 +110,6 @@ public final class TextureItemType extends ConstructComponent<ResolvableProfile>
      * Create a {@link ResolvableProfile} from a head database id
      *
      * @param headId The head database id
-     *
      * @return The {@link ResolvableProfile} if available, empty otherwise
      */
     private ResolvableProfile fromHdb(String headId) {

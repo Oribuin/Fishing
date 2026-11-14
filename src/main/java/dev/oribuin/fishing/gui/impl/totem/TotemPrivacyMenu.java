@@ -4,8 +4,8 @@ import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.gui.GuiConfig;
 import dev.oribuin.fishing.gui.MenuItem;
 import dev.oribuin.fishing.gui.PluginMenu;
-import dev.oribuin.fishing.model.totem.Totem;
 import dev.oribuin.fishing.model.fisher.Fisher;
+import dev.oribuin.fishing.model.totem.Totem;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
 import dev.triumphteam.gui.guis.Gui;
@@ -48,7 +48,6 @@ public class TotemPrivacyMenu extends PluginMenu<Gui, TotemPrivacyMenu.Config> {
     }
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
     public static class Config extends GuiConfig {
         // TODO: Totem Privacy
 

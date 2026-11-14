@@ -5,7 +5,6 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 public class DatabaseSettings {
 
     public static DatabaseSettings get() {

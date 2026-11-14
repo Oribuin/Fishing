@@ -8,7 +8,6 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import static io.papermc.paper.datacomponent.DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal", "UnstableApiUsage" })
 public final class GlowingItemType extends ConstructComponent<Boolean> {
 
     /**

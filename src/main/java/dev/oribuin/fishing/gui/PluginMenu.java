@@ -20,7 +20,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 public abstract class PluginMenu<T extends BaseGui, Z extends GuiConfig> {
 
     public static final ItemConstruct BORDER = ItemConstruct.of(Material.BLACK_STAINED_GLASS_PANE)
@@ -33,7 +32,8 @@ public abstract class PluginMenu<T extends BaseGui, Z extends GuiConfig> {
     protected T gui;
     protected Z config;
 
-    protected final transient GuiAction<InventoryClickEvent> EMPTY = event -> {};
+    protected final transient GuiAction<InventoryClickEvent> EMPTY = event -> {
+    };
     protected final transient GuiAction<InventoryClickEvent> CANCELLED = event -> {
         event.setCancelled(true);
         event.setResult(Event.Result.DENY);
@@ -91,7 +91,6 @@ public abstract class PluginMenu<T extends BaseGui, Z extends GuiConfig> {
      * Convert a slot to the required rows
      *
      * @param slot The slot
-     *
      * @return The rows
      */
     public static int slotToRows(int slot) {

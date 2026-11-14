@@ -9,10 +9,10 @@ import org.bukkit.event.player.PlayerEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class FishGutEvent extends PlayerEvent implements Cancellable {
 
@@ -31,16 +31,17 @@ public class FishGutEvent extends PlayerEvent implements Cancellable {
         this.augments = augments;
         this.gutted = gutted;
         this.baseEntropy = this.gutted.stream()
+                .filter(Objects::nonNull)
                 .mapToInt(value -> value.tier().getGutEntropy() * value.amount())
                 .sum();
         this.entropy = this.baseEntropy;
     }
 
-    public @NonNull Map<String, Augment> getAugments() {
+    public @NotNull Map<String, Augment> getAugments() {
         return augments;
     }
 
-    public @NonNull List<ProcessedFish> getGutted() {
+    public @NotNull List<ProcessedFish> getGutted() {
         return gutted;
     }
 

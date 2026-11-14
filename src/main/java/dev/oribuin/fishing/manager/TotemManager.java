@@ -37,8 +37,6 @@ public class TotemManager implements Manager {
         this.syncTicker = null;
         this.lastTick = System.currentTimeMillis();
 
-        TotemUpgradeRegistry.register();
-
         // Check active chunks
         this.plugin.getDataManager().loadTotems().thenAccept(this.totems::putAll);
     }

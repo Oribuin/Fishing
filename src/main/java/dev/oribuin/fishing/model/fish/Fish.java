@@ -120,14 +120,14 @@ public class Fish {
     @Override
     public String toString() {
         return "Fish{" +
-               "name='" + name + '\'' +
-               ", displayName='" + displayName + '\'' +
-               ", description=" + description +
-               ", conditions=" + conditions +
-               ", construct=" + construct +
-               ", itemStack=" + itemStack +
-               ", tier='" + tier + '\'' +
-               '}';
+                "name='" + name + '\'' +
+                ", displayName='" + displayName + '\'' +
+                ", description=" + description +
+                ", conditions=" + conditions +
+                ", construct=" + construct +
+                ", itemStack=" + itemStack +
+                ", tier='" + tier + '\'' +
+                '}';
     }
 
     public String getName() {

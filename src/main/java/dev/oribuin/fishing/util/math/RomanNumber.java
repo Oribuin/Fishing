@@ -3,7 +3,7 @@ package dev.oribuin.fishing.util.math;
 import java.util.TreeMap;
 
 /**
- * Thank you stack overflow, https://stackoverflow.com/questions/12967896/converting-integers-to-roman-numerals-java
+ * Thank you stack overflow, <a href="https://stackoverflow.com/questions/12967896/converting-integers-to-roman-numerals-java">...</a>
  */
 public class RomanNumber {
 
@@ -27,7 +27,6 @@ public class RomanNumber {
      * Convert an integer to a roman numeral string
      *
      * @param number The number to convert
-     *
      * @return The roman numeral string
      */
     public static String toRoman(int number) {

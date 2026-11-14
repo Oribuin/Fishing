@@ -10,7 +10,6 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import static io.papermc.paper.datacomponent.DataComponentTypes.ITEM_MODEL;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal", "UnstableApiUsage" })
 public final class ModelItemType extends ConstructComponent<NamespacedKey> {
 
     private String value;

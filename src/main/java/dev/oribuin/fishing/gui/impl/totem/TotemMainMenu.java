@@ -11,9 +11,9 @@ import dev.oribuin.fishing.gui.GuiTickable;
 import dev.oribuin.fishing.gui.MenuItem;
 import dev.oribuin.fishing.gui.PluginMenu;
 import dev.oribuin.fishing.listener.TextInputHandler;
+import dev.oribuin.fishing.model.fisher.Fisher;
 import dev.oribuin.fishing.model.totem.Totem;
 import dev.oribuin.fishing.scheduler.PluginScheduler;
-import dev.oribuin.fishing.model.fisher.Fisher;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
 import dev.triumphteam.gui.guis.Gui;
@@ -73,10 +73,6 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
             }, failure);
         });
 
-        //        this.config.getTotemBag().place(this.gui, placeholders, event -> {
-        //            TotemBagMenu bagMenu = new TotemBagMenu(plugin, this.totemSupplier);
-        //            bagMenu.open((Player) event.getWhoClicked());
-        //        });
         this.config.getTotemUpgrades().place(this.gui, placeholders, event -> {
             TotemUpgradeMenu upgradeMenu = new TotemUpgradeMenu(plugin, this.totemSupplier);
             upgradeMenu.open((Player) event.getWhoClicked());
@@ -193,7 +189,7 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
     }
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+    @SuppressWarnings({"FieldMayBeFinal"})
     public static class Config extends GuiConfig {
         // TODO: Totem Privacy
 
@@ -209,13 +205,6 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
                 )
                 .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
                 .asMenuItem(20);
-
-        //        private MenuItem totemBag = ItemConstruct.of(Material.PAPER)
-        //                .setName("<white>[<#94bc80><bold>Totem Bag</bold><white>]")
-        //                .setLore("<gray>View & Withdraw items from the totem bag")
-        //                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
-        //                .setProperty(ConstructType.MODEL, x -> x.setValue("minecraft:green_bundle"))
-        //                .asMenuItem(21);
 
         private MenuItem totemUpgrades = ItemConstruct.of(Material.PAPER)
                 .setName("<white>[<#94bc80><bold>Totem Upgrades</bold><white>]")

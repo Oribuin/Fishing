@@ -1,7 +1,13 @@
 package dev.oribuin.fishing.model.fish;
 
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
-public record ProcessedFish(Fish fish, Tier tier, int amount, ItemStack stack) {
+public record ProcessedFish(
+        @NotNull Fish fish,
+        @NotNull Tier tier,
+        int amount,
+        @NotNull ItemStack stack
+) {
 
 }

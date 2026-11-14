@@ -23,7 +23,7 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_DISPLAY;
 import static io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_STYLE;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+@SuppressWarnings({"FieldMayBeFinal"})
 public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
 
     public static final Consumer<TooltipItemType> HIDDEN = x -> x.setVisible(false);

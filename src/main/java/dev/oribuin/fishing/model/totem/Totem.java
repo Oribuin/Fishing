@@ -43,6 +43,7 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -316,67 +317,6 @@ public class Totem extends FishEventHandler implements PDCSerializable, AsyncTic
         new TotemActivateEvent(this, player).callEvent();
     }
 
-    //    /**
-    //     * Deposit an itemstack into the totem
-    //     *
-    //     * @param stack The stack to deposit
-    //     */
-    //    @Deprecated
-    //    public void depositBag(@NotNull ItemStack stack) {
-    //        if (this.display == null || this.display.isDead()) return;
-    //
-    //        int left = stack.getAmount();
-    //        for (int i = 0; i < this.bagCapacity; i++) {
-    //            if (left <= 0) break;
-    //
-    //            // Slot is empty, put the itemstack
-    //            ItemStack current = this.bag.get(i);
-    //            if (current == null || current.getType().isAir()) {
-    //                this.bag.put(i, stack);
-    //                stack.setAmount(0);
-    //                break;
-    //            }
-    //
-    //            // Check additional slots
-    //            if (current.getAmount() == current.getMaxStackSize()) continue; // Is the current item already at max capacity
-    //            if (current.getType() != stack.getType()) continue; // Are the items the same type
-    //            if (!current.isSimilar(stack)) continue; // Do the items match
-    //
-    //            int combined = stack.getAmount() + current.getAmount();
-    //            if (combined > stack.getMaxStackSize()) {
-    //                current.setAmount(stack.getMaxStackSize());
-    //                left = combined - stack.getMaxStackSize();
-    //            } else {
-    //                current.setAmount(combined);
-    //                left -= current.getAmount();
-    //            }
-    //
-    //            this.bag.put(i, current);
-    //        }
-    //
-    //        stack.setAmount(left);
-    //        this.writeContainer(this.getDisplay().getPersistentDataContainer());
-    //    }
-
-    //    /**
-    //     * Withdraw an itemstack from the totem's bag
-    //     *
-    //     * @param slot The stack to withdraw
-    //     *
-    //     * @return The resulting itemstack
-    //     */
-    //    @Deprecated
-    //    @Nullable
-    //    private ItemStack withdrawBag(int slot) {
-    //        if (this.display == null || this.display.isDead()) return null;
-    //
-    //        ItemStack current = this.bag.get(slot);
-    //        if (current == null || current.getType().isAir()) return null; // Are the items the same type
-    //        ItemStack result = this.bag.remove(slot);
-    //        this.writeContainer(this.getDisplay().getPersistentDataContainer());
-    //        return result;
-    //    }
-
     /**
      * The functionality provided when a player is first starting to catch a fish, Use this to determine how many fish should be generated.
      * <p>
@@ -385,7 +325,7 @@ public class Totem extends FishEventHandler implements PDCSerializable, AsyncTic
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onInitialCatch(InitialFishCatchEvent event) {
+    public void onInitialCatch(@NonNull InitialFishCatchEvent event) {
         Location hook = event.getHook().getLocation().clone().add(0, 1, 0);
         Location position = this.position.clone().add(0, 1, 0);
         int distance = (int) hook.distance(position);
@@ -420,7 +360,7 @@ public class Totem extends FishEventHandler implements PDCSerializable, AsyncTic
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onFishCatch(FishCatchEvent event) {
+    public void onFishCatch(@NonNull FishCatchEvent event) {
 
         // Increase the experience gain by 15%
         double multiplier = TotemConfig.get().getExperienceMultiplier();
@@ -553,7 +493,8 @@ public class Totem extends FishEventHandler implements PDCSerializable, AsyncTic
      *
      * @return The particle builder
      */
-    private ParticleBuilder getDust(Color color) {
+    @NotNull
+    private ParticleBuilder getDust(@NotNull Color color) {
         return new ParticleBuilder(Particle.DUST)
                 .count(1)
                 .speed(0)

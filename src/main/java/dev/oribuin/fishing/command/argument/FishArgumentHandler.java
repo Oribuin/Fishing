@@ -29,7 +29,8 @@ public class FishArgumentHandler implements ArgumentParser<CommandSender, Fish> 
         String input = commandInput.peekString();
         Fish fish = FishingPlugin.get().getTierManager().getFish(input);
         commandInput.readString();
-        if (input.isEmpty() || fish == null) return ArgumentParseResult.failure(new FishParserException(input, commandContext));
+        if (input.isEmpty() || fish == null)
+            return ArgumentParseResult.failure(new FishParserException(input, commandContext));
 
         return ArgumentParseResult.success(fish);
     }

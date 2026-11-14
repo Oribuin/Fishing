@@ -106,7 +106,6 @@ public class KeyRegistry {
      * A utility function to shorten the namespace key
      *
      * @param name The namespace to register
-     *
      * @return The resulting namespace
      */
     @NotNull
@@ -120,11 +119,9 @@ public class KeyRegistry {
      * All statistics will begin with "statistic_" and return Doubles
      *
      * @param name The namespace to register
-     *
      * @return The resulting namespace
-     *
      * @see dev.oribuin.fishing.manager.RodManager#incrementStatistic(ItemStack, PersistentDataKey, double) )
-     * @see dev.oribuin.fishing.manager.RodManager#getStatistic(ItemStack, FishDataType)
+     * @see dev.oribuin.fishing.manager.RodManager#getStatistic(ItemStack, PersistentDataKey) 
      */
     public static PersistentDataKey<Double> registerStat(String name) {
         PersistentDataKey<Double> result = register("statistic_" + name, PersistentDataType.DOUBLE);

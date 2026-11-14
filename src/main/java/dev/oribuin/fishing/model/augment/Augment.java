@@ -80,7 +80,7 @@ public abstract class Augment extends FishEventHandler implements PDCSerializabl
         this.requiredLevel = 1;
         this.level = 1;
         this.description = List.of(description);
-        this.displayLine = "<#93bc80>- <white>" + FishUtils.niceify(name) + " <#93bc80><level_roman>";
+        this.displayLine = "<#93bc80>- <white>" + FishUtils.prettyEnum(name) + " <#93bc80><level_roman>";
         this.permission = "fishing.augment." + name;
         this.conflictsWith = new ArrayList<>();
         this.baseUpgradeCost = 25000; // x + x * (i - 1) * 0.15
@@ -247,7 +247,7 @@ public abstract class Augment extends FishEventHandler implements PDCSerializabl
      *
      * @return The {@link Placeholders} for the augment
      */
-    public Placeholders getPlaceholders() {
+    public @NotNull Placeholders getPlaceholders() {
         return Placeholders.builder()
                 .add("enabled", this.enabled)
                 .add("id", this.name)

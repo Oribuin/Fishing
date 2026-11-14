@@ -1,5 +1,6 @@
 package dev.oribuin.fishing.config.serializer;
 
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.serialize.ScalarSerializer;
 
 import java.lang.reflect.Type;
@@ -18,7 +19,7 @@ public class DurationSerializer extends ScalarSerializer<Duration> {
     }
 
     @Override
-    public Duration deserialize(Type type, Object obj) {
+    public Duration deserialize(@NotNull Type type, Object obj) {
         String value = obj.toString().toLowerCase();
         Matcher matcher = DURATION_PATTERN.matcher(value);
         Duration duration = Duration.ofNanos(0);
@@ -40,7 +41,7 @@ public class DurationSerializer extends ScalarSerializer<Duration> {
     }
 
     @Override
-    public Object serialize(Duration item, Predicate<Class<?>> typeSupported) {
+    public @NotNull Object serialize(Duration item, @NotNull Predicate<Class<?>> typeSupported) {
         return item.toString().substring(2);
     }
 

@@ -9,7 +9,7 @@ import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.util.Map;
@@ -17,7 +17,6 @@ import java.util.Map;
 import static io.papermc.paper.datacomponent.DataComponentTypes.ATTRIBUTE_MODIFIERS;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal", "UnstableApiUsage" })
 public class AttributeItemType extends ConstructComponent<ItemAttributeModifiers> {
 
     private final Map<Attribute, AttributeType> values;
@@ -26,7 +25,7 @@ public class AttributeItemType extends ConstructComponent<ItemAttributeModifiers
         this(null);
     }
 
-    public AttributeItemType(Map<Attribute, AttributeType> values) {
+    public AttributeItemType(@Nullable Map<Attribute, AttributeType> values) {
         this.values = values;
     }
 
@@ -77,12 +76,11 @@ public class AttributeItemType extends ConstructComponent<ItemAttributeModifiers
         stack.unsetData(ATTRIBUTE_MODIFIERS);
     }
 
-    public Map<Attribute, AttributeType> getValues() {
+    public @Nullable Map<Attribute, AttributeType> getValues() {
         return values;
     }
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal" })
     public static class AttributeType {
         private AttributeModifier.Operation operation;
         private double amount;

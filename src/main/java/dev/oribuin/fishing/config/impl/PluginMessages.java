@@ -7,7 +7,6 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 public class PluginMessages {
 
     public static final String PREFIX = "<#94bc80><b>Fish</b> <gray>| <white>";
@@ -73,7 +72,6 @@ public class PluginMessages {
     private TotemMessages totem = new TotemMessages();
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
     public static class TotemMessages {
 
         @Comment("Player has placed a fishing totem")

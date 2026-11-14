@@ -58,7 +58,6 @@ public class LootRegistry {
      *
      * @param identifier   The identifier for the plugin
      * @param placeholders Any placeholders that may need to be applied
-     *
      * @return The itemstack to create
      */
     @Nullable
@@ -73,7 +72,6 @@ public class LootRegistry {
      * Get an itemstack from the plugin
      *
      * @param identifier The identifier for the plugin
-     *
      * @return The itemstack to create
      */
     @Nullable

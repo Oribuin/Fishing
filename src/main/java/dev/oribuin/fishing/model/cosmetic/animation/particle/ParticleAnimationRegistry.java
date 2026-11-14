@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
+@SuppressWarnings("CommentedOutCode")
 public class ParticleAnimationRegistry {
 
     private static final Map<String, Supplier<ParticleAnimation>> REGISTRY = new LinkedHashMap<>();

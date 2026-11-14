@@ -7,6 +7,7 @@ import dev.oribuin.fishing.util.Placeholders;
 import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -33,7 +34,7 @@ public abstract class CatchCondition {
      *
      * @return true if the fish has the condition applied. @see {@link #check(Fish, Player, ItemStack, FishHook)} for the actual condition check
      */
-    public boolean shouldRun(Fish fish) {
+    public boolean shouldRun(@NotNull Fish fish) {
         return this.enabled;
     }
 
@@ -51,7 +52,7 @@ public abstract class CatchCondition {
      *
      * @return Results in true if the player can catch the fish
      */
-    public abstract boolean check(Fish fish, Player player, ItemStack rod, FishHook hook);
+    public abstract boolean check(@NotNull Fish fish, @NotNull Player player, @NotNull ItemStack rod, @NotNull FishHook hook);
 
     /**
      * All the placeholders that can be used in the configuration file for this configurable class

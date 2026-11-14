@@ -2,8 +2,8 @@ package dev.oribuin.fishing.config.serializer;
 
 import dev.oribuin.fishing.util.FishUtils;
 import net.kyori.adventure.text.Component;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.serialize.ScalarSerializer;
-import org.spongepowered.configurate.serialize.SerializationException;
 
 import java.lang.reflect.Type;
 import java.util.function.Predicate;
@@ -17,12 +17,12 @@ public class ComponentSerializer extends ScalarSerializer<Component> {
     }
 
     @Override
-    public Component deserialize(Type type, Object obj) throws SerializationException {
+    public Component deserialize(@NotNull Type type, Object obj) {
         return FishUtils.LEGACY_SERIALIZER.deserialize(obj.toString());
     }
 
     @Override
-    protected Object serialize(Component item, Predicate<Class<?>> typeSupported) {
+    protected @NotNull Object serialize(Component item, @NotNull Predicate<Class<?>> typeSupported) {
         return FishUtils.MINIMESSAGE.serialize(item);
     }
 

@@ -8,6 +8,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.jetbrains.annotations.NotNull;
 
 public class PlayerListeners implements Listener {
 
@@ -23,7 +24,7 @@ public class PlayerListeners implements Listener {
      * @param event The join event
      */
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
-    public void onJoin(PlayerJoinEvent event) {
+    public void onJoin(@NotNull PlayerJoinEvent event) {
         DataManager manager = this.plugin.getDataManager();
         manager.loadUser(event.getPlayer().getUniqueId());
     }
@@ -34,7 +35,7 @@ public class PlayerListeners implements Listener {
      * @param event The quit event
      */
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onQuit(PlayerQuitEvent event) {
+    public void onQuit(@NotNull PlayerQuitEvent event) {
         DataManager manager = this.plugin.getDataManager();
         Fisher fisher = manager.get(event.getPlayer().getUniqueId());
         if (fisher == null) return;
@@ -42,4 +43,6 @@ public class PlayerListeners implements Listener {
         manager.saveUser(fisher); // Clear the user's data.
         manager.getAll().remove(event.getPlayer().getUniqueId()); // Remove the player from the cache
     }
+
+
 }

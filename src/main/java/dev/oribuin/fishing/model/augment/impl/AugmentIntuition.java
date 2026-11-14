@@ -4,6 +4,7 @@ import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -38,24 +39,10 @@ public class AugmentIntuition extends Augment {
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onFishCatch(FishCatchEvent event) {
+    public void onFishCatch(@NonNull FishCatchEvent event) {
         Placeholders plc = Placeholders.of("level", level, "entropy", event.getBaseCatchEntropy());
         double entropy = FishUtils.evaluate(plc.applyString(this.formula));
         event.setCatchEntropy((int) (event.getCatchEntropy() + entropy));
     }
-
-    /**
-     * Information about the augment which will be displayed in top of the augment configuration file
-     *
-     * @return The comments for the augment
-     */
-    //    @Override
-    //    public List<String> comments() {
-    //        return List.of(
-    //                "Augment [Intuition] - Increases the base entropy earned from catching fish.",
-    //                "",
-    //                "formula: The formula to calculate the additional entropy earned per level"
-    //        );
-    //    }
 
 }

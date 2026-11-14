@@ -57,7 +57,6 @@ public class FishGenerateEvent extends PlayerEvent implements Cancellable {
      * Adds an increase to the base chance of the fish
      *
      * @param increase The increase to add to the base chance
-     *
      * @return The new chance
      */
     public double addIncrease(double increase) {

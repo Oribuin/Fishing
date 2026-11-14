@@ -22,7 +22,7 @@ import java.util.Objects;
 import static io.papermc.paper.datacomponent.DataComponentTypes.TOOL;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal", "UnstableApiUsage" })
+@SuppressWarnings({"FieldMayBeFinal", "UnstableApiUsage"})
 public class ToolItemType extends ConstructComponent<Tool> {
 
     private static final Registry<BlockType> REGISTRY = ItemConstruct.getRegistry().getRegistry(RegistryKey.BLOCK);
@@ -97,7 +97,6 @@ public class ToolItemType extends ConstructComponent<Tool> {
      * Convert a Tool object to a ToolStack object to be used in the game
      *
      * @param tool The Tool object to convert
-     *
      * @return The ToolStack object
      */
     public static ToolItemType from(Tool tool) {
@@ -113,7 +112,6 @@ public class ToolItemType extends ConstructComponent<Tool> {
      * Get a block type from the list of blocks that the tool can break
      *
      * @param block The block to get the type of
-     *
      * @return The block type
      */
     private static BlockType getType(String block) {
@@ -173,7 +171,6 @@ public class ToolItemType extends ConstructComponent<Tool> {
          * Convert a Tool.Rule object to a ToolRule object
          *
          * @param rule The Tool.Rule object to convert
-         *
          * @return The ToolRule object
          */
         public static ToolRule from(Tool.Rule rule) {

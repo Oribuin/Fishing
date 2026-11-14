@@ -28,7 +28,6 @@ public enum DefinedTime {
      * Make sure the world time is within the bounds of the time
      *
      * @param world The world to check the time of
-     *
      * @return If the time is within the bounds
      */
     public boolean matches(World world) {
@@ -42,7 +41,6 @@ public enum DefinedTime {
      * Make sure the hour is within the bounds of the time
      *
      * @param hour The hour to check
-     *
      * @return If the time is within the bounds
      */
     public boolean matches(int hour) {

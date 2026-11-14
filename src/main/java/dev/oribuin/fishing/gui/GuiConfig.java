@@ -11,7 +11,6 @@ import java.util.List;
 import static dev.oribuin.fishing.config.item.component.TooltipItemType.HIDDEN;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 public abstract class GuiConfig {
 
     protected transient final ItemConstruct border = ItemConstruct.of(Material.BLACK_STAINED_GLASS_PANE)

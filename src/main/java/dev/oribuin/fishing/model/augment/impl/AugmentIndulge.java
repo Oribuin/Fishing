@@ -5,6 +5,7 @@ import dev.oribuin.fishing.api.event.impl.InitialFishCatchEvent;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -19,10 +20,6 @@ public class AugmentIndulge extends Augment {
 
     @Comment("The amount of saturation that is given per fish caught")
     private final float saturation = 5.0f;
-
-    //    @Comment("The message sent when a player is fed by indulge")
-    //    private TextMessage saturated = new TextMessage("<#94bc80><bold>Fish</bold> <gray>| <white>You have slightly indulged in the fish you caught");
-    //    
 
     /**
      * Create a new type of augment with a name and description.
@@ -46,7 +43,7 @@ public class AugmentIndulge extends Augment {
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onInitialCatch(InitialFishCatchEvent event) {
+    public void onInitialCatch(@NonNull InitialFishCatchEvent event) {
         if (event.getPlayer().getFoodLevel() >= 20.0) return;
 
         Placeholders plc = Placeholders.of("level", level);

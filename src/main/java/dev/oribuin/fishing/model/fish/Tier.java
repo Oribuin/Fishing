@@ -86,17 +86,17 @@ public class Tier {
     @Override
     public String toString() {
         return "Tier{" +
-               "fish=" + fish +
-               ", naturalExperience=" + naturalExperience +
-               ", item=" + item +
-               ", catchExperience=" + catchExperience +
-               ", sellMoney=" + sellMoney +
-               ", catchMoney=" + catchMoney +
-               ", gutEntropy=" + gutEntropy +
-               ", catchEntropy=" + catchEntropy +
-               ", chance=" + chance +
-               ", name='" + name + '\'' +
-               '}';
+                "fish=" + fish +
+                ", naturalExperience=" + naturalExperience +
+                ", item=" + item +
+                ", catchExperience=" + catchExperience +
+                ", sellMoney=" + sellMoney +
+                ", catchMoney=" + catchMoney +
+                ", gutEntropy=" + gutEntropy +
+                ", catchEntropy=" + catchEntropy +
+                ", chance=" + chance +
+                ", name='" + name + '\'' +
+                '}';
     }
 
     public String getName() {

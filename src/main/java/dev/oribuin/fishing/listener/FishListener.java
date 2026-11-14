@@ -12,8 +12,8 @@ import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.config.impl.Settings;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.model.fish.Fish;
-import dev.oribuin.fishing.model.totem.Totem;
 import dev.oribuin.fishing.model.fisher.Fisher;
+import dev.oribuin.fishing.model.totem.Totem;
 import org.bukkit.Location;
 import org.bukkit.entity.Item;
 import org.bukkit.event.Cancellable;
@@ -70,13 +70,12 @@ public class FishListener implements Listener {
                     eventWrapper,
                     event
             );
-            case FAILED_ATTEMPT, REEL_IN -> { // failed_attempt is so inconsistent, reel in means they didnt catch anything
-                this.handleCustomEvent(
-                        () -> new FailCatchEvent(event.getPlayer(), eventWrapper),
-                        eventWrapper,
-                        event
-                );
-            }
+            case FAILED_ATTEMPT, REEL_IN -> // failed_attempt is so inconsistent, reel in means they didn't catch anything
+                    this.handleCustomEvent(
+                            () -> new FailCatchEvent(event.getPlayer(), eventWrapper),
+                            eventWrapper,
+                            event
+                    );
             case CAUGHT_FISH -> this.catchNewFish(event, eventWrapper);
         }
 

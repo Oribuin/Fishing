@@ -36,15 +36,12 @@ public class Fisher implements ForwardingAudience.Single {
 
     /**
      * Level up the player if they have enough experience
-     *
-     * @return If the player leveled up
      */
-    public boolean levelUp() {
+    public void levelUp() {
         int requiredExp = this.getRequiredExp(); // Get the required experience to level up
         this.experience -= requiredExp; // Remove the required experience from the player
         this.level++;
         this.skillPoints++;
-        return true;
     }
 
     @Override
@@ -87,14 +84,14 @@ public class Fisher implements ForwardingAudience.Single {
     @Override
     public String toString() {
         return "Fisher{" +
-               "uuid=" + uuid +
-               ", username=" + username +
-               ", entropy=" + entropy +
-               ", level=" + level +
-               ", experience=" + experience +
-               ", skillPoints=" + skillPoints +
-               ", skills=" + skills +
-               '}';
+                "uuid=" + uuid +
+                ", username=" + username +
+                ", entropy=" + entropy +
+                ", level=" + level +
+                ", experience=" + experience +
+                ", skillPoints=" + skillPoints +
+                ", skills=" + skills +
+                '}';
     }
 
     public UUID getUUID() {

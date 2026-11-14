@@ -113,24 +113,4 @@ public class TotemListeners implements Listener {
         player.getInventory().addItem(itemStack);
     }
 
-    //    /**
-    //     * Unload all the totems in the chunk. This will unregister all the totems in the chunk.
-    //     *
-    //     * @param event The event to listen to.
-    //     */
-    //    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
-    //    public void onChunkUnload(ChunkUnloadEvent event) {
-    //        TotemManager totemManager = this.plugin.getTotemManager();
-    //        new ArrayList<>(totemManager.getTotems().values()).forEach(totem -> {
-    //            if (!totem.getPosition().getWorld().getName().equalsIgnoreCase(event.getWorld().getName())) return;
-    //
-    //            int chunkX = totem.getPosition().getBlockX() >> 4;
-    //            int chunkZ = totem.getPosition().getBlockZ() >> 4;
-    //
-    //            if (chunkX != event.getChunk().getX() || chunkZ != event.getChunk().getZ()) return;
-    //
-    //            totemManager.unregisterTotem(totem);
-    //        });
-    //    }
-
 }

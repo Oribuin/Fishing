@@ -14,7 +14,6 @@ import org.bukkit.event.player.PlayerEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
@@ -25,7 +24,7 @@ public class FishCatchEvent extends PlayerEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
     private final FishEventWrapper wrapper;
-    private Fish fish;
+    private @NotNull Fish fish;
     private int entropy;
     private int fishExp;
     private float naturalExp;
@@ -96,7 +95,7 @@ public class FishCatchEvent extends PlayerEvent implements Cancellable {
      *
      * @return The {@link Fish} that was caught
      */
-    public @Nullable Fish getFish() {
+    public @NotNull Fish getFish() {
         return this.fish;
     }
 
@@ -105,7 +104,7 @@ public class FishCatchEvent extends PlayerEvent implements Cancellable {
      *
      * @param fish The fish that was caught
      */
-    public void setFish(@Nullable Fish fish) {
+    public void setFish(@NotNull Fish fish) {
         this.fish = fish;
     }
 

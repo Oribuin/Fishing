@@ -51,7 +51,8 @@ public class TUpgradeGravityWell extends TotemUpgrade implements Toggleable, Tot
         });
 
         for (Item next : nearbyItems) {
-            if (!next.isValid() || next.isDead() || next.getOwner() != null) continue; // entity doesnt exist / shouldn't be picked up
+            if (!next.isValid() || next.isDead() || next.getOwner() != null)
+                continue; // entity doesnt exist / shouldn't be picked up
 
             double distance = next.getLocation().distance(position);
             if (distance < 2) {

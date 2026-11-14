@@ -10,7 +10,7 @@ import org.bukkit.inventory.ItemStack;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+@SuppressWarnings({"FieldMayBeFinal"})
 public class ParticleWrapper {
 
     private Particle particle;

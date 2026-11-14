@@ -39,7 +39,7 @@ public class MySQLConnector implements DatabaseConnector {
             this.hikari = new HikariDataSource(config);
         } catch (Exception ex) {
             this.javaPlugin.getLogger().severe("Failed to connect to the MySQL server. Are your credentials correct?");
-            ex.printStackTrace();
+            this.javaPlugin.getLogger().severe(ex.getMessage());
         }
     }
 
@@ -55,7 +55,7 @@ public class MySQLConnector implements DatabaseConnector {
             callback.accept(connection);
         } catch (SQLException ex) {
             this.javaPlugin.getLogger().severe("An error occurred executing a MySQL query: " + ex.getMessage());
-            ex.printStackTrace();
+            this.javaPlugin.getLogger().severe(ex.getMessage());
         } finally {
             int open = this.openConnections.decrementAndGet();
             synchronized (this.lock) {

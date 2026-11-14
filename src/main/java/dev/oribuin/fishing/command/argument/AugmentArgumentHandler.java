@@ -29,7 +29,8 @@ public class AugmentArgumentHandler implements ArgumentParser<CommandSender, Aug
         String input = commandInput.peekString();
         Augment augment = FishingPlugin.get().getAugmentManager().getAugment(input);
         commandInput.readString();
-        if (input.isEmpty() || augment == null) return ArgumentParseResult.failure(new AugmentParserException(input, commandContext));
+        if (input.isEmpty() || augment == null)
+            return ArgumentParseResult.failure(new AugmentParserException(input, commandContext));
 
         return ArgumentParseResult.success(augment);
     }

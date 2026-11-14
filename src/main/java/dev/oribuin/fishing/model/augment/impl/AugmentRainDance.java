@@ -5,9 +5,9 @@ import dev.oribuin.fishing.api.event.impl.FishGenerateEvent;
 import dev.oribuin.fishing.api.event.impl.InitialFishCatchEvent;
 import dev.oribuin.fishing.config.TextMessage;
 import dev.oribuin.fishing.model.augment.Augment;
-import dev.oribuin.fishing.model.condition.Weather;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -61,7 +61,7 @@ public class AugmentRainDance extends Augment {
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onInitialCatch(InitialFishCatchEvent event) {
+    public void onInitialCatch(@NonNull InitialFishCatchEvent event) {
         if (!event.getWrapper().isHookInRain()) return;
 
         Placeholders plc = Placeholders.of("level", level);
@@ -86,7 +86,7 @@ public class AugmentRainDance extends Augment {
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onFishCatch(FishCatchEvent event) {
+    public void onFishCatch(@NonNull FishCatchEvent event) {
         Long last = ADDITIONAL.get(event.getPlayer().getUniqueId());
         if (last == null) return;
 
@@ -97,21 +97,5 @@ public class AugmentRainDance extends Augment {
 
         this.gotAdditional.send(event.getPlayer());
     }
-    /**
-     * Information about the augment which will be displayed in top of the augment configuration file
-     *
-     * @return The comments for the augment
-     */
-    //    @Override
-    //    public List<String> comments() {
-    //        return List.of(
-    //                "Augment [Rain Dance] - When it is raining, there is a chance to catch multiple fish",
-    //                "in a single catch.",
-    //                "",
-    //                "chance-formula: The formula to calculate the chance this augment triggers",
-    //                "min-fish: The minimum additional fish caught",
-    //                "max-fish: The maximum additional fish caught"
-    //        );
-    //    }
 
 }

@@ -15,11 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Consumer;
 
 import static io.papermc.paper.datacomponent.DataComponentTypes.*;
@@ -30,7 +26,6 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.*;
  * Utilizes Paper Component API to create custom items.
  */
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal", "UnstableApiUsage" })
 public class ItemConstruct implements Cloneable {
 
     private static final RegistryAccess registry = RegistryAccess.registryAccess();
@@ -59,7 +54,6 @@ public class ItemConstruct implements Cloneable {
      * Create a new {@link ItemConstruct} object with the specified material.
      *
      * @param material The material of the item
-     *
      * @return The created ComponentStack object
      */
     @NotNull
@@ -82,7 +76,6 @@ public class ItemConstruct implements Cloneable {
      * Create a new {@link ItemStack} with the properties of this ComponentStack object.
      *
      * @param placeholders The placeholders to replace in the item's name and lore
-     *
      * @return The created ItemStack
      */
     @NotNull
@@ -94,7 +87,6 @@ public class ItemConstruct implements Cloneable {
      * Create a new {@link ItemStack} with the properties of this ComponentStack object.
      *
      * @param consumer Additional functionality for the gadget
-     *
      * @return The created ItemStack
      */
     public @NotNull ItemStack createCustom(Consumer<ItemStack> consumer) {
@@ -106,7 +98,6 @@ public class ItemConstruct implements Cloneable {
      *
      * @param consumer     Additional functionality for the gadget
      * @param placeholders The placeholders to replace in the item's name and lore
-     *
      * @return The created ItemStack
      */
     public @NotNull ItemStack createCustom(Placeholders placeholders, Consumer<ItemStack> consumer) {
@@ -119,7 +110,6 @@ public class ItemConstruct implements Cloneable {
      * @param base         The base ItemStack to modify with the properties of this ComponentStack
      * @param consumer     Additional functionality for the gadget
      * @param placeholders The placeholders to replace in the item's name and lore
-     *
      * @return The created ItemStack
      */
     public @NotNull ItemStack createCustom(@Nullable ItemStack base, Placeholders placeholders, Consumer<ItemStack> consumer) {
@@ -133,7 +123,6 @@ public class ItemConstruct implements Cloneable {
      *
      * @param base         The base ItemStack to modify with the properties of this ComponentStack
      * @param placeholders The placeholders to replace in the item's name and lore
-     *
      * @return The created ItemStack
      */
     @NotNull
@@ -152,7 +141,8 @@ public class ItemConstruct implements Cloneable {
             item.setData(DataComponentTypes.LORE, ItemLore.lore(lines));
         }
         if (this.maxStackSize != null) item.setData(MAX_STACK_SIZE, maxStackSize);
-        if (this.customModelData != null && this.customModelData > 0) item.setData(CUSTOM_MODEL_DATA, CustomModelData.customModelData().addFloat(this.customModelData));
+        if (this.customModelData != null && this.customModelData > 0)
+            item.setData(CUSTOM_MODEL_DATA, CustomModelData.customModelData().addFloat(this.customModelData));
         this.properties.values().forEach(x -> x.apply(item));
 
         if (this.function != null) this.function.accept(item);
@@ -174,7 +164,6 @@ public class ItemConstruct implements Cloneable {
      *
      * @param text         The text to parse
      * @param placeholders The placeholders to replace in the text
-     *
      * @return The parsed text
      */
     private static Component parse(String text, Placeholders placeholders) {
@@ -186,7 +175,6 @@ public class ItemConstruct implements Cloneable {
      *
      * @param stack The ItemStack to get the data from
      * @param type  The type of data to get
-     *
      * @return The data if it exists
      */
     public static Optional<Boolean> getData(ItemStack stack, DataComponentType.NonValued type) {
@@ -199,7 +187,6 @@ public class ItemConstruct implements Cloneable {
      * @param stack The ItemStack to get the data from
      * @param type  The type of data to get
      * @param <T>   The type of data
-     *
      * @return The data if it exists
      */
     private static <T> @NotNull Optional<T> getData(ItemStack stack, DataComponentType.@NotNull Valued<T> type) {
@@ -212,7 +199,6 @@ public class ItemConstruct implements Cloneable {
      * @param type     The type tos et
      * @param consumer The consumer for the function
      * @param <T>      The construct type to set
-     *
      * @return The resulting item construct
      */
     @SuppressWarnings("unchecked")
@@ -239,7 +225,8 @@ public class ItemConstruct implements Cloneable {
         if (result.getMaterial() != existing.getMaterial()) result.setMaterial(existing.getMaterial());
         if (!result.getName().equals(existing.getName())) result.setName(existing.getName());
         if (!result.getLore().equals(existing.getLore())) result.setLore(existing.getLore());
-        if (!result.getCustomModelData().equals(existing.getCustomModelData())) result.setCustomModelData(existing.getCustomModelData());
+        if (!result.getCustomModelData().equals(existing.getCustomModelData()))
+            result.setCustomModelData(existing.getCustomModelData());
 
         result.getProperties().putAll(existing.getProperties());
         return result;

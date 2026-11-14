@@ -13,7 +13,6 @@ import java.util.Arrays;
 import java.util.List;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 
 public class MenuItem {
 
@@ -46,7 +45,8 @@ public class MenuItem {
      * @param placeholders The placeholders for the menu item
      */
     public void place(BaseGui gui, Placeholders placeholders) {
-        this.place(gui, placeholders, event -> {});
+        this.place(gui, placeholders, event -> {
+        });
     }
 
     /**
@@ -56,7 +56,8 @@ public class MenuItem {
      * @param placeholders The placeholders for the menu item
      */
     public void update(BaseGui gui, Placeholders placeholders) {
-        this.update(gui, placeholders, event -> {});
+        this.update(gui, placeholders, event -> {
+        });
     }
 
     /**

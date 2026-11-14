@@ -40,7 +40,6 @@ public abstract class BasicCodexMenu<T, Z extends BasicCodexMenu.CodexGuiConfig>
      * Get the t value as an itemstack to display
      *
      * @param value The value to show
-     *
      * @return The itemstack form
      */
     @Nullable
@@ -75,7 +74,7 @@ public abstract class BasicCodexMenu<T, Z extends BasicCodexMenu.CodexGuiConfig>
     }
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+    @SuppressWarnings({"FieldMayBeFinal"})
     public static abstract class CodexGuiConfig extends GuiConfig {
         private MenuItem previousPage = ItemConstruct.of(Material.ARROW)
                 .setName("<white>[<#94bc80><bold>Previous Page</bold><white>]")

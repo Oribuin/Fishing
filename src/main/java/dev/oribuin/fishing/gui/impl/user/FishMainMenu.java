@@ -18,7 +18,6 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.util.function.Supplier;
 
-@SuppressWarnings("UnstableApiUsage")
 public class FishMainMenu extends PluginMenu<Gui, FishMainMenu.Config> {
 
     /**
@@ -71,7 +70,7 @@ public class FishMainMenu extends PluginMenu<Gui, FishMainMenu.Config> {
     }
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+    @SuppressWarnings({"FieldMayBeFinal"})
     public static class Config extends GuiConfig {
 
         private final MenuItem userStats = ItemConstruct.of(Material.PLAYER_HEAD)

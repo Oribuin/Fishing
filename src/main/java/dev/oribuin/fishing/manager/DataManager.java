@@ -6,20 +6,16 @@ import dev.oribuin.fishing.config.impl.DatabaseSettings;
 import dev.oribuin.fishing.database.connector.DatabaseConnector;
 import dev.oribuin.fishing.database.connector.MySQLConnector;
 import dev.oribuin.fishing.database.connector.SQLiteConnector;
+import dev.oribuin.fishing.model.fisher.Fisher;
 import dev.oribuin.fishing.model.totem.Totem;
 import dev.oribuin.fishing.scheduler.PluginScheduler;
-import dev.oribuin.fishing.model.fisher.Fisher;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -116,7 +112,6 @@ public class DataManager implements Manager {
      * Get a user's data from the cache or database if not found
      *
      * @param uuid The user's UUID
-     *
      * @return The user's data
      */
     public Fisher get(UUID uuid) {
@@ -186,7 +181,6 @@ public class DataManager implements Manager {
      *
      * @param fisher    The user to save
      * @param statement The statement to save into
-     *
      * @throws SQLException The exception which is going to be caught by the DatabaseConnector
      */
     private void saveUser(@NotNull Fisher fisher, @NotNull PreparedStatement statement) throws SQLException {
@@ -205,7 +199,6 @@ public class DataManager implements Manager {
      *
      * @param uuid       The user to load
      * @param connection The Connection to the database
-     *
      * @throws SQLException The exception which is going to be caught by the DatabaseConnector
      */
     private void loadUser(@NotNull UUID uuid, @NotNull Connection connection) throws SQLException {
@@ -316,22 +309,22 @@ public class DataManager implements Manager {
 
     // SQL Queries
     private final String CREATE_TABLE_USERS = "CREATE TABLE IF NOT EXISTS `fishingplugin_users` (" +
-                                              "`uuid` VARCHAR(36) NOT NULL PRIMARY KEY," +
-                                              "`username` VARCHAR(24) NULL," +
-                                              "`entropy` INT NOT NULL," +
-                                              "`level` INT NOT NULL," +
-                                              "`experience` INT NOT NULL," +
-                                              "`skill_points` INT NOT NULL," +
-                                              "`skills` TEXT NOT NULL" +
-                                              ")";
+            "`uuid` VARCHAR(36) NOT NULL PRIMARY KEY," +
+            "`username` VARCHAR(24) NULL," +
+            "`entropy` INT NOT NULL," +
+            "`level` INT NOT NULL," +
+            "`experience` INT NOT NULL," +
+            "`skill_points` INT NOT NULL," +
+            "`skills` TEXT NOT NULL" +
+            ")";
     private final String SAVE_USER = "REPLACE INTO `fishingplugin_users` " +
-                                     "(`uuid`, `username`, `entropy`, `level`, `experience`, `skill_points`, `skills`) " +
-                                     "VALUES(?, ?, ?, ?, ?, ?, ?)";
+            "(`uuid`, `username`, `entropy`, `level`, `experience`, `skill_points`, `skills`) " +
+            "VALUES(?, ?, ?, ?, ?, ?, ?)";
 
     private final String CREATE_TABLE_TOTEMS = "CREATE TABLE IF NOT EXISTS `fishingplugin_totems`(" +
-                                               "`entityId` VARCHAR(36) NOT NULL PRIMARY KEY, " +
-                                               "`world` VARCHAR(100) NOT NULL" +
-                                               ")";
+            "`entityId` VARCHAR(36) NOT NULL PRIMARY KEY, " +
+            "`world` VARCHAR(100) NOT NULL" +
+            ")";
 
     private final String SELECT_TOTEMS = "SELECT * FROM `fishingplugin_totems`";
     private final String SAVE_TOTEM = "REPLACE INTO `fishingplugin_totems` (`entityId`, `world`) VALUES (?, ?)";

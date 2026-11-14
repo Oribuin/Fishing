@@ -16,7 +16,7 @@ import java.util.function.Supplier;
  * A totem upgrade that decreases the cooldown of the totem once deactivated
  */
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+@SuppressWarnings({"FieldMayBeFinal", "FieldCanBeLocal"})
 public class TUpgradeCooldown extends TotemUpgrade implements DefaultUpgrade {
 
     private String cooldownFormula = "(3600+120) - (<level> * 120)"; // The formula to calculate the cooldown of the totem (1 hour - 2 minute per level)
@@ -65,7 +65,6 @@ public class TUpgradeCooldown extends TotemUpgrade implements DefaultUpgrade {
      * Get the additional placeholders for a totem upgrade
      *
      * @param totem The totem with the upgrade
-     *
      * @return The resulting placeholders
      */
     @Override

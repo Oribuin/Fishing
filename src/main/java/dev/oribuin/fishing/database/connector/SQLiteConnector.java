@@ -8,7 +8,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.concurrent.atomic.AtomicInteger;
 
-@SuppressWarnings("deprecation")
+@SuppressWarnings("CommentedOutCode")
 public class SQLiteConnector implements DatabaseConnector {
 
     private final FishingPlugin javaPlugin;
@@ -38,7 +38,7 @@ public class SQLiteConnector implements DatabaseConnector {
             //                tmpdir.mkdirs();
             //            System.setProperty("org.sqlite.tmpdir", tmpdir.getAbsolutePath());
         } catch (ClassNotFoundException e) {
-            e.printStackTrace();
+            this.javaPlugin.getLogger().severe(e.getMessage());
         }
     }
 
@@ -83,7 +83,7 @@ public class SQLiteConnector implements DatabaseConnector {
             }
         } catch (Exception ex) {
             this.javaPlugin.getLogger().severe("An error occurred executing an SQLite query: " + ex.getMessage());
-            ex.printStackTrace();
+            this.javaPlugin.getLogger().severe(ex.getMessage());
         } finally {
             int open = this.openConnections.decrementAndGet();
             synchronized (this.lock) {
@@ -115,7 +115,7 @@ public class SQLiteConnector implements DatabaseConnector {
             callback.accept(this.connection);
         } catch (Exception ex) {
             this.javaPlugin.getLogger().severe("An error occurred executing an SQLite query: " + ex.getMessage());
-            ex.printStackTrace();
+            this.javaPlugin.getLogger().severe(ex.getMessage());
         } finally {
             int open = this.openConnections.decrementAndGet();
             synchronized (this.lock) {

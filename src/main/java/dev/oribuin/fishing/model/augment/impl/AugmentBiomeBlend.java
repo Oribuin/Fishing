@@ -1,11 +1,14 @@
 package dev.oribuin.fishing.model.augment.impl;
 
 import dev.oribuin.fishing.api.event.impl.ConditionCheckEvent;
+import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
 import dev.oribuin.fishing.api.event.impl.FishGenerateEvent;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.model.condition.impl.BiomeCondition;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
+import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -42,12 +45,29 @@ public class AugmentBiomeBlend extends Augment {
      * @param event The event that was called when the fish was gutted
      */
     @Override
-    public void onConditionCheck(ConditionCheckEvent event) {
+    public void onConditionCheck(@NotNull ConditionCheckEvent event) {
         if (!(event.getCondition() instanceof BiomeCondition)) return;
 
         if (this.random.nextDouble(100) <= this.getChance()) return;
 
         event.result(true);
+    }
+
+    /**
+     * The functionality provided when a player has finished catching a fish, Use this to modify the rewards given to the player once caught
+     * <p>
+     * Use {@link FishCatchEvent#setCatchEntropy(int)} to change the entropy received
+     * <p>
+     * Use {@link FishCatchEvent#setNaturalExp(float)} to change the minecraft experience received
+     * <p>
+     * Use {@link FishCatchEvent#setCatchExp(int)} to change the fishing experience received
+     *
+     * @param event The event that was called when the fish was caught
+     */
+    @Override
+    public void onFishCatch(@NonNull FishCatchEvent event) {
+        super.onFishCatch(event);
+
     }
 
     /**
@@ -66,24 +86,10 @@ public class AugmentBiomeBlend extends Augment {
      * @return The {@link Placeholders} for the augment
      */
     @Override
-    public Placeholders getPlaceholders() {
+    public @NotNull Placeholders getPlaceholders() {
         return Placeholders.builder(super.getPlaceholders())
                 .add("chance", this.getChance())
                 .build();
     }
-
-    /**
-     * Information about the augment which will be displayed in top of the augment configuration file
-     *
-     * @return The comments for the augment
-     */
-    //    @Override
-    //    public List<String> comments() {
-    //        return List.of(
-    //                "Augment [Biome Blend] - When a player catches a fish, there is a chance to ignore the biome restrictions.",
-    //                "",
-    //                "chance-formula: The formula to calculate the chance to ignore the biome restrictions"
-    //        );
-    //    }
 
 }

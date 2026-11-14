@@ -16,7 +16,6 @@ import java.util.concurrent.TimeUnit;
  * Create a new type of animation for the plugin
  */
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 public abstract class ParticleAnimation extends Animation<Player> {
 
     protected Duration duration = Duration.ofSeconds(5);
@@ -29,7 +28,6 @@ public abstract class ParticleAnimation extends Animation<Player> {
      * Get a variety of locations around a specified radius
      *
      * @param center The centre of the animation
-     *
      * @return The positions of it
      */
     public abstract List<Location> getPositions(Location center);

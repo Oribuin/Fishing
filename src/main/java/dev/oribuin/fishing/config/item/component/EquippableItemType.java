@@ -5,16 +5,16 @@ import io.papermc.paper.datacomponent.item.Equippable;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import static io.papermc.paper.datacomponent.DataComponentTypes.EQUIPPABLE;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal", "UnstableApiUsage" })
+@SuppressWarnings({ "FieldMayBeFinal" })
 public class EquippableItemType extends ConstructComponent<Equippable> {
 
-    private EquipmentSlot slot; // The slot the item can be equipped in
+    private @Nullable EquipmentSlot slot; // The slot the item can be equipped in
     private boolean swappable; // Whether the item can be swapped with another item in the same slot
     private boolean damageable; // Whether the item can take damage
     private boolean dispensable; // Whether the item can be dispensed
@@ -37,7 +37,7 @@ public class EquippableItemType extends ConstructComponent<Equippable> {
      * @param damageable  Whether the item can take damage
      * @param dispensable Whether the item can be dispensed
      */
-    public EquippableItemType(EquipmentSlot slot, boolean swappable, boolean damageable, boolean dispensable) {
+    public EquippableItemType(@Nullable EquipmentSlot slot, boolean swappable, boolean damageable, boolean dispensable) {
         this.slot = slot;
         this.swappable = swappable;
         this.damageable = damageable;
@@ -51,6 +51,7 @@ public class EquippableItemType extends ConstructComponent<Equippable> {
      *
      * @return The equippable stack
      */
+    @Nullable
     public static EquippableItemType fromComponent(Equippable component) {
         if (component == null) return null;
 
@@ -69,7 +70,9 @@ public class EquippableItemType extends ConstructComponent<Equippable> {
      * @return item component type
      */
     @Override
-    public @Nullable Equippable establish() {
+    @Nullable
+    public Equippable establish() {
+        if (this.slot == null) return null;
         return Equippable.equippable(this.slot)
                 .swappable(this.swappable)
                 .damageOnHurt(this.damageable)

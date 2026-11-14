@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 public class LootConfig {
 
     private final Map<String, ItemConstruct> items = new HashMap<>() {{

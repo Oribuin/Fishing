@@ -12,7 +12,7 @@ import java.util.List;
  * Create a new particle animation involving
  */
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+@SuppressWarnings({"FieldMayBeFinal", "FieldCanBeLocal"})
 public class CircleParticleAnimation extends ParticleAnimation {
 
     private int radius = 5;
@@ -21,7 +21,6 @@ public class CircleParticleAnimation extends ParticleAnimation {
      * Get a variety of locations around a specified radius
      *
      * @param center The centre of the animation
-     *
      * @return The positions of it
      */
     @Override

@@ -12,6 +12,7 @@ import dev.oribuin.fishing.gui.PluginMenu;
 import dev.oribuin.fishing.gui.type.bipaginated.BiPaginatedGui;
 import dev.oribuin.fishing.gui.type.bipaginated.PagePair;
 import dev.oribuin.fishing.gui.type.bipaginated.PairDirection;
+import dev.oribuin.fishing.model.fisher.Fisher;
 import dev.oribuin.fishing.model.totem.Totem;
 import dev.oribuin.fishing.model.totem.upgrade.DefaultUpgrade;
 import dev.oribuin.fishing.model.totem.upgrade.Toggleable;
@@ -19,7 +20,6 @@ import dev.oribuin.fishing.model.totem.upgrade.TotemUpgrade;
 import dev.oribuin.fishing.model.totem.upgrade.impl.TUpgradeCooldown;
 import dev.oribuin.fishing.model.totem.upgrade.impl.TUpgradeDuration;
 import dev.oribuin.fishing.model.totem.upgrade.impl.TUpgradeRadius;
-import dev.oribuin.fishing.model.fisher.Fisher;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
 import dev.triumphteam.gui.guis.GuiItem;
@@ -173,7 +173,7 @@ public class TotemUpgradeMenu extends PluginMenu<BiPaginatedGui, TotemUpgradeMen
     }
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+    @SuppressWarnings({"FieldMayBeFinal"})
     public static class Config extends GuiConfig {
 
         private MenuItem levelUpTotem = ItemConstruct.of(Material.EXPERIENCE_BOTTLE)

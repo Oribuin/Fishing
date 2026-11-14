@@ -33,7 +33,8 @@ public class Confirmation<T> {
      * @param time The time until the confirmation expires
      */
     public Confirmation(Duration time) {
-        this(time, t -> {});
+        this(time, t -> {
+        });
     }
 
     /**
@@ -82,7 +83,6 @@ public class Confirmation<T> {
      * Confirm the action has been successful for the value
      *
      * @param value What is being confirmed
-     *
      * @return true if the confirmation is valid
      */
     public boolean passed(T value) {
@@ -93,5 +93,6 @@ public class Confirmation<T> {
         return true;
     }
 
-    private record ConfirmTask(long time, ScheduledTask task) {}
+    private record ConfirmTask(long time, ScheduledTask task) {
+    }
 }

@@ -36,7 +36,6 @@ import static dev.oribuin.fishing.storage.util.KeyRegistry.TOTEM_ACTIVE;
 public class DebugCommand implements FishCommand {
 
     private final Table<UUID, Material, Boolean> toggledMaterials = HashBasedTable.create();
-    private final FishingPlugin plugin;
 
     private static final List<Material> AVAILABLE = Arrays.stream(Material.values())
             .filter(x -> x.isItem() && !x.isAir())
@@ -48,7 +47,6 @@ public class DebugCommand implements FishCommand {
      * @param plugin The plugin instance.
      */
     public DebugCommand(FishingPlugin plugin) {
-        this.plugin = plugin;
     }
 
     /**

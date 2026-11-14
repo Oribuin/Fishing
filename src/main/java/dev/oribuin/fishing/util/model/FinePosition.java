@@ -10,7 +10,7 @@ import java.util.Objects;
  * Represents a fine position in the world with x, y, z, and world name
  */
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+@SuppressWarnings({"FieldMayBeFinal"})
 
 public final class FinePosition {
     private String world;
@@ -60,7 +60,6 @@ public final class FinePosition {
      * Check if two fine positions are the same
      *
      * @param position The fine position
-     *
      * @return true if the xyz and world match
      */
     public boolean compares(FinePosition position) {
@@ -73,7 +72,6 @@ public final class FinePosition {
      * Check if a fine position and bukkit location are the same
      *
      * @param location The bukkit location
-     *
      * @return true if the xyz and world match
      */
     public boolean compares(Location location) {
@@ -93,7 +91,6 @@ public final class FinePosition {
      * Convert a Bukkit Location doubleo a FinePosition
      *
      * @param loc The location to convert
-     *
      * @return The fine position
      */
     public static FinePosition from(Location loc) {
@@ -110,16 +107,18 @@ public final class FinePosition {
     @Override
     public String toString() {
         return "FinePosition{" +
-               "world='" + world + '\'' +
-               ", x=" + x +
-               ", y=" + y +
-               ", z=" + z +
-               ", yaw=" + yaw +
-               ", pitch=" + pitch +
-               '}';
+                "world='" + world + '\'' +
+                ", x=" + x +
+                ", y=" + y +
+                ", z=" + z +
+                ", yaw=" + yaw +
+                ", pitch=" + pitch +
+                '}';
     }
 
-    public String world() {return world;}
+    public String world() {
+        return world;
+    }
 
     public double x() {
         return x;
@@ -147,9 +146,9 @@ public final class FinePosition {
         if (obj == null || obj.getClass() != this.getClass()) return false;
         var that = (FinePosition) obj;
         return Objects.equals(this.world, that.world) &&
-               this.x == that.x &&
-               this.y == that.y &&
-               this.z == that.z;
+                this.x == that.x &&
+                this.y == that.y &&
+                this.z == that.z;
     }
 
 }

@@ -8,6 +8,7 @@ import dev.oribuin.fishing.scheduler.wrapper.SchedulerWrapper;
 import dev.oribuin.fishing.util.NMSUtil;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -152,7 +153,7 @@ public class PluginScheduler implements SchedulerWrapper {
         return this.runningTasks.get();
     }
 
-    public static ScheduledTask cancelNull(ScheduledTask task) {
+    public static @Nullable ScheduledTask cancelNull(ScheduledTask task) {
         if (task != null) task.cancel();
         task = null;
         return task;

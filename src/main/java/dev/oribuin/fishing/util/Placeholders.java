@@ -5,6 +5,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.intellij.lang.annotations.Subst;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -476,7 +477,8 @@ public final class Placeholders {
          *
          * @return this
          */
-        public Builder add(String placeholder, String value) {
+        @NotNull
+        public Builder add(@NotNull String placeholder, @NotNull String value) {
             return this.add(placeholder, Component.text(value));
         }
 
@@ -488,7 +490,7 @@ public final class Placeholders {
          *
          * @return this
          */
-        public Builder add(String placeholder, Object value) {
+        public @NotNull Builder add(String placeholder, Object value) {
             if (value instanceof Component component) {
                 return this.add(placeholder, component);
             }

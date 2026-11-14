@@ -2,7 +2,7 @@ package dev.oribuin.fishing.util.math;
 
 /**
  * Credit goes to Riven from this thread:
- * http://www.java-gaming.org/topics/extremely-fast-sine-cosine/36469/view.html
+ * <a href="http://www.java-gaming.org/topics/extremely-fast-sine-cosine/36469/view.html">...</a>
  */
 public final class MathL {
 

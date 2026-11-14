@@ -108,7 +108,8 @@ public class ConfigLoader {
      * @param config The config to load
      * @param name   The name of the file
      */
-    public <T> T loadConfig(Class<T> config, String name) {
+    @Nullable
+    public <T> T loadConfig(@NotNull Class<T> config, @Nullable String name) {
         return this.loadConfig(config, null, name);
     }
 

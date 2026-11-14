@@ -5,8 +5,9 @@ import io.papermc.paper.registry.RegistryKey;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.Sound;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.serialize.ScalarSerializer;
-import org.spongepowered.configurate.serialize.SerializationException;
 
 import java.lang.reflect.Type;
 import java.util.function.Predicate;
@@ -22,7 +23,7 @@ public class SoundSerializer extends ScalarSerializer<Sound> {
     }
 
     @Override
-    public Sound deserialize(Type type, Object obj) throws SerializationException {
+    public @Nullable Sound deserialize(@NotNull Type type, Object obj) {
         String name = obj.toString();
         Registry<Sound> sounds = REGISTRY.getRegistry(RegistryKey.SOUND_EVENT);
         NamespacedKey key = NamespacedKey.fromString(name);
@@ -32,7 +33,7 @@ public class SoundSerializer extends ScalarSerializer<Sound> {
     }
 
     @Override
-    protected Object serialize(Sound item, Predicate<Class<?>> typeSupported) {
+    protected @NotNull Object serialize(Sound item, @NotNull Predicate<Class<?>> typeSupported) {
         return item.key().value();
     }
 

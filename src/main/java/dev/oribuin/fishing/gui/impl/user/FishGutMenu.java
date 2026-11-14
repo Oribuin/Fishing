@@ -37,7 +37,6 @@ import java.util.function.Supplier;
 import static dev.oribuin.fishing.storage.util.KeyRegistry.STAT_ROD_GUTTED;
 import static org.bukkit.event.inventory.InventoryCloseEvent.Reason.PLUGIN;
 
-@SuppressWarnings("UnstableApiUsage")
 public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
 
     /**
@@ -211,7 +210,7 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
     }
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+    @SuppressWarnings({"FieldMayBeFinal", "FieldCanBeLocal"})
     public static class Config extends GuiConfig {
 
         private int rodSlot = 44;

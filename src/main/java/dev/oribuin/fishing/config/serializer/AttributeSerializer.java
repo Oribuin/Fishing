@@ -5,8 +5,9 @@ import io.papermc.paper.registry.RegistryKey;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.attribute.Attribute;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.serialize.ScalarSerializer;
-import org.spongepowered.configurate.serialize.SerializationException;
 
 import java.lang.reflect.Type;
 import java.util.function.Predicate;
@@ -21,7 +22,7 @@ public class AttributeSerializer extends ScalarSerializer<Attribute> {
     }
 
     @Override
-    public Attribute deserialize(Type type, Object obj) throws SerializationException {
+    public @Nullable Attribute deserialize(@NotNull Type type, Object obj) {
         String name = obj.toString();
         Registry<Attribute> attributes = REGISTRY.getRegistry(RegistryKey.ATTRIBUTE);
         NamespacedKey key = NamespacedKey.fromString(name);
@@ -31,7 +32,7 @@ public class AttributeSerializer extends ScalarSerializer<Attribute> {
     }
 
     @Override
-    protected Object serialize(Attribute item, Predicate<Class<?>> typeSupported) {
+    protected @NotNull Object serialize(Attribute item, @NotNull Predicate<Class<?>> typeSupported) {
         return item.key().value();
     }
 

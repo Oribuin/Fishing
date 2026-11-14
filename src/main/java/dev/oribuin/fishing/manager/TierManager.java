@@ -15,13 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * This class is responsible for loading all the tiers from the plugin's data folder and storing them in a map for easy access
@@ -133,9 +127,7 @@ public class TierManager implements Manager {
      * This will prioritise the rarest tier first, up to the most common tier. This way it won't almost always return the lowest rarity
      *
      * @param chance The chance of obtaining the fish
-     *
      * @return The quality of fish that can be provided, or null if no tier was selected
-     *
      * @see FishGenerateEvent to see how this is used in the plugin
      */
     @Nullable
@@ -157,7 +149,6 @@ public class TierManager implements Manager {
      * Used to get the tier from a fish or other classes
      *
      * @param key The identifier of the tier
-     *
      * @return The {@link Tier} from the key
      */
     public Tier get(String key) {
@@ -168,9 +159,7 @@ public class TierManager implements Manager {
      * Get a fish from all tiers based on the fish identifier provided
      *
      * @param key The identifier of the fish
-     *
      * @return The fish instance, which are cached in the tier object
-     *
      * @see Tier#getFish() for all the fish caches
      */
     public Fish getFish(String key) {
@@ -185,7 +174,6 @@ public class TierManager implements Manager {
      * Check whether an itemstack is a fish
      *
      * @param stack The stack to check
-     *
      * @return Whether the item is a fish
      */
     public boolean isFish(@Nullable ItemStack stack) {
@@ -198,7 +186,6 @@ public class TierManager implements Manager {
      * Get a fish from an itemstack
      *
      * @param stack The stack
-     *
      * @return The resulting fish if available
      */
     @Nullable

@@ -6,8 +6,8 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.enchantments.Enchantment;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.serialize.ScalarSerializer;
-import org.spongepowered.configurate.serialize.SerializationException;
 
 import java.lang.reflect.Type;
 import java.util.function.Predicate;
@@ -22,7 +22,7 @@ public class EnchantSerializer extends ScalarSerializer<Enchantment> {
     }
 
     @Override
-    public Enchantment deserialize(Type type, Object obj) throws SerializationException {
+    public @Nullable Enchantment deserialize(@NotNull Type type, Object obj) {
         String name = obj.toString();
         Registry<@NotNull Enchantment> enchants = REGISTRY.getRegistry(RegistryKey.ENCHANTMENT);
         NamespacedKey key = NamespacedKey.fromString(name);
@@ -32,7 +32,7 @@ public class EnchantSerializer extends ScalarSerializer<Enchantment> {
     }
 
     @Override
-    protected Object serialize(Enchantment item, Predicate<Class<?>> typeSupported) {
+    protected @NotNull Object serialize(Enchantment item, @NotNull Predicate<Class<?>> typeSupported) {
         return item.key().asString();
     }
 

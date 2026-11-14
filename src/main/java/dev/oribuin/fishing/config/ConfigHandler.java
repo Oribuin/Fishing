@@ -1,11 +1,7 @@
 package dev.oribuin.fishing.config;
 
 import dev.oribuin.fishing.FishingPlugin;
-import dev.oribuin.fishing.config.serializer.AttributeSerializer;
-import dev.oribuin.fishing.config.serializer.ComponentSerializer;
-import dev.oribuin.fishing.config.serializer.DurationSerializer;
-import dev.oribuin.fishing.config.serializer.EnchantSerializer;
-import dev.oribuin.fishing.config.serializer.SoundSerializer;
+import dev.oribuin.fishing.config.serializer.*;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;

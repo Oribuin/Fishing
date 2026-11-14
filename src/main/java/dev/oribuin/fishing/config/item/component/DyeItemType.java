@@ -11,7 +11,7 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import static io.papermc.paper.datacomponent.DataComponentTypes.DYED_COLOR;
 
 @ConfigSerializable
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal", "UnstableApiUsage" })
+@SuppressWarnings({"FieldMayBeFinal"})
 public class DyeItemType extends ConstructComponent<DyedItemColor> {
 
     private Color color;
@@ -69,7 +69,6 @@ public class DyeItemType extends ConstructComponent<DyedItemColor> {
      * Create a new ColoredStack object from an ItemStack object
      *
      * @param stack The DyedItemColor object to create the ColoredStack from
-     *
      * @return The ColoredStack object
      */
     public static DyeItemType from(ItemStack stack) {

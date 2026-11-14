@@ -4,6 +4,7 @@ import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -35,7 +36,7 @@ public class AugmentEnlightened extends Augment {
      * @param event The context of the fish event
      */
     @Override
-    public void onFishCatch(FishCatchEvent event) {
+    public void onFishCatch(@NonNull FishCatchEvent event) {
         Placeholders plc = Placeholders.of(
                 "level", level,
                 "xp", event.getBaseCatchExp()
@@ -44,19 +45,5 @@ public class AugmentEnlightened extends Augment {
         double xp = FishUtils.evaluate(plc.applyString(this.formula));
         event.setCatchExp((int) (event.getCatchExp() + xp));
     }
-
-    /**
-     * Information about the augment which will be displayed in top of the augment configuration file
-     *
-     * @return The comments for the augment
-     */
-    //    @Override
-    //    public List<String> comments() {
-    //        return List.of(
-    //                "Augment [Enlightened] - Increases the base plugin xp earned from catching fish.",
-    //                "",
-    //                "formula: The formula to calculate the additional xp earned per level"
-    //        );
-    //    }
 
 }

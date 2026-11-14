@@ -12,8 +12,8 @@ import dev.oribuin.fishing.gui.PluginMenu;
 import dev.oribuin.fishing.gui.impl.codex.impl.AugmentCodexMenu;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.model.economy.Cost;
-import dev.oribuin.fishing.scheduler.PluginScheduler;
 import dev.oribuin.fishing.model.fisher.Fisher;
+import dev.oribuin.fishing.scheduler.PluginScheduler;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
 import dev.triumphteam.gui.guis.Gui;
@@ -132,7 +132,6 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
      * Check whether an itemstack is a fishing augment
      *
      * @param stack The stack to check against
-     *
      * @return Whether the stack is an augment or not
      */
     private boolean isAugment(@Nullable ItemStack stack) {
@@ -216,7 +215,7 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
     }
 
     @ConfigSerializable
-    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+    @SuppressWarnings({"FieldMayBeFinal", "FieldCanBeLocal"})
     public static class Config extends GuiConfig {
 
         private int augmentSlot = 22;
@@ -274,19 +273,6 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
                     0, 8, 9, 17, 18, 26, 27, 35, 36, 44
             ));
 
-            //            this.dummyItems.add(new MenuItem(
-            //                    ItemConstruct.of(Material.PLAYER_HEAD)
-            //                            .setProperty(TOOLTIP, HIDDEN)
-            //                            .setProperty(TEXTURE, x -> x.setValue("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTYzMzlmZjJlNTM0MmJhMThiZGM0OGE5OWNjYTY1ZDEyM2NlNzgxZDg3ODI3MmY5ZDk2NGVhZDNiOGFkMzcwIn19fQ==")),
-            //                    10
-            //            ));
-            //
-            //            this.dummyItems.add(new MenuItem(
-            //                    ItemConstruct.of(Material.PLAYER_HEAD)
-            //                            .setProperty(TOOLTIP, HIDDEN)
-            //                            .setProperty(TEXTURE, x -> x.setValue("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODU1MGI3Zjc0ZTllZDc2MzNhYTI3NGVhMzBjYzNkMmU4N2FiYjM2ZDRkMWY0Y2E2MDhjZDQ0NTkwY2NlMGIifX19")),
-            //                    12
-            //            ));
         }
 
         public int getAugmentSlot() {
@@ -305,12 +291,5 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
             return upgradeLevel;
         }
 
-        //        public MenuItem getIncreaseLevel() {
-        //            return increaseLevel;
-        //        }
-        //
-        //        public MenuItem getDecreaseLevel() {
-        //            return decreaseLevel;
-        //        }
     }
 }

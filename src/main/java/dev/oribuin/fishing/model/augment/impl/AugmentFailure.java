@@ -13,7 +13,7 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
-@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
+@SuppressWarnings({"FieldMayBeFinal"})
 @ConfigSerializable
 public class AugmentFailure extends Augment {
 
@@ -38,7 +38,7 @@ public class AugmentFailure extends Augment {
      * @param event The fishing event
      */
     @Override
-    public void onFailCatch(FailCatchEvent event) {
+    public void onFailCatch(@NotNull FailCatchEvent event) {
         Player target = event.getPlayer();
 
         ItemStack stack = event.getRod();

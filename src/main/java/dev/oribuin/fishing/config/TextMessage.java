@@ -83,7 +83,6 @@ public class TextMessage {
      * Create a new text message with an action bar
      *
      * @param actionbar The action bar to send
-     *
      * @return The resulting text message
      */
     @NotNull
@@ -187,7 +186,6 @@ public class TextMessage {
      * @param message      The message being sent
      * @param target       The target of the placeholderapi values if available
      * @param Placeholders Any possible Placeholders
-     *
      * @return The formatted message
      */
     public Component parse(String message, Player target, Placeholders Placeholders) {
@@ -206,7 +204,6 @@ public class TextMessage {
      *
      * @param message The message being sent
      * @param target  The target of the placeholderapi values if available
-     *
      * @return The formatted message
      */
     public Component parse(String message, Player target) {
@@ -218,7 +215,6 @@ public class TextMessage {
      *
      * @param message      The message being sent
      * @param Placeholders Any possible Placeholders
-     *
      * @return The formatted message
      */
     public Component parse(String message, Placeholders Placeholders) {
@@ -229,7 +225,6 @@ public class TextMessage {
      * Parse a message through the plugin
      *
      * @param message The message being sent
-     *
      * @return The formatted message
      */
     public Component parse(String message) {

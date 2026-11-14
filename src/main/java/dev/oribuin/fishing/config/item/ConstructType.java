@@ -1,16 +1,6 @@
 package dev.oribuin.fishing.config.item;
 
-import dev.oribuin.fishing.config.item.component.AttributeItemType;
-import dev.oribuin.fishing.config.item.component.DyeItemType;
-import dev.oribuin.fishing.config.item.component.EdibleItemType;
-import dev.oribuin.fishing.config.item.component.EnchantItemType;
-import dev.oribuin.fishing.config.item.component.EquippableItemType;
-import dev.oribuin.fishing.config.item.component.GliderItemType;
-import dev.oribuin.fishing.config.item.component.GlowingItemType;
-import dev.oribuin.fishing.config.item.component.ModelItemType;
-import dev.oribuin.fishing.config.item.component.TextureItemType;
-import dev.oribuin.fishing.config.item.component.ToolItemType;
-import dev.oribuin.fishing.config.item.component.TooltipItemType;
+import dev.oribuin.fishing.config.item.component.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -37,7 +27,6 @@ public record ConstructType<T extends ConstructComponent<?>>(String identifier, 
      *
      * @param supplier The supplier to register
      * @param <T>      The construct type
-     *
      * @return The resulting construct
      */
     public static <T extends ConstructComponent<?>> ConstructType<T> create(String identifier, Supplier<T> supplier) {
