@@ -18,6 +18,7 @@ public record FinePosition(String world, int x, int y, int z) {
      * Check if two fine positions are the same
      *
      * @param position The fine position
+     *
      * @return true if the xyz and world match
      */
     public boolean compares(FinePosition position) {
@@ -30,6 +31,7 @@ public record FinePosition(String world, int x, int y, int z) {
      * Check if a fine position and bukkit location are the same
      *
      * @param location The bukkit location
+     *
      * @return true if the xyz and world match
      */
     public boolean compares(Location location) {
@@ -49,6 +51,7 @@ public record FinePosition(String world, int x, int y, int z) {
      * Convert a Bukkit Location into a FinePosition
      *
      * @param loc The location to convert
+     *
      * @return The fine position
      */
     public static FinePosition from(Location loc) {

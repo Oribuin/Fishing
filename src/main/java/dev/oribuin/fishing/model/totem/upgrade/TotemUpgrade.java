@@ -66,6 +66,7 @@ public abstract class TotemUpgrade extends FishEventHandler implements PDCSerial
      *
      * @param player The person who is upgrading the totem
      * @param totem  The totem to upgrade
+     *
      * @return If the upgrade was successful
      */
     public boolean increaseLevel(@NotNull Player player, @NotNull Totem totem) {
@@ -104,6 +105,7 @@ public abstract class TotemUpgrade extends FishEventHandler implements PDCSerial
      * Get the additional placeholders for a totem upgrade
      *
      * @param totem The totem with the upgrade
+     *
      * @return The resulting placeholders
      */
     public @NotNull Placeholders getPlaceholders(@NotNull Totem totem) {

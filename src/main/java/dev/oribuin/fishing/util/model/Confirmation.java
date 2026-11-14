@@ -83,6 +83,7 @@ public class Confirmation<T> {
      * Confirm the action has been successful for the value
      *
      * @param value What is being confirmed
+     *
      * @return true if the confirmation is valid
      */
     public boolean passed(T value) {

@@ -28,6 +28,7 @@ public abstract class ParticleAnimation extends Animation<Player> {
      * Get a variety of locations around a specified radius
      *
      * @param center The centre of the animation
+     *
      * @return The positions of it
      */
     public abstract List<Location> getPositions(Location center);

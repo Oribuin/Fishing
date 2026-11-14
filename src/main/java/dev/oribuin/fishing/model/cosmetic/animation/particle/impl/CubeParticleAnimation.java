@@ -12,7 +12,7 @@ import java.util.List;
  * Create a 3D Cube Animation for particles
  */
 @ConfigSerializable
-@SuppressWarnings({"FieldMayBeFinal"})
+@SuppressWarnings({ "FieldMayBeFinal" })
 public class CubeParticleAnimation extends ParticleAnimation {
 
     private int radiusX;
@@ -45,6 +45,7 @@ public class CubeParticleAnimation extends ParticleAnimation {
      * Get a variety of locations around a specified radius
      *
      * @param center The centre of the animation
+     *
      * @return The positions of it
      */
     @Override

@@ -34,6 +34,7 @@ public class AugmentCodexMenu extends BasicCodexMenu<Augment, AugmentCodexMenu.C
      * Get the t value as an itemstack to display
      *
      * @param value The value to show
+     *
      * @return The itemstack form
      */
     @Override

@@ -25,14 +25,16 @@ public interface FishingEvents {
      *
      * @param event The event that was called when the fish was caught
      */
-    default void onInitialCatch(@NotNull InitialFishCatchEvent event) {}
+    default void onInitialCatch(@NotNull InitialFishCatchEvent event) {
+    }
 
     /**
      * The functionality provided when the plugin figures out which fish to give the player.
      *
      * @param event The event that was called when the fish was generated
      */
-    default void onFishGenerate(@NotNull FishGenerateEvent event) {}
+    default void onFishGenerate(@NotNull FishGenerateEvent event) {
+    }
 
     /**
      * The functionality provided when a player has caught a fish and is given the fish, entropy and other rewards.
@@ -41,14 +43,16 @@ public interface FishingEvents {
      *
      * @param event The event that was called when the fish was caught
      */
-    default void onFishCatch(@NotNull FishCatchEvent event) {}
+    default void onFishCatch(@NotNull FishCatchEvent event) {
+    }
 
     /**
      * The functionality provided when a player has gutted a fish for rewards
      *
      * @param event The event that was called when the fish was gutted
      */
-    default void onFishGut(@NotNull FishGutEvent event) {}
+    default void onFishGut(@NotNull FishGutEvent event) {
+    }
 
     /**
      * The functionality provided when the plugin checks if a player could catch a fish. Use this to modify the outcome of the check
@@ -58,28 +62,32 @@ public interface FishingEvents {
      *
      * @param event The event that was called when the fish was gutted
      */
-    default void onConditionCheck(@NotNull ConditionCheckEvent event) {}
+    default void onConditionCheck(@NotNull ConditionCheckEvent event) {
+    }
 
     /**
      * The functionality provided when a fish bites the rod before it is caught
      *
      * @param event The fishing event
      */
-    default void onFishBite(@NotNull FishBiteEvent event) {}
+    default void onFishBite(@NotNull FishBiteEvent event) {
+    }
 
     /**
      * The functionality provided when a fish bites the rod before it is caught
      *
      * @param event The fishing event
      */
-    default void onCastRod(@NotNull RodCastEvent event) {}
+    default void onCastRod(@NotNull RodCastEvent event) {
+    }
 
     /**
      * The functionality provided when a player misses a fishing rod
      *
      * @param event The fishing event
      */
-    default void onFailCatch(@NotNull FailCatchEvent event) {}
+    default void onFailCatch(@NotNull FailCatchEvent event) {
+    }
 
 
 }

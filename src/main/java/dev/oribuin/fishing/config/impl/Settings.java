@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 @ConfigSerializable
-@SuppressWarnings({"FieldMayBeFinal", "FieldCanBeLocal"})
+@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 public class Settings {
 
     private boolean instantLootPickup = false;

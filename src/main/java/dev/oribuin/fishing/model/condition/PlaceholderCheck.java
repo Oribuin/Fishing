@@ -43,6 +43,7 @@ public class PlaceholderCheck {
      * @param output   The output string to check
      * @param inverted Whether the check should be inverted
      * @param required Whether the check is required to pass for the condition
+     *
      * @return The new instance of the placeholder checking class
      */
     public static PlaceholderCheck create(CheckType type, String input, String output, boolean inverted, boolean required) {
@@ -56,6 +57,7 @@ public class PlaceholderCheck {
      * @param output   The output string to check
      * @param inverted Whether the check should be inverted
      * @param required Whether the check is required to pass for the condition
+     *
      * @return The new instance of the placeholder checking class
      */
     public static PlaceholderCheck create(String input, String output, boolean inverted, boolean required) {
@@ -67,6 +69,7 @@ public class PlaceholderCheck {
      *
      * @param input  The input string to check
      * @param output The output string to check
+     *
      * @return The new instance of the placeholder checking class
      */
     public static PlaceholderCheck create(String input, String output) {
@@ -77,6 +80,7 @@ public class PlaceholderCheck {
      * Create a new instance of the placeholder checking class, used to check if a placeholder based condition is met or not
      *
      * @param input The input string to check
+     *
      * @return The new instance of the placeholder checking class
      */
     public static PlaceholderCheck create(String input) {
@@ -88,6 +92,7 @@ public class PlaceholderCheck {
      *
      * @param player       The player to check
      * @param placeholders The placeholders to apply to the input and output strings
+     *
      * @return Results in true if the condition is met
      */
     public boolean attempt(Player player, Placeholders placeholders) {
@@ -105,6 +110,7 @@ public class PlaceholderCheck {
      *
      * @param player       The player to check
      * @param placeholders The placeholders to apply to the input and output strings
+     *
      * @return Results in true if the condition is met
      */
     public boolean equals(Player player, Placeholders placeholders) {
@@ -121,6 +127,7 @@ public class PlaceholderCheck {
      *
      * @param player       The player to check
      * @param placeholders The placeholders to apply to the input and output strings
+     *
      * @return Results in true if the condition is met
      */
     public boolean contains(Player player, Placeholders placeholders) {
@@ -137,6 +144,7 @@ public class PlaceholderCheck {
      *
      * @param player       The player to check
      * @param placeholders The placeholders to apply to the input and output strings
+     *
      * @return Results in true if the condition is met
      */
     public boolean startsWith(Player player, Placeholders placeholders) {
@@ -153,6 +161,7 @@ public class PlaceholderCheck {
      *
      * @param player       The player to check
      * @param placeholders The placeholders to apply to the input and output strings
+     *
      * @return Results in true if the condition is met
      */
     public boolean endsWith(Player player, Placeholders placeholders) {
@@ -169,6 +178,7 @@ public class PlaceholderCheck {
      *
      * @param player       The player to check
      * @param placeholders The placeholders to apply to the input and output strings
+     *
      * @return Results in true if the condition is met
      */
     public boolean matches(Player player, Placeholders placeholders) {

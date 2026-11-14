@@ -79,6 +79,7 @@ public class TextInputHandler implements Listener {
      * Check whether the target is already waiting for an input
      *
      * @param target The target
+     *
      * @return The functionality to provide
      */
     public static boolean isAwaiting(Player target) {

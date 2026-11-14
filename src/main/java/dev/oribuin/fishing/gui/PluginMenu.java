@@ -91,6 +91,7 @@ public abstract class PluginMenu<T extends BaseGui, Z extends GuiConfig> {
      * Convert a slot to the required rows
      *
      * @param slot The slot
+     *
      * @return The rows
      */
     public static int slotToRows(int slot) {

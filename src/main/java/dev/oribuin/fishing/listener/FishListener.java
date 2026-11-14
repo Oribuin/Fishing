@@ -70,7 +70,8 @@ public class FishListener implements Listener {
                     eventWrapper,
                     event
             );
-            case FAILED_ATTEMPT, REEL_IN -> // failed_attempt is so inconsistent, reel in means they didn't catch anything
+            case FAILED_ATTEMPT,
+                 REEL_IN -> // failed_attempt is so inconsistent, reel in means they didn't catch anything
                     this.handleCustomEvent(
                             () -> new FailCatchEvent(event.getPlayer(), eventWrapper),
                             eventWrapper,

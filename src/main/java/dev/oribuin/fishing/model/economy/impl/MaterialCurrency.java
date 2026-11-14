@@ -18,6 +18,7 @@ public class MaterialCurrency implements Currency<Material> {
      *
      * @param player The player to check
      * @param item   The currency type to check
+     *
      * @return The amount of currency the player has
      */
     @Override
@@ -40,6 +41,7 @@ public class MaterialCurrency implements Currency<Material> {
      *
      * @param player The player who is purchasing the item
      * @param item   The item to check
+     *
      * @return If the player has enough currency
      */
     @Override

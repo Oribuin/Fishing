@@ -203,8 +203,10 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
                         ItemStack stackRod = inventory.getItem(this.config.getRodSlot());
                         ItemStack stackAugment = inventory.getItem(this.config.getAugmentSlot());
 
-                        if (stackRod != null && stackRod.getType() != Material.AIR) this.giveOrDrop(stackRod.clone(), who);
-                        if (stackAugment != null && stackAugment.getType() != Material.AIR) this.giveOrDrop(stackAugment.clone(), who);
+                        if (stackRod != null && stackRod.getType() != Material.AIR)
+                            this.giveOrDrop(stackRod.clone(), who);
+                        if (stackAugment != null && stackAugment.getType() != Material.AIR)
+                            this.giveOrDrop(stackAugment.clone(), who);
 
                         inventory.clear(this.config.getRodSlot());
                         inventory.clear(this.config.getAugmentSlot());

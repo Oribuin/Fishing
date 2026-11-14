@@ -33,6 +33,7 @@ public class IceFishingCondition extends CatchCondition {
      * This is to prevent unnecessary checks on fish that don't have the condition type.
      *
      * @param fish The fish to check for
+     *
      * @return true if the fish has the condition applied. @see {@link CatchCondition#check(Fish, Player, ItemStack, FishHook)} for the actual condition check
      */
     @Override
@@ -51,6 +52,7 @@ public class IceFishingCondition extends CatchCondition {
      * @param player The player to check
      * @param rod    The fishing rod the player is using
      * @param hook   The fishhook the player is using
+     *
      * @return Results in true if the player can catch the fish
      */
     @Override

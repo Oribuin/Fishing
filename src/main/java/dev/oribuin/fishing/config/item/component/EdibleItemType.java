@@ -10,7 +10,7 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import static io.papermc.paper.datacomponent.DataComponentTypes.FOOD;
 
 @ConfigSerializable
-@SuppressWarnings({"FieldMayBeFinal"})
+@SuppressWarnings({ "FieldMayBeFinal" })
 public class EdibleItemType extends ConstructComponent<FoodProperties> {
 
     private int nutrition;
@@ -43,6 +43,7 @@ public class EdibleItemType extends ConstructComponent<FoodProperties> {
      * Create a new EdibleConstructType object from an ItemStack object
      *
      * @param stack The EdibleConstructType object to create the ColoredStack from
+     *
      * @return The EdibleConstructType object
      */
     public static EdibleItemType from(ItemStack stack) {

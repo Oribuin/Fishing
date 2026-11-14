@@ -210,7 +210,7 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
     }
 
     @ConfigSerializable
-    @SuppressWarnings({"FieldMayBeFinal", "FieldCanBeLocal"})
+    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
     public static class Config extends GuiConfig {
 
         private int rodSlot = 44;

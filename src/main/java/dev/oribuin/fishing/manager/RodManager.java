@@ -75,6 +75,7 @@ public class RodManager implements Manager {
      *
      * @param rod       The rod to get the statistics for
      * @param statistic The statistic to get
+     *
      * @return The resulting statistic
      */
     public double getStatistic(@NotNull ItemStack rod, @NotNull PersistentDataKey<Double> statistic) {
@@ -86,6 +87,7 @@ public class RodManager implements Manager {
      * Get all the statistics of the fishing rod as a placeholder
      *
      * @param container The container to get the rod from
+     *
      * @return The resulting statistic placeholders
      */
     @NotNull
@@ -103,6 +105,7 @@ public class RodManager implements Manager {
      * Get all the statistics of the fishing rod as a placeholder
      *
      * @param container The container to get the rod from
+     *
      * @return The resulting statistic placeholders
      */
     @NotNull
@@ -117,6 +120,7 @@ public class RodManager implements Manager {
      *
      * @param stack   The fishing rod
      * @param augment The augment to apply
+     *
      * @return Whether the rod can accept the upgrade
      */
     public boolean canAccept(ItemStack stack, Augment augment) {
@@ -131,6 +135,7 @@ public class RodManager implements Manager {
      * Get the remaining amount of augment levels that can be applied to the rod
      *
      * @param stack The fishing rod
+     *
      * @return The remaining augment capacity
      */
     public int getRemainingCapacity(@Nullable ItemStack stack) {
@@ -145,6 +150,7 @@ public class RodManager implements Manager {
      * Get the current capacity of augments consumed by the fishing rod
      *
      * @param stack The fishing rod
+     *
      * @return The combined level of all augments
      */
     public int getConsumedCapacity(@Nullable ItemStack stack) {
@@ -160,6 +166,7 @@ public class RodManager implements Manager {
      * Get the maximum augment slots available on the rod
      *
      * @param stack The stack to get the capacity from
+     *
      * @return The rod
      */
     public int getMaximumCapacity(@Nullable ItemStack stack) {
@@ -177,6 +184,7 @@ public class RodManager implements Manager {
      * Find the rarity type from the fishing rod
      *
      * @param identifier The rarity identifier
+     *
      * @return The rod rarity
      */
     @Nullable
@@ -189,6 +197,7 @@ public class RodManager implements Manager {
      * Find the rarity type from the fishing rod
      *
      * @param stack The upgraded fishing rod
+     *
      * @return The rod rarity
      */
     @Nullable

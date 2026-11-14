@@ -23,6 +23,7 @@ public class SkillpointCurrency implements Currency<Integer> {
      *
      * @param player  The player to check
      * @param content The currency type to check
+     *
      * @return The amount of currency the player has
      */
     @Override
@@ -35,6 +36,7 @@ public class SkillpointCurrency implements Currency<Integer> {
      *
      * @param player  The player who is purchasing the item
      * @param content The amount to check
+     *
      * @return If the player has enough currency
      */
     @Override

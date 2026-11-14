@@ -189,7 +189,7 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
     }
 
     @ConfigSerializable
-    @SuppressWarnings({"FieldMayBeFinal"})
+    @SuppressWarnings({ "FieldMayBeFinal" })
     public static class Config extends GuiConfig {
         // TODO: Totem Privacy
 

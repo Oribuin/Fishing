@@ -173,7 +173,7 @@ public class TotemUpgradeMenu extends PluginMenu<BiPaginatedGui, TotemUpgradeMen
     }
 
     @ConfigSerializable
-    @SuppressWarnings({"FieldMayBeFinal"})
+    @SuppressWarnings({ "FieldMayBeFinal" })
     public static class Config extends GuiConfig {
 
         private MenuItem levelUpTotem = ItemConstruct.of(Material.EXPERIENCE_BOTTLE)

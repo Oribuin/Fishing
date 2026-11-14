@@ -19,11 +19,20 @@ import org.bukkit.block.data.BlockData;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.Duration;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
@@ -61,6 +70,7 @@ public final class FishUtils {
      * Create block data from a material and cache it
      *
      * @param material The material to get from the map
+     *
      * @return The blockdata to get
      */
     public static BlockData getMaterialData(@NotNull Material material) {
@@ -71,6 +81,7 @@ public final class FishUtils {
      * Convert a string to a component
      *
      * @param text The text to convert
+     *
      * @return The component
      */
     public static Component kyorify(String text) {
@@ -83,6 +94,7 @@ public final class FishUtils {
      *
      * @param text         The text to convert
      * @param placeholders The placeholders to apply
+     *
      * @return The component
      */
     public static Component kyorify(String text, Placeholders placeholders) {
@@ -93,6 +105,7 @@ public final class FishUtils {
      * Create a namespaced key from a string value, defaulting to the minecraft namespace
      *
      * @param value The value
+     *
      * @return The namespaced key
      */
     public static NamespacedKey key(String value) {
@@ -104,6 +117,7 @@ public final class FishUtils {
      * Evaluate a math expression and return the result
      *
      * @param expression The expression to evaluate
+     *
      * @return The result of the expression
      */
     public static double evaluate(String expression) {
@@ -114,6 +128,7 @@ public final class FishUtils {
      * Get a bukkit color from a hex code
      *
      * @param hex The hex code
+     *
      * @return The bukkit color
      */
     public static Color fromHex(String hex) {
@@ -134,6 +149,7 @@ public final class FishUtils {
      * Parse an integer from an object safely
      *
      * @param object The object
+     *
      * @return The integer
      */
     private static int toInt(String object) {
@@ -148,6 +164,7 @@ public final class FishUtils {
      * Convert a string to a duration
      *
      * @param input The input string
+     *
      * @return The duration
      */
     public static Duration getTime(String input) {
@@ -179,6 +196,7 @@ public final class FishUtils {
      * Format a time in milliseconds into a string
      *
      * @param time Time in milliseconds
+     *
      * @return Formatted time
      */
     public static String formatTime(long time) {
@@ -214,6 +232,7 @@ public final class FishUtils {
      *
      * @param javaPlugin The plugin
      * @param folders    The folders
+     *
      * @return The file
      */
     @NotNull
@@ -263,6 +282,7 @@ public final class FishUtils {
      * Convert a string such as "1-2" to a pair of integers
      *
      * @param height The height string
+     *
      * @return The pair of integers
      */
     public static Pair<Integer, Integer> getHeight(String height) {
@@ -287,6 +307,7 @@ public final class FishUtils {
      * @param enumClass The enum class
      * @param name      The name of the enum
      * @param <T>       The enum name
+     *
      * @return The enum
      */
     public static <T extends Enum<T>> T getEnum(Class<T> enumClass, String name, T def) {
@@ -307,6 +328,7 @@ public final class FishUtils {
      * @param enumClass The enum class
      * @param content   The content to convert
      * @param <T>       The enum type
+     *
      * @return The list of enums
      */
     public static <T extends Enum<T>> List<T> getEnumList(Class<T> enumClass, List<String> content) {
@@ -321,6 +343,7 @@ public final class FishUtils {
      *
      * @param enumValue The enum value
      * @param <T>       The enum type
+     *
      * @return The niceified string
      */
     public static <T extends Enum<T>> String niceify(T enumValue) {
@@ -332,6 +355,7 @@ public final class FishUtils {
      * Make an enum name look pretty
      *
      * @param text The enum value
+     *
      * @return The pretty enum as a string
      */
     @NotNull
@@ -353,6 +377,7 @@ public final class FishUtils {
      * Format every word in a string to be capitalized
      *
      * @param str The string to format
+     *
      * @return The formatted string
      */
     public static String capitalizeFully(String str) {
@@ -370,6 +395,7 @@ public final class FishUtils {
      * Parse a list of strings from 1-1 to a stringlist
      *
      * @param list The list to parse
+     *
      * @return The parsed list
      */
     public static List<Integer> parseList(String... list) {
@@ -396,6 +422,7 @@ public final class FishUtils {
      *
      * @param start The start of the range
      * @param end   The end of the range
+     *
      * @return A list of numbers
      */
     public static List<Integer> getNumberRange(int start, int end) {
@@ -441,6 +468,7 @@ public final class FishUtils {
      * Checks if a String contains any values for a yaml value that need to be quoted
      *
      * @param string The string to check
+     *
      * @return true if any special characters need to be escaped, otherwise false
      */
     public static boolean containsConfigSpecialCharacters(String string) {

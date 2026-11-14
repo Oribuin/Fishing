@@ -132,6 +132,7 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
      * Check whether an itemstack is a fishing augment
      *
      * @param stack The stack to check against
+     *
      * @return Whether the stack is an augment or not
      */
     private boolean isAugment(@Nullable ItemStack stack) {
@@ -215,7 +216,7 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
     }
 
     @ConfigSerializable
-    @SuppressWarnings({"FieldMayBeFinal", "FieldCanBeLocal"})
+    @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
     public static class Config extends GuiConfig {
 
         private int augmentSlot = 22;

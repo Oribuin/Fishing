@@ -33,7 +33,8 @@ public class ConditionRegistry {
     /**
      * The default constructor for the condition registry, should be empty
      */
-    public ConditionRegistry() {}
+    public ConditionRegistry() {
+    }
 
     static {
         register(AugmentCondition::new);

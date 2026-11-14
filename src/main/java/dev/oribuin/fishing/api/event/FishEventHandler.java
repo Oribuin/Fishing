@@ -28,6 +28,7 @@ public abstract class FishEventHandler implements FishingEvents, TotemEvents {
      *
      * @param eventClass The event class to register
      * @param <T>        The event type
+     *
      * @return Whether the event is registered
      */
     public <T extends Event> boolean isRegistered(@Nullable Class<T> eventClass) {

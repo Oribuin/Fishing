@@ -26,6 +26,7 @@ public interface Currency<T> {
      *
      * @param player  The player to check
      * @param content The currency type to check
+     *
      * @return The amount of currency the player has
      */
     @NotNull
@@ -36,6 +37,7 @@ public interface Currency<T> {
      *
      * @param player  The player who is purchasing the item
      * @param content The amount to check
+     *
      * @return If the player has enough currency
      */
     boolean has(@NotNull OfflinePlayer player, @NotNull T content);
@@ -60,6 +62,7 @@ public interface Currency<T> {
      * Get the Fisher object for the player
      *
      * @param player The player to get the Fisher object for
+     *
      * @return The Fisher object for the player
      */
     default Fisher getFisher(@NotNull OfflinePlayer player) {

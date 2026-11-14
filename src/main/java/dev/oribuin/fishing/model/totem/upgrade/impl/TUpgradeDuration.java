@@ -16,7 +16,7 @@ import java.util.function.Supplier;
  * A totem upgrade that increases the duration of the totem when activated
  */
 @ConfigSerializable
-@SuppressWarnings({"FieldMayBeFinal", "FieldCanBeLocal"})
+@SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
 public class TUpgradeDuration extends TotemUpgrade implements DefaultUpgrade {
 
     private String durationFormula = "150 + (<level> * 30)"; // The formula to calculate the duration of the totem (60 seconds + 30 seconds per level)
@@ -65,6 +65,7 @@ public class TUpgradeDuration extends TotemUpgrade implements DefaultUpgrade {
      * Get the additional placeholders for a totem upgrade
      *
      * @param totem The totem with the upgrade
+     *
      * @return The resulting placeholders
      */
     @Override

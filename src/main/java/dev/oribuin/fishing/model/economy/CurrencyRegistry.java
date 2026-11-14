@@ -1,6 +1,12 @@
 package dev.oribuin.fishing.model.economy;
 
-import dev.oribuin.fishing.model.economy.impl.*;
+import dev.oribuin.fishing.model.economy.impl.EntropyCurrency;
+import dev.oribuin.fishing.model.economy.impl.FishExpCurrency;
+import dev.oribuin.fishing.model.economy.impl.ItemStackCurrency;
+import dev.oribuin.fishing.model.economy.impl.MaterialCurrency;
+import dev.oribuin.fishing.model.economy.impl.PlayerExpCurrency;
+import dev.oribuin.fishing.model.economy.impl.SkillpointCurrency;
+import dev.oribuin.fishing.model.economy.impl.VaultCurrency;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -32,6 +38,7 @@ public class CurrencyRegistry {
      *
      * @param supplier The supplier to create the currency instance
      * @param <T>      The type of the currency
+     *
      * @return The currency instance
      */
     public static <T> Currency<T> register(Supplier<Currency<T>> supplier) {
@@ -44,6 +51,7 @@ public class CurrencyRegistry {
      * Get a currency instance from the currency 'name'
      *
      * @param name The currency name to get
+     *
      * @return The currency instance or null if not found
      */
     @Nullable
@@ -59,6 +67,7 @@ public class CurrencyRegistry {
      * @param name            The currency name to get
      * @param defaultCurrency The currency to return if the currency is not found
      * @param <T>             The type of the currency
+     *
      * @return The currency instance or the default currency if not found
      */
     @SuppressWarnings("unchecked")

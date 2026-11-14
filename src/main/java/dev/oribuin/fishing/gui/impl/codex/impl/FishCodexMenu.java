@@ -50,6 +50,7 @@ public class FishCodexMenu extends BasicCodexMenu<Fish, FishCodexMenu.Config> {
      * Get the t value as an itemstack to display
      *
      * @param value The value to show
+     *
      * @return The itemstack form
      */
     @Override

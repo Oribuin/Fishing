@@ -49,6 +49,7 @@ public record FishLoot(String identifier, Supplier<ItemConstruct> construct, Sup
      * Create a new fish loot item
      *
      * @param placeholders The placeholders to apply
+     *
      * @return The created itemstack
      */
     @NotNull

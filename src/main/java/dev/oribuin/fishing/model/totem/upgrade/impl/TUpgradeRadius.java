@@ -15,7 +15,7 @@ import java.util.function.Supplier;
  * A totem upgrade that increases the effective range of the totem
  */
 @ConfigSerializable
-@SuppressWarnings({"FieldMayBeFinal"})
+@SuppressWarnings({ "FieldMayBeFinal" })
 public class TUpgradeRadius extends TotemUpgrade implements DefaultUpgrade {
 
     private int baseRadius = 5;
@@ -79,6 +79,7 @@ public class TUpgradeRadius extends TotemUpgrade implements DefaultUpgrade {
      * Get the additional placeholders for a totem upgrade
      *
      * @param totem The totem with the upgrade
+     *
      * @return The resulting placeholders
      */
     @Override

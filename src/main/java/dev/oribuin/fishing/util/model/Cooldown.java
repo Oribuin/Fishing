@@ -12,6 +12,7 @@ public class Cooldown<T> {
      * Check if something is still on cooldown
      *
      * @param entry The cooldown to employ
+     *
      * @return true if on cooldown
      */
     public boolean onCooldown(T entry) {
@@ -28,6 +29,7 @@ public class Cooldown<T> {
      * Get the time remaining for something that is on cooldown
      *
      * @param entry The value on cooldown
+     *
      * @return The returning time in milliseconds
      */
     public long getTimeRemaining(T entry) {
@@ -39,6 +41,7 @@ public class Cooldown<T> {
      * Get the time remaining for something that is on cooldown
      *
      * @param entry The value on cooldown
+     *
      * @return The returning time in milliseconds
      */
     public Duration getDurationRemaining(T entry) {

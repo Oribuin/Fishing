@@ -51,7 +51,8 @@ public class TUpgradeVacuum extends TotemUpgrade implements Toggleable, TotemTic
 
 
         for (Item next : nearbyItems) {
-            if (!next.isValid() || next.isDead() || next.getOwner() != null) continue; // entity doesn't exist / shouldn't be picked up
+            if (!next.isValid() || next.isDead() || next.getOwner() != null)
+                continue; // entity doesn't exist / shouldn't be picked up
 
             ItemStack toDeposit = next.getItemStack();
             //            totem.depositBag(toDeposit);

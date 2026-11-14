@@ -208,7 +208,8 @@ public class Totem extends FishEventHandler implements PDCSerializable, AsyncTic
         if (this.active && System.currentTimeMillis() - this.lastActive > duration) {
             this.active = false;
             this.lastActive = System.currentTimeMillis();
-            if (this.display != null) this.writeContainer(this.display.getPersistentDataContainer()); // Update the totem
+            if (this.display != null)
+                this.writeContainer(this.display.getPersistentDataContainer()); // Update the totem
             if (this.foliaTask != null) this.foliaTask = PluginScheduler.cancelNull(this.foliaTask);
 
             // Call the totem activate event on upgrades

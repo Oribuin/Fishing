@@ -15,6 +15,7 @@ public enum Weather {
      * Check if the location is in the state of the weather
      *
      * @param location The location to check
+     *
      * @return If the location is in the state of the weather
      */
     public boolean isState(Location location) {
@@ -25,6 +26,7 @@ public enum Weather {
      * Get the weather in the location provided
      *
      * @param location The location to check the weather
+     *
      * @return The weather in the location
      */
     public static Weather test(Location location) {

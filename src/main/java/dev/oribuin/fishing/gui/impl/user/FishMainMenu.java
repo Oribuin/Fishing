@@ -70,7 +70,7 @@ public class FishMainMenu extends PluginMenu<Gui, FishMainMenu.Config> {
     }
 
     @ConfigSerializable
-    @SuppressWarnings({"FieldMayBeFinal"})
+    @SuppressWarnings({ "FieldMayBeFinal" })
     public static class Config extends GuiConfig {
 
         private final MenuItem userStats = ItemConstruct.of(Material.PLAYER_HEAD)

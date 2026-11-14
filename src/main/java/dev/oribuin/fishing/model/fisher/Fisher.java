@@ -84,14 +84,14 @@ public class Fisher implements ForwardingAudience.Single {
     @Override
     public String toString() {
         return "Fisher{" +
-                "uuid=" + uuid +
-                ", username=" + username +
-                ", entropy=" + entropy +
-                ", level=" + level +
-                ", experience=" + experience +
-                ", skillPoints=" + skillPoints +
-                ", skills=" + skills +
-                '}';
+               "uuid=" + uuid +
+               ", username=" + username +
+               ", entropy=" + entropy +
+               ", level=" + level +
+               ", experience=" + experience +
+               ", skillPoints=" + skillPoints +
+               ", skills=" + skills +
+               '}';
     }
 
     public UUID getUUID() {

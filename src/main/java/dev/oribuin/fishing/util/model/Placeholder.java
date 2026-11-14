@@ -17,6 +17,7 @@ public interface Placeholder {
      * Append a collection of {@link Placeholders} in compound with the current one
      *
      * @param toAppend The placeholder to append
+     *
      * @return A compiled {@link Placeholders}
      */
     default Placeholders placeholders(Placeholders... toAppend) {

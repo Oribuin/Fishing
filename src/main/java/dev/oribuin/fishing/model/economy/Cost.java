@@ -8,7 +8,7 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
  * The cost of an item or upgrade in the fishing plugin
  */
 @ConfigSerializable
-@SuppressWarnings({"FieldsMaybeFinal"})
+@SuppressWarnings({ "FieldsMaybeFinal" })
 public class Cost<T> {
 
     private final T price;
@@ -40,6 +40,7 @@ public class Cost<T> {
      * @param currency The currency to use
      * @param price    The amount of currency to use
      * @param <T>      The type of currency
+     *
      * @return The cost object
      */
     public static <T> Cost<T> of(@NotNull Currency<T> currency, @NotNull T price) {
@@ -68,6 +69,7 @@ public class Cost<T> {
      * Get the amount of currency the player has
      *
      * @param player The player to check
+     *
      * @return The amount of currency the player has
      */
     public @NotNull Number amount(@NotNull OfflinePlayer player) {
@@ -78,6 +80,7 @@ public class Cost<T> {
      * Check if the player has enough currency to purchase an item
      *
      * @param player The player who is purchasing the item
+     *
      * @return If the player has enough currency
      */
     public boolean has(@NotNull OfflinePlayer player) {
@@ -105,8 +108,8 @@ public class Cost<T> {
     @Override
     public String toString() {
         return "Cost{" +
-                "price=" + price +
-                ", currency=" + currency.name() +
-                '}';
+               "price=" + price +
+               ", currency=" + currency.name() +
+               '}';
     }
 }
