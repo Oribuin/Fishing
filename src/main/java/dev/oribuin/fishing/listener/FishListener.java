@@ -22,7 +22,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -149,13 +148,7 @@ public class FishListener implements Listener {
 
             // Give the fish to the player
             if (Settings.get().isInstantLootPickup()) {
-                PlayerInventory inv = event.getPlayer().getInventory();
-                if (inv.firstEmpty() == -1) {
-                    event.getPlayer().getWorld().dropItem(event.getPlayer().getLocation(), resultItem);
-                    continue;
-                }
-
-                inv.addItem(resultItem);
+                event.getPlayer().give(List.of(resultItem), true);
             } else {
                 Item item = event.getPlayer().getWorld().dropItem(event.getHook().getLocation(), resultItem);
                 Location playerLoc = event.getPlayer().getLocation().toCenterLocation();

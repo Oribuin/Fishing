@@ -194,7 +194,7 @@ public class DataManager implements Manager {
         statement.setString(2, fisher.getUsername());
         statement.setInt(3, fisher.getEntropy());
         statement.setInt(4, fisher.getLevel());
-        statement.setInt(5, fisher.getExperience());
+        statement.setDouble(5, fisher.getExperience());
         statement.setInt(6, fisher.getSkillPoints());
         statement.setString(7, GSON.toJson(new PlayerSkills(fisher.getSkills())));
         statement.executeUpdate();
@@ -320,7 +320,7 @@ public class DataManager implements Manager {
                                               "`username` VARCHAR(24) NULL," +
                                               "`entropy` INT NOT NULL," +
                                               "`level` INT NOT NULL," +
-                                              "`experience` INT NOT NULL," +
+                                              "`experience` DOUBLE NOT NULL," +
                                               "`skill_points` INT NOT NULL," +
                                               "`skills` TEXT NOT NULL" +
                                               ")";

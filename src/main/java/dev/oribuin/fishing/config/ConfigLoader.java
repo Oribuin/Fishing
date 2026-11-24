@@ -70,6 +70,7 @@ public class ConfigLoader {
      * @param parent The parent directory for it to be placed in
      * @param name   The name of the file
      */
+    @NotNull
     public <T> T loadConfig(@NotNull Class<T> config, @Nullable Path parent, @Nullable String name) {
 
         Path path = parent != null ? this.directory.resolve(parent) : this.directory;
@@ -108,7 +109,7 @@ public class ConfigLoader {
      * @param config The config to load
      * @param name   The name of the file
      */
-    @Nullable
+    @NotNull
     public <T> T loadConfig(@NotNull Class<T> config, @Nullable String name) {
         return this.loadConfig(config, null, name);
     }

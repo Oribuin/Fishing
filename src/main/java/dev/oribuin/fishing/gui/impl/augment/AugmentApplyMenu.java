@@ -1,6 +1,7 @@
 package dev.oribuin.fishing.gui.impl.augment;
 
 import dev.oribuin.fishing.FishingPlugin;
+import dev.oribuin.fishing.config.TextMessage;
 import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
@@ -21,6 +22,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
@@ -36,7 +38,7 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
     /**
      * Creates a new menu for the plugin to use
      */
-    public AugmentApplyMenu(FishingPlugin plugin, Player player) {
+    public AugmentApplyMenu(@NotNull FishingPlugin plugin, @NotNull Player player) {
         super(plugin, AugmentApplyMenu.Config.class);
         this.gui = this.createMenu().get();
 
@@ -73,8 +75,7 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
             return;
         }
 
-        // todo: consider putting this as a tickable to check
-
+        // apply augment item
         this.config.getApplyAugment().update(this.gui, event -> {
             AugmentManager manager = plugin.getAugmentManager();
             Player who = (Player) event.getWhoClicked();
@@ -85,29 +86,29 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
             ItemStack augmentStack = event.getInventory().getItem(this.config.getAugmentSlot());
             Augment augment = manager.getAugmentStack(augmentStack);
             if (augmentStack == null || augment == null) {
-                who.sendMessage("need to place an augment");
+                this.config.getNoAugmentAvailable().send(who);
                 return;
             }
 
             if (augmentStack.getAmount() != 1) {
-                who.sendMessage("You can only apply one augment at a time.");
+                this.config.getOnlyOneAugment().send(who);
                 return;
             }
 
             if (!augment.canUse(who)) {
-                who.sendMessage("player cannot use this augment");
+                this.config.getCantUseAugment().send(who);
                 return;
             }
 
             int level = augment.getLevel();
             if (!augment.doesAccept(rodStack, level)) {
-                who.sendMessage("level too high for this rod :/");
+                this.config.getAugmentMaxLevel().send(who);
                 return;
             }
 
             // TODO: Add augment upgrading then re-enable this
             //            if (!this.plugin.getRodManager().canAccept(rodStack, augment)) {
-            //                who.sendMessage("your fishing rod does not have enough slots for this augment");
+            //                this.config.getNoAvailableSlots().send(who);
             //                return;
             //            }
 
@@ -119,7 +120,7 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
             Map<String, Augment> augments = manager.getAugments(rodStack.clone());
             augments.put(augment.getName(), augment);
             manager.applyAugments(rodStack, augments);
-            who.sendMessage("Successfully applied the augment to the fishing rod.");
+            this.config.getAppliedAugment().send(who, augment.getPlaceholders());
         });
         // endregion
     }
@@ -245,6 +246,13 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
         private int rodSlot = 20;
         private int augmentSlot = 24;
 
+        private TextMessage onlyOneAugment = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>You can only apply one augment at a time");
+        private TextMessage noAugmentAvailable = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>You need to add an augment to apply to the rod");
+        private TextMessage cantUseAugment = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>You cannot apply an augment that you don't have unlocked");
+        private TextMessage augmentMaxLevel = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>This augment is already at max level");
+        private TextMessage noAvailableSlots = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>Your fishing rod does not have the space to apply this augment");
+        private TextMessage appliedAugment = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>You have successfully applied <#93bc80><display_name> <level_roman><white> to this rod");
+
         private MenuItem augmentInfo = ItemConstruct.of(Material.KNOWLEDGE_BOOK)
                 .setName("<white>[<#94bc80><bold>What are Augments?</bold><white>]")
                 .setLore(
@@ -327,6 +335,31 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
 
         public int getAugmentSlot() {
             return augmentSlot;
+        }
+
+
+        public TextMessage getOnlyOneAugment() {
+            return onlyOneAugment;
+        }
+
+        public TextMessage getNoAugmentAvailable() {
+            return noAugmentAvailable;
+        }
+
+        public TextMessage getCantUseAugment() {
+            return cantUseAugment;
+        }
+
+        public TextMessage getAugmentMaxLevel() {
+            return augmentMaxLevel;
+        }
+
+        public TextMessage getNoAvailableSlots() {
+            return noAvailableSlots;
+        }
+
+        public TextMessage getAppliedAugment() {
+            return appliedAugment;
         }
 
         public MenuItem getAugmentInfo() {

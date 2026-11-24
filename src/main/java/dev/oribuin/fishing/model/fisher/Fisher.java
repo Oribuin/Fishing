@@ -20,7 +20,7 @@ public class Fisher implements ForwardingAudience.Single {
     private String username;
     private int entropy;
     private int level;
-    private int experience;
+    private double experience;
     private int skillPoints;
     private Map<String, Integer> skills;
 
@@ -122,11 +122,11 @@ public class Fisher implements ForwardingAudience.Single {
         this.level = level;
     }
 
-    public int getExperience() {
+    public double getExperience() {
         return this.experience;
     }
 
-    public void setExperience(int experience) {
+    public void setExperience(double experience) {
         this.experience = experience;
     }
 

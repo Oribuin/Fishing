@@ -3,7 +3,9 @@ package dev.oribuin.fishing.config.item;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
+@ConfigSerializable
 public abstract class ConstructComponent<T> {
 
     protected boolean enabled = true;

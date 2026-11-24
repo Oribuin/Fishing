@@ -1,6 +1,7 @@
 package dev.oribuin.fishing.gui.impl.augment;
 
 import dev.oribuin.fishing.FishingPlugin;
+import dev.oribuin.fishing.config.TextMessage;
 import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
@@ -221,6 +222,11 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
 
         private int augmentSlot = 22;
 
+        private TextMessage onlyOneAugment = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>You can only upgrade one augment a time");
+        private TextMessage noAugmentAvailable = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>You need to add an augment to upgrade");
+        private TextMessage cantUseAugment = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>You cannot upgrade an augment that you cannot use");
+        private TextMessage noAvailableSlots = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>Your fishing rod does not have the space to apply this augment");
+        private TextMessage appliedAugment = new TextMessage("<#93bc80><b>Fishing</b> <gray>| <white>Your fishing rod does not have the space to apply this augment");
         private MenuItem augmentInfo = ItemConstruct.of(Material.KNOWLEDGE_BOOK)
                 .setName("<white>[<#94bc80><bold>What are Augments?</bold><white>]") // TODO: Augment Upgrading
                 .setLore(

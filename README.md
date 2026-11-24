@@ -73,6 +73,7 @@ If an augment is applied to a rod and causes the slot capacity to be exceeded, I
 - Indulge (Chance to increase the player's saturation level)
 - Make It Rain (Chance to rain multiple fish on the player at once)
 - Rain Dance (While the weather is raining, allows the user to catch multiple fish at once)
+- Thunder (Chance to strike water causing all fish to be electrified, increasing sell value for a period of time)
 
 ### Totem
 
@@ -81,7 +82,6 @@ Totems are entities placed by players to provide a buff to nearby users while ac
 #### Upgrade Ideas
 
 - Gravity Well (Pulls nearby items towards the totem)
-- Vacuum (Automatically picks up nearby fish in a withdrawal only inventory)
 - Torrent (Increased By Speed by adding fake rain)
 
 ### Skills

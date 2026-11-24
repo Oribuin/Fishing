@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
 
-public class FishExpCurrency implements Currency<Integer> {
+public class FishExpCurrency implements Currency<Double> {
 
     /**
      * @return The name of the currency
@@ -27,7 +27,7 @@ public class FishExpCurrency implements Currency<Integer> {
      * @return The amount of currency the player has
      */
     @Override
-    public @NotNull Number amount(@NotNull OfflinePlayer player, @NotNull Integer content) {
+    public @NotNull Number amount(@NotNull OfflinePlayer player, @NotNull Double content) {
         return this.getFisher(player).getExperience();
     }
 
@@ -40,7 +40,7 @@ public class FishExpCurrency implements Currency<Integer> {
      * @return If the player has enough currency
      */
     @Override
-    public boolean has(@NotNull OfflinePlayer player, @NotNull Integer content) {
+    public boolean has(@NotNull OfflinePlayer player, @NotNull Double content) {
         return this.amount(player, content).intValue() >= content;
     }
 
@@ -51,7 +51,7 @@ public class FishExpCurrency implements Currency<Integer> {
      * @param amount The amount to give
      */
     @Override
-    public void give(@NotNull OfflinePlayer player, @NotNull Integer amount) {
+    public void give(@NotNull OfflinePlayer player, @NotNull Double amount) {
         Fisher fisher = this.getFisher(player);
         fisher.setExperience(fisher.getExperience() + amount);
         this.saveUser(fisher);
@@ -64,7 +64,7 @@ public class FishExpCurrency implements Currency<Integer> {
      * @param amount The amount to take
      */
     @Override
-    public void take(@NotNull OfflinePlayer player, @NotNull Integer amount) {
+    public void take(@NotNull OfflinePlayer player, @NotNull Double amount) {
         Fisher fisher = this.getFisher(player);
         fisher.setExperience(fisher.getExperience() - amount);
         this.saveUser(fisher);
@@ -76,8 +76,8 @@ public class FishExpCurrency implements Currency<Integer> {
      * @return The empty value
      */
     @Override
-    public @NotNull Supplier<Integer> getEmpty() {
-        return () -> 0;
+    public @NotNull Supplier<Double> getEmpty() {
+        return () -> 0.0;
     }
 
     /**

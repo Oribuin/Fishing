@@ -96,7 +96,7 @@ public class TextMessage {
      *
      * @param audience The audience to send the message to
      */
-    public void send(Audience audience) {
+    public void send(@NotNull Audience audience) {
         this.send(audience, null, Placeholders.empty());
     }
 
@@ -106,7 +106,7 @@ public class TextMessage {
      * @param audience The audience to send the message to
      * @param target   The placeholderapi target
      */
-    public void send(Audience audience, Player target) {
+    public void send(@NotNull Audience audience, @Nullable Player target) {
         this.send(audience, target, Placeholders.empty());
     }
 
@@ -114,10 +114,10 @@ public class TextMessage {
      * Send a message to players with
      *
      * @param audience     The audience to send the message to
-     * @param Placeholders The plugin defined Placeholders
+     * @param placeholders The plugin defined Placeholders
      */
-    public void send(Audience audience, Placeholders Placeholders) {
-        this.send(audience, null, Placeholders);
+    public void send(@NotNull Audience audience, @NotNull Placeholders placeholders) {
+        this.send(audience, null, placeholders);
     }
 
     /**
@@ -126,7 +126,7 @@ public class TextMessage {
      * @param audience     The audience to send the message to
      * @param Placeholders The plugin defined Placeholders
      */
-    public void send(Audience audience, Object... Placeholders) {
+    public void send(@NotNull Audience audience, Object... Placeholders) {
         this.send(audience, null, Placeholders);
     }
 
@@ -137,7 +137,7 @@ public class TextMessage {
      * @param target       The placeholderapi target
      * @param placeholders The plugin defined Placeholders
      */
-    public void send(Audience audience, Player target, Object... placeholders) {
+    public void send(@NotNull Audience audience, @Nullable Player target, Object... placeholders) {
         Placeholders.Builder builder = Placeholders.builder();
         for (int i = 0; i < placeholders.length; i += 2) {
             if (placeholders[i] instanceof String placeholder) {
@@ -159,7 +159,7 @@ public class TextMessage {
      * @param target       The placeholderapi target
      * @param Placeholders The plugin defined Placeholders
      */
-    public void send(Audience audience, Player target, Placeholders Placeholders) {
+    public void send(Audience audience, @org.jspecify.annotations.Nullable Player target, Placeholders Placeholders) {
         if (this.message != null && !this.message.isEmpty()) {
             audience.sendMessage(this.parse(this.message, target, Placeholders));
         }

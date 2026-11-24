@@ -12,6 +12,7 @@ import dev.oribuin.fishing.model.fisher.Fisher;
 import dev.oribuin.fishing.storage.util.PDCSerializable;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
+import dev.oribuin.fishing.util.math.RomanNumber;
 import io.papermc.paper.persistence.PersistentDataContainerView;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -45,10 +46,7 @@ import static dev.oribuin.fishing.storage.util.KeyRegistry.*;
 public abstract class Augment extends FishEventHandler implements PDCSerializable {
 
     public static final BiConsumer<Augment, ItemStack> STACK_FUNCTION = (augment, stack) ->
-            stack.editPersistentDataContainer(container -> {
-                container.set(AUGMENT_TYPE, augment.getName());
-                augment.writeContainer(container);
-            });
+            stack.editPersistentDataContainer(augment::writeContainer);
 
     protected transient final Random random = ThreadLocalRandom.current();
     protected transient final String name;
@@ -138,6 +136,7 @@ public abstract class Augment extends FishEventHandler implements PDCSerializabl
      */
     @Override
     public void writeContainer(PersistentDataContainer container) {
+        container.set(AUGMENT_TYPE, this.getName());
         container.set(AUGMENT_LEVEL, Math.min(this.getLevel(), this.getMaxLevel()));
     }
 
@@ -258,6 +257,7 @@ public abstract class Augment extends FishEventHandler implements PDCSerializabl
                 .add("display_line", this.displayLine)
                 .add("permission", this.permission)
                 .add("level", this.level)
+                .add("level_roman", RomanNumber.toRoman(this.level))
                 .build();
     }
 

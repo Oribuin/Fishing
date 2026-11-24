@@ -17,6 +17,8 @@ import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
 import org.incendo.cloud.annotations.Permission;
 
+import java.util.List;
+
 public class GiveCommand implements FishCommand {
 
     private final FishingPlugin plugin;
@@ -55,7 +57,7 @@ public class GiveCommand implements FishCommand {
             return;
         }
 
-        target.getInventory().addItem(item.asQuantity(amount));
+        target.give(List.of(item.asQuantity(amount)), true);
         PluginMessages.get().getGivenItem().send(sender,
                 "target", target.getName(),
                 "amount", amount,
@@ -89,7 +91,7 @@ public class GiveCommand implements FishCommand {
             return;
         }
 
-        target.getInventory().addItem(item.asQuantity(amount));
+        target.give(List.of(item.asQuantity(amount)), true);
         PluginMessages.get().getGivenItem().send(sender,
                 "target", target.getName(),
                 "amount", amount,
@@ -115,12 +117,7 @@ public class GiveCommand implements FishCommand {
         ItemStack itemStack = TotemConfig.get().getTotemItem().create(totem.getPlaceholders()).clone();
         totem.saveTo(itemStack);
 
-        if (target.getInventory().firstEmpty() == -1) {
-            PluginMessages.get().getFullInventory().send(sender); // TODO: Drop items on the ground
-            return;
-        }
-
-        target.getInventory().addItem(itemStack.asQuantity(amount));
+        target.give(List.of(itemStack.asQuantity(amount)), true);
         PluginMessages.get().getGivenItem().send(sender,
                 "target", target.getName(),
                 "amount", amount,

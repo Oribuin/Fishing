@@ -26,7 +26,7 @@ public class CurrencyRegistry {
 
     private static final Map<String, Currency<?>> registered = new HashMap<>();
     public static final Currency<Integer> ENTROPY = register(EntropyCurrency::new);
-    public static final Currency<Integer> FISH_EXP = register(FishExpCurrency::new);
+    public static final Currency<Double> FISH_EXP = register(FishExpCurrency::new);
     public static final Currency<Integer> PLAYER_EXP = register(PlayerExpCurrency::new);
     public static final Currency<Integer> SKILLPOINTS = register(SkillpointCurrency::new);
     public static final Currency<Double> VAULT = register(VaultCurrency::new);

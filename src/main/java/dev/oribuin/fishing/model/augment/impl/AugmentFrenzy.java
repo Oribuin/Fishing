@@ -69,7 +69,7 @@ public class AugmentFrenzy extends Augment {
 
         int fishCaught = this.minimumFish + (int) (Math.random() * (this.maximumFish - this.minimumFish));
         event.setAmountToCatch(event.getAmountToCatch() + fishCaught);
-        ADDITIONAL.put(event.getPlayer().getUniqueId(), System.currentTimeMillis());
+        if (fishCaught > 1) ADDITIONAL.put(event.getPlayer().getUniqueId(), System.currentTimeMillis());
     }
 
     /**

@@ -111,7 +111,7 @@ public class AugmentManager implements Manager {
      * @return The augment
      */
     @SuppressWarnings("unchecked")
-    public <T extends Augment> T getAugment(String identifier) {
+    public <T extends Augment> @Nullable T getAugment(@Nullable String identifier) {
         if (identifier == null) return null;
 
         Supplier<? extends Augment> supplier = augments.get(identifier);
