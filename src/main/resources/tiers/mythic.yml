@@ -7,14 +7,14 @@ sell-money: 15000 # Money reward when the fish is sold in the fish store
 catch-experience: 6000 # The fishing experience rewarded when the fish is caught
 natural-experience: 5 # The natural minecraft experience rewarded when the fish is caught
 tier-display:
-  type: NETHERITE_INGOT
+  material: NETHERITE_INGOT
   name: '<white>[<#db4675><bold>Mythic</bold><white>]'
   lore:
     - '<gray>The rarest of all fish, these fish'
     - '<gray>provide exceptional value.'
   glowing: true
 item:
-  type: COD
+  material: TROPICAL_FISH
   name: '<#db4675><bold><name>'
   lore:
     - ''

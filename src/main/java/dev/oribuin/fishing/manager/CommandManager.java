@@ -11,6 +11,7 @@ import dev.oribuin.fishing.command.impl.DebugCommand;
 import dev.oribuin.fishing.command.impl.GiveCommand;
 import dev.oribuin.fishing.command.impl.MenuCommand;
 import dev.oribuin.fishing.command.impl.ReloadCommand;
+import dev.oribuin.fishing.command.impl.TestCommand;
 import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.model.fish.Fish;
@@ -84,7 +85,8 @@ public class CommandManager extends LegacyPaperCommandManager<CommandSender> imp
                 new DebugCommand(this.plugin),
                 new GiveCommand(this.plugin),
                 new MenuCommand(this.plugin),
-                new ReloadCommand(this.plugin)
+                new ReloadCommand(this.plugin),
+                new TestCommand(this.plugin)
         );
     }
 
@@ -94,7 +96,7 @@ public class CommandManager extends LegacyPaperCommandManager<CommandSender> imp
      * @param plugin The plugin reloading
      */
     @Override
-    public void reload(FishingPlugin plugin) {
+    public void reload(@NotNull FishingPlugin plugin) {
     }
 
     /**
@@ -103,7 +105,7 @@ public class CommandManager extends LegacyPaperCommandManager<CommandSender> imp
      * @param plugin The plugin being disabled
      */
     @Override
-    public void disable(FishingPlugin plugin) {
+    public void disable(@NotNull FishingPlugin plugin) {
     }
 
     /**

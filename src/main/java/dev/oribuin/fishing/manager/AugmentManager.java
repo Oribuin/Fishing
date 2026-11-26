@@ -59,7 +59,7 @@ public class AugmentManager implements Manager {
      * @param plugin The plugin reloading
      */
     @Override
-    public void reload(FishingPlugin plugin) {
+    public void reload(@NotNull FishingPlugin plugin) {
         loader.reload();
         register("failure", AugmentFailure.class);
         register("biome_blend", AugmentBiomeBlend.class);
@@ -81,7 +81,7 @@ public class AugmentManager implements Manager {
      * @param plugin The plugin being disabled
      */
     @Override
-    public void disable(FishingPlugin plugin) {
+    public void disable(@NotNull FishingPlugin plugin) {
         loader.close();
         augments.clear();
     }

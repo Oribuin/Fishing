@@ -21,7 +21,7 @@ public class DatabaseSettings {
     private int port = 3306;
 
     @Comment("The MySQL Database Name")
-    private String databaseName = "";
+    private String databaseName = "plugins";
 
     @Comment("The MySQL Username")
     private String username = "";

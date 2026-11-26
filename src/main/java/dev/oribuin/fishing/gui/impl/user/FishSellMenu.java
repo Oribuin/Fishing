@@ -226,15 +226,21 @@ public class FishSellMenu extends PluginMenu<Gui, FishSellMenu.Config> {
         private MenuItem sellFish = ItemConstruct.of(Material.EMERALD)
                 .setName("<white>[<#94bc80><bold>Sell Fish</bold><white>]")
                 .setLore(
-                        "<gray>Sell all the fish that you have",
-                        "<gray>placed inside the menu for money"
+                        " <#93bc80>| <white>Sell all of the fish that are ",
+                        " <#93bc80>| <white>currently placed in the menu",
+                        " ",
+                        " <#93bc80>» <white>Left click to sell"
                 )
                 .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(40);
 
         private MenuItem mainMenu = ItemConstruct.of(Material.ARROW)
                 .setName("<white>[<#94bc80><bold>Main Menu</bold><white>]")
-                .setLore("<gray>Click to go back to the main menu")
+                .setLore(
+                        " <#93bc80>| <white>Go back to the main menu",
+                        " ",
+                        " <#93bc80>» <white>Left click to proceed"
+                )
                 .asMenuItem(36);
 
 

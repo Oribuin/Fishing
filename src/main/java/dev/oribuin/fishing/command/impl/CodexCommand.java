@@ -3,6 +3,7 @@ package dev.oribuin.fishing.command.impl;
 import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.command.FishCommand;
 import dev.oribuin.fishing.gui.impl.codex.impl.AugmentCodexMenu;
+import dev.oribuin.fishing.gui.impl.codex.impl.CodexMainMenu;
 import dev.oribuin.fishing.gui.impl.codex.impl.TierCodexMenu;
 import dev.oribuin.fishing.scheduler.PluginScheduler;
 import org.bukkit.command.CommandSender;
@@ -28,11 +29,26 @@ public class CodexCommand implements FishCommand {
      * Open the fish codex for a player
      *
      * @param sender The sender running the command
+     * @param target The target receiving the augment
+     */
+    @Command("fishing|fish codex")
+    @Permission("fishing.codex")
+    @CommandDescription("Gives the player a specified augment")
+    public void execute(CommandSender sender, Player target) {
+        if (target == null && sender instanceof Player player) target = player;
+        if (target == null) return;
+        new CodexMainMenu(this.plugin, target).open(target);
+    }
+    
+    /**
+     * Open the fish codex for a player
+     *
+     * @param sender The sender running the command
      * @param type   The type of codex being opened
      * @param target The target receiving the augment
      */
     @Command("fishing|fish codex <type> [target]")
-    @Permission("fishing.give")
+    @Permission("fishing.codex")
     @CommandDescription("Gives the player a specified augment")
     public void execute(CommandSender sender, CodexType type, Player target) {
         if (target == null && sender instanceof Player player) target = player;

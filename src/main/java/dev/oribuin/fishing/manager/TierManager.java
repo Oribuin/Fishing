@@ -42,7 +42,7 @@ public class TierManager implements Manager {
      * @param plugin The plugin reloading
      */
     @Override
-    public void reload(FishingPlugin plugin) {
+    public void reload(@NotNull FishingPlugin plugin) {
         File tierFolder = new File(this.plugin.getDataFolder(), "tiers");
 
         // Load all the tiers from the config files in the folder
@@ -118,7 +118,7 @@ public class TierManager implements Manager {
      * @param plugin The plugin being disabled
      */
     @Override
-    public void disable(FishingPlugin plugin) {
+    public void disable(@NotNull FishingPlugin plugin) {
         for (Tier tier : new HashMap<>(this.tiers).values()) {
             tier.getConfigHandler().unload();
         }

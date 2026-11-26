@@ -5,11 +5,13 @@ import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.gui.GuiConfig;
 import dev.oribuin.fishing.gui.MenuItem;
 import dev.oribuin.fishing.gui.PluginMenu;
+import dev.oribuin.fishing.gui.impl.codex.impl.CodexMainMenu;
 import dev.oribuin.fishing.util.Placeholders;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -68,7 +70,8 @@ public abstract class BasicCodexMenu<T, Z extends BasicCodexMenu.CodexGuiConfig>
                     this.config.getPreviousPage().place(paginatedGui, Placeholders.empty(), event -> gui.previous());
                     this.config.getNextPage().place(paginatedGui, Placeholders.empty(), event -> gui.next());
                     this.config.getCodexMainMenu().place(paginatedGui, Placeholders.empty(), event -> {
-                        // TODO
+                        Player clicked = (Player) event.getWhoClicked();
+                        new CodexMainMenu(this.plugin, clicked).open(clicked);
                     });
                 })
                 .create();

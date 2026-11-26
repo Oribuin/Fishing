@@ -46,7 +46,7 @@ public class DataManager implements Manager {
      *
      * @param plugin The plugin reloading
      */
-    public void reload(FishingPlugin plugin) {
+    public void reload(@NotNull FishingPlugin plugin) {
         this.disable(plugin);
 
         DatabaseSettings sqlConfig = DatabaseSettings.get();
@@ -83,8 +83,6 @@ public class DataManager implements Manager {
         Collection<UUID> uuids = Bukkit.getOnlinePlayers().stream().map(Player::getUniqueId).toList();
         this.loadBatch(uuids);
 
-        // Load all the totems in the plugin 
-
     }
 
     /**
@@ -92,7 +90,7 @@ public class DataManager implements Manager {
      *
      * @param plugin The plugin being disabled
      */
-    public void disable(FishingPlugin plugin) {
+    public void disable(@NotNull FishingPlugin plugin) {
         if (this.connector != null) {
             // Wait for all connections to finish
             long now = System.currentTimeMillis();

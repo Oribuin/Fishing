@@ -7,6 +7,7 @@ import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.gui.GuiConfig;
 import dev.oribuin.fishing.gui.MenuItem;
 import dev.oribuin.fishing.gui.PluginMenu;
+import dev.oribuin.fishing.gui.impl.codex.impl.CodexMainMenu;
 import dev.oribuin.fishing.model.fisher.Fisher;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
@@ -39,18 +40,17 @@ public class FishMainMenu extends PluginMenu<Gui, FishMainMenu.Config> {
         this.config.getUserStats().place(this.gui, placeholders); // TODO: Open stats menu
         this.config.getGuttingStation().place(this.gui, placeholders, event -> {
             Player clicked = (Player) event.getWhoClicked();
-            FishGutMenu sellMenu = new FishGutMenu(plugin, clicked);
-            sellMenu.open(clicked);
+            new FishGutMenu(plugin, clicked).open(clicked);
         });
 
         this.config.getSellingStation().place(this.gui, placeholders, event -> {
             Player clicked = (Player) event.getWhoClicked();
-            FishSellMenu sellMenu = new FishSellMenu(plugin, clicked);
-            sellMenu.open(clicked);
+            new FishSellMenu(plugin, clicked).open(clicked);
         });
 
         this.config.getCodexMenu().place(this.gui, placeholders, event -> {
-            // TODO: Codex menu;
+            Player clicked = (Player) event.getWhoClicked();
+            new CodexMainMenu(this.plugin, clicked).open(clicked);
         });
         // endregion
     }
@@ -94,8 +94,10 @@ public class FishMainMenu extends PluginMenu<Gui, FishMainMenu.Config> {
         private MenuItem guttingStation = ItemConstruct.of(Material.PAPER)
                 .setName("<white>[<#94bc80><bold>Gut Fish</bold><white>]")
                 .setLore(
-                        "<gray>Gut all the fish that you have",
-                        "<gray>placed inside the menu for entropy"
+                        " <#93bc80>| <white>Gut all of your fish to earn entropy",
+                        " <#93bc80>| <white>to help you upgrade your gear",
+                        " ",
+                        " <#93bc80>» <white>Left click to proceed"
                 )
                 .apply(x -> {
                     x.setGlowing(ConstructType.GLOWING.get());
@@ -106,16 +108,21 @@ public class FishMainMenu extends PluginMenu<Gui, FishMainMenu.Config> {
         private MenuItem sellingStation = ItemConstruct.of(Material.EMERALD)
                 .setName("<white>[<#94bc80><bold>Selling Station</bold><white>]")
                 .setLore(
-                        "<gray>Sell your fish to exchange them",
-                        "<gray>for money"
+                        " <#93bc80>| <white>Sell all of your fish",
+                        " <#93bc80>| <white>for a profit",
+                        " ",
+                        " <#93bc80>» <white>Left click to proceed"
                 )
                 .asMenuItem(20);
 
         private MenuItem codexMenu = ItemConstruct.of(Material.KNOWLEDGE_BOOK)
                 .setName("<white>[<#94bc80><bold>The Codex</bold><white>]")
                 .setLore(
-                        "<gray>Click to view information about",
-                        "<gray>varies things within the plugin"
+                        " <#93bc80>| <white>View all the important information",
+                        " <#93bc80>| <white>about different features within",
+                        " <#93bc80>| <white>the plugin for you to use",
+                        " ",
+                        " <#93bc80>» <white>Left click to proceed"
                 )
                 .asMenuItem(21);
 

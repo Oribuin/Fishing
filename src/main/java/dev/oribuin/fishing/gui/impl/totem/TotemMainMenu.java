@@ -200,8 +200,10 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
         private MenuItem totemName = ItemConstruct.of(Material.NAME_TAG)
                 .setName("<white>[<#94bc80><bold>Totem Name</bold><white>]")
                 .setLore(
-                        "<gray>Change the display name for this",
-                        "<gray>fishing totem"
+                        " <#93bc80>| <white>The display name for your",
+                        " <#93bc80>| <white>fishing totem",
+                        " ",
+                        " <#93bc80>» <white>Left click to change"
                 )
                 .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(20);
@@ -209,13 +211,14 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
         private MenuItem totemUpgrades = ItemConstruct.of(Material.PAPER)
                 .setName("<white>[<#94bc80><bold>Totem Upgrades</bold><white>]")
                 .setLore(
-                        "<gray>Click here to view and level",
-                        "<gray>up this fishing totem",
+                        " <#93bc80>| <white>Level up your totem and unlock",
+                        " <#93bc80>| <white>new upgrades and abilities",
                         "",
-                        "<#94bc80>Levels:",
-                        " <#94bc80>- <white>Radius: <#94bc80><upgrade_radius>",
-                        " <#94bc80>- <white>Duration: <#94bc80><upgrade_duration>",
-                        " <#94bc80>- <white>Cooldown: <#94bc80><upgrade_cooldown>"
+                        " <#94bc80>| <white>Radius: <#94bc80><upgrade_radius>",
+                        " <#94bc80>| <white>Duration: <#94bc80><upgrade_duration>",
+                        " <#94bc80>| <white>Cooldown: <#94bc80><upgrade_cooldown>",
+                        " ",
+                        " <#93bc80>» <white>Left click to change"
                 )
                 .apply(wrapper -> {
                     wrapper.setGlowing(ConstructType.GLOWING.get());

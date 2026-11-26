@@ -218,8 +218,10 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
         private MenuItem gutFish = ItemConstruct.of(Material.PAPER)
                 .setName("<white>[<#94bc80><bold>Gut Fish</bold><white>]")
                 .setLore(
-                        "<gray>Gut all the fish that you have",
-                        "<gray>placed inside the menu for entropy"
+                        " <#93bc80>| <white>Gut all of the fish that are ",
+                        " <#93bc80>| <white>currently placed in the menu",
+                        " ",
+                        " <#93bc80>» <white>Left click to gut"
                 )
                 .apply(wrapper -> {
                     wrapper.setGlowing(ConstructType.GLOWING.get());
@@ -229,7 +231,11 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
 
         private MenuItem mainMenu = ItemConstruct.of(Material.ARROW)
                 .setName("<white>[<#94bc80><bold>Main Menu</bold><white>]")
-                .setLore("<gray>Click to go back to the main menu")
+                .setLore(
+                        " <#93bc80>| <white>Go back to the main menu",
+                        " ",
+                        " <#93bc80>» <white>Left click to proceed"
+                )
                 .asMenuItem(36);
 
 

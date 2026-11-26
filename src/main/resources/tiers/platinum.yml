@@ -7,13 +7,13 @@ sell-money: 750 # Money reward when the fish is sold in the fish store
 catch-experience: 1600 # The fishing experience rewarded when the fish is caught
 natural-experience: 5 # The natural minecraft experience rewarded when the fish is caught
 tier-display:
-  type: AMETHYST_SHARD
+  material: AMETHYST_SHARD
   name: '<white>[<#c28df7><bold>Platinum</bold><white>]'
   lore:
     - '<gray>A ultra rare quality of fish, these fish'
     - '<gray>should be keep closely as they are very valuable'
 item:
-  type: COD
+  material: TROPICAL_FISH
   name: '<#c28df7><bold><name>'
   lore:
     - ''

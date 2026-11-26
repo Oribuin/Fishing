@@ -38,7 +38,7 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
     /**
      * Creates a new menu for the plugin to use
      */
-    public AugmentUpgradeMenu(FishingPlugin plugin, Player player) {
+    public AugmentUpgradeMenu(FishingPlugin plugin, @NotNull Player player) {
         super(plugin, AugmentUpgradeMenu.Config.class);
         this.gui = this.createMenu().get();
 

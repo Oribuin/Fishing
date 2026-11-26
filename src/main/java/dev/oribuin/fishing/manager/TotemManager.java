@@ -11,6 +11,8 @@ import dev.oribuin.fishing.storage.util.KeyRegistry;
 import dev.oribuin.fishing.util.NMSUtil;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.time.Duration;
@@ -24,13 +26,13 @@ public class TotemManager implements Manager {
 
     private static final File UPGRADES_FOLDER = new File(FishingPlugin.get().getDataFolder(), "totem");
     private static final ConfigLoader loader = new ConfigLoader(UPGRADES_FOLDER.toPath());
-    private final FishingPlugin plugin;
-    private final Map<UUID, Totem> totems;
-    private ScheduledTask asyncTicker;
-    private ScheduledTask syncTicker;
+    private final @NotNull FishingPlugin plugin;
+    private final @NotNull Map<UUID, Totem> totems;
+    private @Nullable ScheduledTask asyncTicker;
+    private @Nullable ScheduledTask syncTicker;
     private final long lastTick;
 
-    public TotemManager(FishingPlugin plugin) {
+    public TotemManager(@NotNull FishingPlugin plugin) {
         this.plugin = plugin;
         this.totems = new ConcurrentHashMap<>();
         this.asyncTicker = null;
@@ -47,7 +49,7 @@ public class TotemManager implements Manager {
      * @param plugin The plugin reloading
      */
     @Override
-    public void reload(FishingPlugin plugin) {
+    public void reload(@NotNull FishingPlugin plugin) {
         this.disable(plugin);
         loader.reload();
         TotemUpgradeRegistry.register();
@@ -78,7 +80,7 @@ public class TotemManager implements Manager {
      * @param plugin The plugin being disabled
      */
     @Override
-    public void disable(FishingPlugin plugin) {
+    public void disable(@NotNull FishingPlugin plugin) {
         if (this.asyncTicker != null) {
             this.asyncTicker.cancel();
             this.asyncTicker = null;

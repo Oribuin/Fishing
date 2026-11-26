@@ -1,6 +1,7 @@
 package dev.oribuin.fishing.manager;
 
 import dev.oribuin.fishing.FishingPlugin;
+import org.jetbrains.annotations.NotNull;
 
 public interface Manager {
 
@@ -9,13 +10,13 @@ public interface Manager {
      *
      * @param plugin The plugin reloading
      */
-    void reload(FishingPlugin plugin);
+    void reload(@NotNull FishingPlugin plugin);
 
     /**
      * The task that runs when the plugin is disabled, usually takes priority over {@link Manager#reload(FishingPlugin)}
      *
      * @param plugin The plugin being disabled
      */
-    void disable(FishingPlugin plugin);
+    void disable(@NotNull FishingPlugin plugin);
 
 }
