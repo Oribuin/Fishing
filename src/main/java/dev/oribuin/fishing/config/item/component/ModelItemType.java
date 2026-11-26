@@ -10,15 +10,15 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import static io.papermc.paper.datacomponent.DataComponentTypes.ITEM_MODEL;
 
 @ConfigSerializable
-public final class ModelItemType extends ConstructComponent<NamespacedKey> {
+public final class ModelItemType implements ConstructComponent<NamespacedKey> {
 
-    private String value;
+    private @Nullable String value;
 
     public ModelItemType() {
         this(null);
     }
 
-    public ModelItemType(String value) {
+    public ModelItemType(@Nullable String value) {
         this.value = value;
     }
 
@@ -33,7 +33,7 @@ public final class ModelItemType extends ConstructComponent<NamespacedKey> {
 
         return NamespacedKey.fromString(value);
     }
-
+    
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *
@@ -42,7 +42,7 @@ public final class ModelItemType extends ConstructComponent<NamespacedKey> {
     @Override
     public void apply(@NotNull ItemStack stack) {
         NamespacedKey established = this.establish();
-        if (established == null || !this.enabled) return;
+        if (established == null) return;
 
         stack.setData(ITEM_MODEL, established);
     }
@@ -57,11 +57,11 @@ public final class ModelItemType extends ConstructComponent<NamespacedKey> {
         stack.unsetData(ITEM_MODEL);
     }
 
-    public String getValue() {
+    public @Nullable String getValue() {
         return value;
     }
 
-    public ModelItemType setValue(String value) {
+    public ModelItemType setValue(@Nullable String value) {
         this.value = value;
         return this;
     }

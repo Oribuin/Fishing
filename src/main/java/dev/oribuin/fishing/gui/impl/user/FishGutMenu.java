@@ -4,7 +4,6 @@ import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.api.event.impl.FishGutEvent;
 import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.config.impl.Settings;
-import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.gui.GuiConfig;
@@ -222,8 +221,10 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
                         "<gray>Gut all the fish that you have",
                         "<gray>placed inside the menu for entropy"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
-                .setProperty(ConstructType.MODEL, x -> x.setValue("minecraft:netherite_sword"))
+                .apply(wrapper -> {
+                    wrapper.setGlowing(ConstructType.GLOWING.get());
+                    wrapper.setModel(ConstructType.MODEL.getAnd(x -> x.setValue("minecraft:netherite_sword")));
+                })
                 .asMenuItem(40);
 
         private MenuItem mainMenu = ItemConstruct.of(Material.ARROW)

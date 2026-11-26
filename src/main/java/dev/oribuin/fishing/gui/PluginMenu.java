@@ -1,9 +1,7 @@
 package dev.oribuin.fishing.gui;
 
 import dev.oribuin.fishing.FishingPlugin;
-import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
-import dev.oribuin.fishing.config.item.component.TooltipItemType;
 import dev.oribuin.fishing.manager.MenuManager;
 import dev.oribuin.fishing.scheduler.PluginScheduler;
 import dev.oribuin.fishing.scheduler.task.ScheduledTask;
@@ -19,11 +17,14 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
+import static dev.oribuin.fishing.config.item.ConstructType.TOOLTIP;
+import static dev.oribuin.fishing.config.item.component.TooltipItemType.HIDDEN;
+
 @ConfigSerializable
 public abstract class PluginMenu<T extends BaseGui, Z extends GuiConfig> {
 
     public static final ItemConstruct BORDER = ItemConstruct.of(Material.BLACK_STAINED_GLASS_PANE)
-            .setProperty(ConstructType.TOOLTIP, TooltipItemType.HIDDEN);
+            .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN)));
 
     protected final FishingPlugin plugin;
     protected final Class<Z> configClass;

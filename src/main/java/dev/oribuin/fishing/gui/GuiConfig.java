@@ -8,13 +8,14 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import static dev.oribuin.fishing.config.item.ConstructType.TOOLTIP;
 import static dev.oribuin.fishing.config.item.component.TooltipItemType.HIDDEN;
 
 @ConfigSerializable
 public abstract class GuiConfig {
 
     protected transient final ItemConstruct border = ItemConstruct.of(Material.BLACK_STAINED_GLASS_PANE)
-            .setProperty(ConstructType.TOOLTIP, HIDDEN);
+            .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN)));
 
     protected String title = "Plugin Menu";
 
@@ -22,7 +23,7 @@ public abstract class GuiConfig {
     protected List<MenuItem> dummyItems = new ArrayList<>();
 
     public ItemConstruct border(Material material) {
-        return ItemConstruct.of(material).setProperty(ConstructType.TOOLTIP, HIDDEN);
+        return ItemConstruct.of(material).apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN)));
     }
 
     public String getTitle() {

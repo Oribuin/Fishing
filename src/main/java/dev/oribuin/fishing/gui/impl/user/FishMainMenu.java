@@ -85,8 +85,10 @@ public class FishMainMenu extends PluginMenu<Gui, FishMainMenu.Config> {
                         " <#94bc80>- <white>Experience: <#94bc80><experience><gray>/<#94bc80><required_exp>",
                         " <#94bc80>- <white>Skill Points: <#94bc80><skill_points>"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
-                .setProperty(ConstructType.TEXTURE, x -> x.setValue("player-<player>"))
+                .apply(x -> {
+                    x.setGlowing(ConstructType.GLOWING.get());
+                    x.setTexture(ConstructType.TEXTURE.getAnd(text -> text.setValue("player-<player>")));
+                })
                 .asMenuItem(4);
 
         private MenuItem guttingStation = ItemConstruct.of(Material.PAPER)
@@ -95,8 +97,10 @@ public class FishMainMenu extends PluginMenu<Gui, FishMainMenu.Config> {
                         "<gray>Gut all the fish that you have",
                         "<gray>placed inside the menu for entropy"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
-                .setProperty(ConstructType.MODEL, x -> x.setValue("minecraft:netherite_sword"))
+                .apply(x -> {
+                    x.setGlowing(ConstructType.GLOWING.get());
+                    x.setModel(ConstructType.MODEL.getAnd(text -> text.setValue("minecraft:netherite_sword")));
+                })
                 .asMenuItem(19);
 
         private MenuItem sellingStation = ItemConstruct.of(Material.EMERALD)

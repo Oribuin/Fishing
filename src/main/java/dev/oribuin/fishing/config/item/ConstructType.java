@@ -14,12 +14,13 @@ import dev.oribuin.fishing.config.item.component.TooltipItemType;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public record ConstructType<T extends ConstructComponent<?>>(String identifier, Supplier<T> supplier) {
-
-    private static final Map<String, ConstructType<?>> REGISTRY = new HashMap<>();
+    
+    public static final Map<String, ConstructType<?>> REGISTRY = new HashMap<>();
     public static ConstructType<AttributeItemType> ATTRIBUTE = create("attribute", AttributeItemType::new);
     public static ConstructType<DyeItemType> DYED = create("dyed", DyeItemType::new);
     public static ConstructType<EdibleItemType> EDIBLE = create("edible", EdibleItemType::new);
@@ -32,6 +33,16 @@ public record ConstructType<T extends ConstructComponent<?>>(String identifier, 
     public static ConstructType<ToolItemType> TOOL = create("tool", ToolItemType::new);
     public static ConstructType<TooltipItemType> TOOLTIP = create("tooltip", TooltipItemType::new);
 
+    public T get() {
+        return this.supplier.get();
+    }
+    
+    public T getAnd(Consumer<T> additional) {
+        T result = this.supplier.get();
+        additional.accept(result);
+        return result;
+    }
+    
     /**
      * Create a new construct type within the plugin to register
      *

@@ -7,6 +7,7 @@ import dev.oribuin.fishing.config.serializer.DurationSerializer;
 import dev.oribuin.fishing.config.serializer.EnchantSerializer;
 import dev.oribuin.fishing.config.serializer.SoundSerializer;
 import net.kyori.adventure.text.Component;
+import net.kyori.option.OptionState;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.enchantments.Enchantment;
@@ -64,7 +65,7 @@ public class ConfigHandler<T> {
                                     .register(Enchantment.class, EnchantSerializer.getInstance())
                                     .register(Duration.class, DurationSerializer.getInstance())
                                     .build()
-                            ).shouldCopyDefaults(true)
+                            )
                     )
                     .nodeStyle(NodeStyle.BLOCK)
                     .indent(2)

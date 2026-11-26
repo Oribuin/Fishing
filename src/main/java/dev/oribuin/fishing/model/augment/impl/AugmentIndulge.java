@@ -5,7 +5,7 @@ import dev.oribuin.fishing.api.event.impl.InitialFishCatchEvent;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -43,7 +43,7 @@ public class AugmentIndulge extends Augment {
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onInitialCatch(@NonNull InitialFishCatchEvent event) {
+    public void onInitialCatch(@NotNull InitialFishCatchEvent event) {
         if (event.getPlayer().getFoodLevel() >= 20.0) return;
 
         Placeholders plc = Placeholders.of("level", level);

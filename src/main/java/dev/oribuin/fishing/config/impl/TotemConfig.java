@@ -1,7 +1,6 @@
 package dev.oribuin.fishing.config.impl;
 
 import dev.oribuin.fishing.FishingPlugin;
-import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
 import org.bukkit.Material;
@@ -29,10 +28,12 @@ public class TotemConfig {
                     " <#94bc80>- <gray>Cooldown: <#94bc80><upgrade_cooldown_total>",
                     ""
             )
-            .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
-            .setProperty(ConstructType.TEXTURE, x -> x.setValue(
-                    "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmRkMDdkYzE0MTBiMzQzODg0MTQ0NmNkY2UyYmFmYmE0ZmM2MTk5NTQ0NWZlMzA4NGY1YjA3NWY5MjZlYmNhMSJ9fX0="
-            ));
+            .apply(x -> {
+                x.setGlowing(ConstructType.GLOWING.get());
+                x.setTexture(ConstructType.TEXTURE.getAnd(text -> text.setValue(
+                        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmRkMDdkYzE0MTBiMzQzODg0MTQ0NmNkY2UyYmFmYmE0ZmM2MTk5NTQ0NWZlMzA4NGY1YjA3NWY5MjZlYmNhMSJ9fX0="
+                )));
+            });
 
     public static TotemConfig get() {
         return FishingPlugin.get().getConfigLoader().get(TotemConfig.class);

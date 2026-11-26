@@ -12,21 +12,21 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.EQUIPPABLE;
 
 @ConfigSerializable
 @SuppressWarnings({ "FieldMayBeFinal" })
-public class EquippableItemType extends ConstructComponent<Equippable> {
+public class EquippableItemType implements ConstructComponent<Equippable> {
 
     private @Nullable EquipmentSlot slot; // The slot the item can be equipped in
-    private boolean swappable; // Whether the item can be swapped with another item in the same slot
-    private boolean damageable; // Whether the item can take damage
-    private boolean dispensable; // Whether the item can be dispensed
+    private @Nullable Boolean swappable; // Whether the item can be swapped with another item in the same slot
+    private @Nullable Boolean damageable; // Whether the item can take damage
+    private @Nullable Boolean dispensable; // Whether the item can be dispensed
 
     /**
      * Create a new equippable stack with default properties for the item
      */
     public EquippableItemType() {
-        this.slot = EquipmentSlot.HAND;
-        this.swappable = true;
-        this.damageable = true;
-        this.dispensable = true;
+        this.slot = null;
+        this.swappable = null;
+        this.damageable = null;
+        this.dispensable = null;
     }
 
     /**
@@ -73,13 +73,15 @@ public class EquippableItemType extends ConstructComponent<Equippable> {
     @Nullable
     public Equippable establish() {
         if (this.slot == null) return null;
-        return Equippable.equippable(this.slot)
-                .swappable(this.swappable)
-                .damageOnHurt(this.damageable)
-                .dispensable(this.dispensable)
-                .build();
-    }
+        
+        Equippable.Builder builder = Equippable.equippable(this.slot);
+        if (this.swappable != null) builder.swappable(this.swappable);
+        if (this.damageable != null) builder.damageOnHurt(this.damageable);
+        if (this.dispensable != null) builder.dispensable(this.dispensable);
 
+        // TODO: Asset ID & Camera
+        return builder.build();
+    }
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *
@@ -88,7 +90,7 @@ public class EquippableItemType extends ConstructComponent<Equippable> {
     @Override
     public void apply(@NotNull ItemStack stack) {
         Equippable established = this.establish();
-        if (established == null || !this.enabled) return;
+        if (established == null) return;
 
         stack.setData(EQUIPPABLE, established);
     }

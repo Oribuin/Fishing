@@ -17,16 +17,16 @@ import java.util.Map;
 import static io.papermc.paper.datacomponent.DataComponentTypes.ATTRIBUTE_MODIFIERS;
 
 @ConfigSerializable
-public class AttributeItemType extends ConstructComponent<ItemAttributeModifiers> {
+public final class AttributeItemType implements ConstructComponent<ItemAttributeModifiers> {
 
-    private final Map<Attribute, AttributeType> values;
-
-    public AttributeItemType() {
-        this(null);
-    }
+    private @Nullable Map<Attribute, AttributeType> values;
 
     public AttributeItemType(@Nullable Map<Attribute, AttributeType> values) {
         this.values = values;
+    }
+
+    public AttributeItemType() {
+        this(null);
     }
 
     /**
@@ -37,6 +37,7 @@ public class AttributeItemType extends ConstructComponent<ItemAttributeModifiers
     @Override
     public @Nullable ItemAttributeModifiers establish() {
         if (this.values == null || this.values.isEmpty()) return null;
+        
         NamespacedKey namespacedKey = NamespacedKey.fromString("item_construct", FishingPlugin.get());
         if (namespacedKey == null) return null;
 
@@ -61,7 +62,7 @@ public class AttributeItemType extends ConstructComponent<ItemAttributeModifiers
     @Override
     public void apply(@NotNull ItemStack stack) {
         ItemAttributeModifiers established = this.establish();
-        if (established == null || !this.enabled) return;
+        if (established == null) return;
 
         stack.setData(ATTRIBUTE_MODIFIERS, established);
     }

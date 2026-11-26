@@ -8,7 +8,6 @@ import dev.oribuin.fishing.model.condition.impl.BiomeCondition;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -65,7 +64,7 @@ public class AugmentBiomeBlend extends Augment {
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onFishCatch(@NonNull FishCatchEvent event) {
+    public void onFishCatch(@NotNull FishCatchEvent event) {
         super.onFishCatch(event);
 
     }

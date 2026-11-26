@@ -3,22 +3,15 @@ package dev.oribuin.fishing.config.item.component;
 import dev.oribuin.fishing.config.item.ConstructComponent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import static io.papermc.paper.datacomponent.DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE;
 
 @ConfigSerializable
-public final class GlowingItemType extends ConstructComponent<Boolean> {
+public class GlowingItemType implements ConstructComponent<Boolean> {
 
-    /**
-     * Create a new item component type from the plugin
-     *
-     * @return item component type
-     */
-    @Override
-    public Boolean establish() {
-        return this.enabled;
-    }
+    private @Nullable Boolean enabled = null;
 
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
@@ -27,7 +20,9 @@ public final class GlowingItemType extends ConstructComponent<Boolean> {
      */
     @Override
     public void apply(@NotNull ItemStack stack) {
-        if (this.enabled) stack.setData(ENCHANTMENT_GLINT_OVERRIDE, true);
+        if (this.enabled != null && this.enabled) {
+            stack.setData(ENCHANTMENT_GLINT_OVERRIDE, true);
+        }
     }
 
     /**

@@ -23,23 +23,21 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.TOOL;
 
 @ConfigSerializable
 @SuppressWarnings({ "FieldMayBeFinal", "UnstableApiUsage" })
-public class ToolItemType extends ConstructComponent<Tool> {
+public class ToolItemType implements ConstructComponent<Tool> {
 
     private static final Registry<BlockType> REGISTRY = ItemConstruct.getRegistry().getRegistry(RegistryKey.BLOCK);
 
-    private List<ToolRule> rules;
-    private int damagePerBlock;
-    private float defaultSpeed;
-
+    private @Nullable List<ToolRule> rules;
+    private @Nullable Integer damagePerBlock;
+    private @Nullable Float defaultSpeed;
+    
     /**
      * Create a new ToolStack object to store the tool information
      */
     public ToolItemType() {
-        ToolRule rule = new ToolRule(List.of("stone"), 2.0f, TriState.TRUE);
-        this.enabled = false;
-        this.rules = new ArrayList<>(List.of(rule));
-        this.damagePerBlock = 1;
-        this.defaultSpeed = 1.0f;
+        this.rules = null;
+        this.damagePerBlock = null;
+        this.defaultSpeed = null;
     }
 
     /**
@@ -49,8 +47,7 @@ public class ToolItemType extends ConstructComponent<Tool> {
      * @param damagePerBlock The damage per block
      * @param defaultSpeed   The default speed of the tool
      */
-    public ToolItemType(List<ToolRule> rules, int damagePerBlock, float defaultSpeed) {
-        this.enabled = true;
+    public ToolItemType(@NotNull List<ToolRule> rules, int damagePerBlock, float defaultSpeed) {
         this.rules = rules;
         this.damagePerBlock = damagePerBlock;
         this.defaultSpeed = defaultSpeed;
@@ -63,11 +60,15 @@ public class ToolItemType extends ConstructComponent<Tool> {
      */
     @Override
     public @Nullable Tool establish() {
-        return Tool.tool()
-                .addRules(this.rules.stream().map(ToolRule::asComponent).toList())
-                .defaultMiningSpeed(this.defaultSpeed)
-                .damagePerBlock(this.damagePerBlock)
-                .build();
+        if (this.rules == null || this.rules.isEmpty()) return null;
+        
+        Tool.Builder properties = Tool.tool();
+        properties.addRules(this.rules.stream().map(ToolRule::asComponent).toList());
+        
+        if (this.defaultSpeed != null) properties.defaultMiningSpeed(this.defaultSpeed);
+        if (this.damagePerBlock != null) properties.damagePerBlock(this.damagePerBlock);
+        
+        return properties.build();
     }
 
     /**
@@ -78,7 +79,7 @@ public class ToolItemType extends ConstructComponent<Tool> {
     @Override
     public void apply(@NotNull ItemStack stack) {
         Tool established = this.establish();
-        if (established == null || !this.enabled) return;
+        if (established == null) return;
 
         stack.setData(TOOL, established);
     }
@@ -116,13 +117,12 @@ public class ToolItemType extends ConstructComponent<Tool> {
      *
      * @return The block type
      */
-    private static BlockType getType(String block) {
+    private static @Nullable BlockType getType(String block) {
         if (block == null) return null;
 
         NamespacedKey namespace = NamespacedKey.fromString(block);
         return namespace != null ? REGISTRY.get(namespace) : null;
     }
-
 
     @ConfigSerializable
     public static class ToolRule {
@@ -147,7 +147,7 @@ public class ToolItemType extends ConstructComponent<Tool> {
          * @param speed  The speed of the tool
          * @param drops  Whether the tool drops the block
          */
-        public ToolRule(List<String> blocks, Float speed, TriState drops) {
+        public ToolRule(List<String> blocks, @Nullable Float speed, TriState drops) {
             this.blocks = blocks;
             this.speed = speed;
             this.drops = drops;

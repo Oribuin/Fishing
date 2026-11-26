@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import static dev.oribuin.fishing.config.item.ConstructType.TOOLTIP;
 import static dev.oribuin.fishing.config.item.component.TooltipItemType.HIDDEN;
 import static dev.oribuin.fishing.storage.util.KeyRegistry.TOTEM_ACTIVE;
 
@@ -67,7 +68,7 @@ public class DebugCommand implements FishCommand {
                     .create();
 
             GuiItem border = new GuiItem(ItemConstruct.of(Material.BLACK_STAINED_GLASS_PANE)
-                    .setProperty(ConstructType.TOOLTIP, HIDDEN)
+                    .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN)))
                     .create());
 
             gui.setItem(FishUtils.parseList("0-8", "27-35"), border);

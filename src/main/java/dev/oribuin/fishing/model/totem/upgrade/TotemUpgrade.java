@@ -58,7 +58,7 @@ public abstract class TotemUpgrade extends FishEventHandler implements PDCSerial
                         "",
                         "<#93bc80>⏩ <white>Left Click to Upgrade"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled);
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()));
     }
 
     /**

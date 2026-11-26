@@ -10,6 +10,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.util.ArrayList;
@@ -24,20 +25,22 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_STYLE;
 
 @ConfigSerializable
 @SuppressWarnings({ "FieldMayBeFinal" })
-public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
+public class TooltipItemType implements ConstructComponent<TooltipDisplay> {
 
     public static final Consumer<TooltipItemType> HIDDEN = x -> x.setVisible(false);
     private static final Registry<DataComponentType> REGISTRY = ItemConstruct.getRegistry().getRegistry(RegistryKey.DATA_COMPONENT_TYPE);
 
-    private boolean visible;
-    private List<String> hiddenComponents;
-    private String style;
+    private @Nullable Boolean visible;
+    private @Nullable List<String> hiddenComponents;
+    private @Nullable String style;
+    private @Nullable Boolean enabled;
 
     /**
      * Create a new tooltip display stack
      */
     public TooltipItemType() {
-        this.visible = true;
+        this.enabled = null;
+        this.visible = null;
         this.hiddenComponents = new ArrayList<>();
         this.style = null;
     }
@@ -48,10 +51,11 @@ public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
      * @param visible          Whether the tooltip should be visible
      * @param hiddenComponents The hidden components
      */
-    public TooltipItemType(boolean visible, List<String> hiddenComponents, String style) {
+    public TooltipItemType(boolean visible, @Nullable List<String> hiddenComponents, @Nullable String style) {
         this.visible = visible;
         this.hiddenComponents = hiddenComponents;
         this.style = style;
+        this.enabled = true;
     }
 
     /**
@@ -59,7 +63,7 @@ public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
      *
      * @param stack The stack to get it from
      */
-    public static TooltipItemType from(ItemStack stack) {
+    public static @Nullable TooltipItemType from(ItemStack stack) {
         if (stack == null) return null;
 
         TooltipDisplay display = stack.getData(TOOLTIP_DISPLAY);
@@ -87,8 +91,16 @@ public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
      * @return item component type
      */
     @Override
-    public @NotNull TooltipDisplay establish() {
-        Set<DataComponentType> hiddenTypes = this.hiddenComponents.stream()
+    public @Nullable TooltipDisplay establish() {
+        if (this.enabled == null || !this.enabled) return null;
+
+        // check whether theres anything useful here
+        boolean hasHidden = this.hiddenComponents != null && !this.hiddenComponents.isEmpty();
+        if (!hasHidden && this.visible != null && this.visible) return null;
+
+        List<String> components = new ArrayList<>();
+        if (this.hiddenComponents != null) components.addAll(this.hiddenComponents);
+        Set<DataComponentType> hiddenTypes = components.stream()
                 .map(NamespacedKey::fromString)
                 .filter(Objects::nonNull)
                 .map(REGISTRY::get)
@@ -96,11 +108,11 @@ public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
                 .collect(Collectors.toSet());
 
         return TooltipDisplay.tooltipDisplay()
-                .hideTooltip(!this.visible)
+                .hideTooltip(this.visible != null && !this.visible)
                 .hiddenComponents(hiddenTypes)
                 .build();
     }
-
+    
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *
@@ -108,11 +120,8 @@ public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
      */
     @Override
     public void apply(@NotNull ItemStack stack) {
-        if (!this.enabled) return;
-
-        if (!this.visible || !this.hiddenComponents.isEmpty()) {
-            stack.setData(TOOLTIP_DISPLAY, this.establish());
-        }
+        TooltipDisplay display = this.establish();
+        if (display != null) stack.setData(TOOLTIP_DISPLAY, display);
 
         if (this.style != null) {
             NamespacedKey namespacedKey = NamespacedKey.fromString(this.style);
@@ -131,7 +140,7 @@ public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
         stack.unsetData(TOOLTIP_STYLE);
     }
 
-    public boolean isVisible() {
+    public @Nullable Boolean isVisible() {
         return visible;
     }
 
@@ -140,7 +149,7 @@ public class TooltipItemType extends ConstructComponent<TooltipDisplay> {
         return this;
     }
 
-    public List<String> getHiddenComponents() {
+    public @Nullable List<String> getHiddenComponents() {
         return hiddenComponents;
     }
 

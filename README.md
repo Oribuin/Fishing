@@ -91,4 +91,5 @@ passive upgrades for the players
 ### Boss Ideas
 
 - a very strong frog........... plague+poison
+- the literal kraken USE SCALE MODIFIER!!!!!!!!
 - turtle boss

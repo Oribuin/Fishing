@@ -21,20 +21,20 @@ import java.util.Base64;
 import java.util.UUID;
 
 @ConfigSerializable
-public final class TextureItemType extends ConstructComponent<ResolvableProfile> {
+public final class TextureItemType implements ConstructComponent<ResolvableProfile> {
 
     private transient Placeholders placeholders;
-    private String value;
+    private @Nullable String value;
 
     public TextureItemType() {
         this(null, Placeholders.empty());
     }
 
-    public TextureItemType(String value) {
+    public TextureItemType(@NotNull String value) {
         this(value, Placeholders.empty());
     }
 
-    public TextureItemType(String value, Placeholders placeholders) {
+    public TextureItemType(@Nullable String value, Placeholders placeholders) {
         this.value = value;
         this.placeholders = placeholders;
     }
@@ -57,7 +57,7 @@ public final class TextureItemType extends ConstructComponent<ResolvableProfile>
             default -> null;
         };
     }
-
+    
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *
@@ -131,7 +131,7 @@ public final class TextureItemType extends ConstructComponent<ResolvableProfile>
         return placeholders;
     }
 
-    public String getValue() {
+    public @Nullable String getValue() {
         return value;
     }
 

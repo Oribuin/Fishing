@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import static dev.oribuin.fishing.config.item.ConstructType.TOOLTIP;
+import static dev.oribuin.fishing.config.item.component.TooltipItemType.HIDDEN;
 import static dev.oribuin.fishing.storage.util.KeyRegistry.AUGMENT_TYPE;
 
 public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> implements GuiTickable {
@@ -262,7 +263,7 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
                         "",
                         " <#93bc80>Click to see all fishing augments"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(4);
 
         private MenuItem applyAugment = ItemConstruct.of(Material.LIME_CONCRETE) // TODO: Change
@@ -273,7 +274,7 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
                         "",
                         " <#93bc80>Click to apply the augment"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(22);
 
         private MenuItem missingPieces = ItemConstruct.of(Material.RED_CONCRETE) // TODO: Change
@@ -282,7 +283,7 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
                         "<gray>Make sure that you have put a fishing rod",
                         "<gray>and a fishing augment in the menu"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(22);
 
         //        private MenuItem displayArrow = ItemConstruct.of(Material.PLAYER_HEAD)
@@ -316,7 +317,7 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
                     "36-44"
             )));
             this.dummyItems.add(new MenuItem(ItemConstruct.of(Material.GRAY_STAINED_GLASS_PANE)
-                    .setProperty(TOOLTIP, x -> x.setVisible(false)),
+                    .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN))),
                     FishUtils.parseList("9-19", "21", "22", "23", "25-35")
             ));
 
@@ -324,7 +325,7 @@ public class AugmentApplyMenu extends PluginMenu<Gui, AugmentApplyMenu.Config> i
             this.dummyItems.add(displayBook);
             this.dummyItems.add(
                     ItemConstruct.of(Material.GREEN_STAINED_GLASS_PANE)
-                            .setProperty(TOOLTIP, x -> x.setVisible(false))
+                            .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN)))
                             .asMenuItem(29, 33)
             );
         }

@@ -23,7 +23,7 @@ public class TextMessage {
     private @Nullable String titleHeader;
     private @Nullable String titleSubtitle;
     private transient @Nullable Sound.Source source;
-    private Boolean placeholderapi;
+    private @Nullable Boolean placeholderapi;
 
     /**
      * Create a new message that can be sent to an audience with specified params
@@ -159,7 +159,7 @@ public class TextMessage {
      * @param target       The placeholderapi target
      * @param Placeholders The plugin defined Placeholders
      */
-    public void send(Audience audience, @org.jspecify.annotations.Nullable Player target, Placeholders Placeholders) {
+    public void send(Audience audience, @Nullable Player target, Placeholders Placeholders) {
         if (this.message != null && !this.message.isEmpty()) {
             audience.sendMessage(this.parse(this.message, target, Placeholders));
         }
@@ -190,7 +190,7 @@ public class TextMessage {
      *
      * @return The formatted message
      */
-    public Component parse(String message, Player target, Placeholders Placeholders) {
+    public Component parse(@Nullable String message, @Nullable Player target, Placeholders Placeholders) {
         if (message == null) return Component.empty();
         if (Placeholders == null) Placeholders = dev.oribuin.fishing.util.Placeholders.empty();
 

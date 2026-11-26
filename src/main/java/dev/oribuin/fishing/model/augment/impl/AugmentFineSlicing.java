@@ -5,7 +5,7 @@ import dev.oribuin.fishing.config.TextMessage;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -42,7 +42,7 @@ public class AugmentFineSlicing extends Augment {
      * @param event The event that was called when the fish was gutted
      */
     @Override
-    public void onFishGut(@NonNull FishGutEvent event) {
+    public void onFishGut(@NotNull FishGutEvent event) {
         Placeholders plc = Placeholders.of(
                 "level", level,
                 "entropy", event.getBaseEntropy()

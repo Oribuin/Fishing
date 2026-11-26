@@ -3,22 +3,16 @@ package dev.oribuin.fishing.config.item.component;
 import dev.oribuin.fishing.config.item.ConstructComponent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
+import static io.papermc.paper.datacomponent.DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE;
 import static io.papermc.paper.datacomponent.DataComponentTypes.GLIDER;
 
 @ConfigSerializable
-public final class GliderItemType extends ConstructComponent<Boolean> {
+public class GliderItemType implements ConstructComponent<Boolean> {
 
-    /**
-     * Create a new item component type from the plugin
-     *
-     * @return item component type
-     */
-    @Override
-    public Boolean establish() {
-        return this.enabled;
-    }
+    private @Nullable Boolean enabled = null;
 
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
@@ -27,7 +21,9 @@ public final class GliderItemType extends ConstructComponent<Boolean> {
      */
     @Override
     public void apply(@NotNull ItemStack stack) {
-        if (this.enabled) stack.setData(GLIDER);
+        if (this.enabled != null && this.enabled) {
+            stack.setData(GLIDER);
+        }
     }
 
     /**

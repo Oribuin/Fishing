@@ -16,9 +16,7 @@ import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -34,14 +32,14 @@ public class ItemConstruct implements Cloneable {
 
     private static final RegistryAccess registry = RegistryAccess.registryAccess();
 
-    private Material material;
+    private @NotNull Material material;
+    private @Nullable String name;
+    private @Nullable List<String> lore;
+    private @Nullable Integer maxStackSize;
+    private @Nullable Integer customModelData;
+    private transient @Nullable Consumer<ItemStack> function;
+    private @Nullable ComponentWrapper wrapper;
     private int amount;
-    private String name;
-    private List<String> lore;
-    private Integer maxStackSize;
-    private Integer customModelData;
-    private Map<String, ConstructComponent<?>> properties;
-    private transient Consumer<ItemStack> function;
 
     public ItemConstruct() {
         this.material = Material.STONE;
@@ -50,7 +48,6 @@ public class ItemConstruct implements Cloneable {
         this.lore = null;
         this.maxStackSize = null;
         this.customModelData = null;
-        this.properties = new HashMap<>();
         this.function = null;
     }
 
@@ -153,8 +150,8 @@ public class ItemConstruct implements Cloneable {
         if (this.maxStackSize != null) item.setData(MAX_STACK_SIZE, maxStackSize);
         if (this.customModelData != null && this.customModelData > 0)
             item.setData(CUSTOM_MODEL_DATA, CustomModelData.customModelData().addFloat(this.customModelData));
-        this.properties.values().forEach(x -> x.apply(item));
 
+        this.wrapper.apply(item);
         if (this.function != null) this.function.accept(item);
         return item.asQuantity(Math.max(1, amount));
     }
@@ -206,23 +203,10 @@ public class ItemConstruct implements Cloneable {
         return Optional.ofNullable(stack.getData(type));
     }
 
-    /**
-     * Set a property within the item construct
-     *
-     * @param type     The type tos et
-     * @param consumer The consumer for the function
-     * @param <T>      The construct type to set
-     *
-     * @return The resulting item construct
-     */
-    @SuppressWarnings("unchecked")
-    public <T extends ConstructComponent<?>> ItemConstruct setProperty(ConstructType<T> type, Consumer<T> consumer) {
-        T property = (T) this.properties.getOrDefault(type.identifier(), type.supplier().get());
-        if (property != null) {
-            consumer.accept(property);
-            this.properties.put(type.identifier(), property);
-        }
+    public ItemConstruct apply(@NotNull Consumer<ComponentWrapper> consumer) {
+        if (this.wrapper == null) this.wrapper = new ComponentWrapper();
 
+        consumer.accept(this.wrapper);
         return this;
     }
 
@@ -234,15 +218,15 @@ public class ItemConstruct implements Cloneable {
         return new MenuItem(this, slots);
     }
 
-    public ItemConstruct merge(ItemConstruct existing) {
+    public ItemConstruct merge(@NotNull ItemConstruct existing) {
         ItemConstruct result = this.clone();
         if (result.getMaterial() != existing.getMaterial()) result.setMaterial(existing.getMaterial());
-        if (!result.getName().equals(existing.getName())) result.setName(existing.getName());
-        if (!result.getLore().equals(existing.getLore())) result.setLore(existing.getLore());
-        if (!result.getCustomModelData().equals(existing.getCustomModelData()))
+        if (result.getName() != null && !result.getName().equals(existing.getName())) result.setName(existing.getName());
+        if (result.getLore() != null && !result.getLore().equals(existing.getLore())) result.setLore(existing.getLore());
+        if (result.getCustomModelData() != null && !result.getCustomModelData().equals(existing.getCustomModelData()))
             result.setCustomModelData(existing.getCustomModelData());
 
-        result.getProperties().putAll(existing.getProperties());
+        result.setWrapper(existing.getWrapper());
         return result;
     }
 
@@ -256,7 +240,7 @@ public class ItemConstruct implements Cloneable {
             clone.setLore(this.lore);
             clone.setMaxStackSize(this.maxStackSize);
             clone.setCustomModelData(this.customModelData);
-            clone.setProperties(this.properties);
+            clone.setWrapper(this.wrapper);
             clone.setFunction(this.function);
             return clone;
         } catch (CloneNotSupportedException e) {
@@ -286,7 +270,7 @@ public class ItemConstruct implements Cloneable {
         return name;
     }
 
-    public ItemConstruct setName(String name) {
+    public ItemConstruct setName(@Nullable String name) {
         this.name = name;
         return this;
     }
@@ -295,7 +279,7 @@ public class ItemConstruct implements Cloneable {
         return lore;
     }
 
-    public ItemConstruct setLore(List<String> lore) {
+    public ItemConstruct setLore(@Nullable List<String> lore) {
         this.lore = lore;
         return this;
     }
@@ -317,38 +301,37 @@ public class ItemConstruct implements Cloneable {
         return this;
     }
 
-    public Integer getMaxStackSize() {
+    public @Nullable Integer getMaxStackSize() {
         return maxStackSize;
     }
 
-    public ItemConstruct setMaxStackSize(Integer maxStackSize) {
+    public ItemConstruct setMaxStackSize(@Nullable Integer maxStackSize) {
         this.maxStackSize = maxStackSize;
         return this;
     }
 
-    public Integer getCustomModelData() {
+    public @Nullable Integer getCustomModelData() {
         return customModelData;
     }
 
-    public ItemConstruct setCustomModelData(Integer customModelData) {
+    public ItemConstruct setCustomModelData(@Nullable Integer customModelData) {
         this.customModelData = customModelData;
         return this;
     }
 
-    public Map<String, ConstructComponent<?>> getProperties() {
-        return properties;
+    public @NotNull ComponentWrapper getWrapper() {
+        return wrapper;
     }
 
-    public ItemConstruct setProperties(Map<String, ConstructComponent<?>> properties) {
-        this.properties = properties;
-        return this;
+    public void setWrapper(@NotNull ComponentWrapper wrapper) {
+        this.wrapper = wrapper;
     }
 
-    public Consumer<ItemStack> getFunction() {
+    public @Nullable Consumer<ItemStack> getFunction() {
         return function;
     }
 
-    public ItemConstruct setFunction(Consumer<ItemStack> function) {
+    public ItemConstruct setFunction(@Nullable Consumer<ItemStack> function) {
         this.function = function;
         return this;
     }

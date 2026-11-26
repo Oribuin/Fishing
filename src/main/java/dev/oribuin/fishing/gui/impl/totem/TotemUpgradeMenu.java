@@ -237,7 +237,7 @@ public class TotemUpgradeMenu extends PluginMenu<BiPaginatedGui, TotemUpgradeMen
                         "",
                         "<white>⏩ <#93bc80>Left Click to Deactivate"
                 )
-                .setProperty(ConstructType.GLOWING, x -> x.setEnabled(true));
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()));
 
         private ItemConstruct upgradeInactive = ItemConstruct.of(Material.RED_DYE)
                 .setName("<#e60505><bold>Disabled")
@@ -250,13 +250,20 @@ public class TotemUpgradeMenu extends PluginMenu<BiPaginatedGui, TotemUpgradeMen
         private MenuItem previousPage = ItemConstruct.of(Material.PLAYER_HEAD)
                 .setName("<white>[<#94bc80><bold>Previous Page</bold><white>]")
                 .setLore("<gray>Click here to change the current page")
-                .setProperty(TEXTURE, x -> x.setValue("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjRiZmVmMTRlODQyMGEyNTZlNDU3YTRhN2M4ODExMmUxNzk0ODVlNTIzNDU3ZTQzODUxNzdiYWQifX19"))
+                .apply(wrapper -> wrapper.setTexture(
+                        TEXTURE.getAnd(texture -> texture.setValue(
+                                "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjRiZmVmMTRlODQyMGEyNTZlNDU3YTRhN2M4ODExMmUxNzk0ODVlNTIzNDU3ZTQzODUxNzdiYWQifX19"
+                        ))))
                 .asMenuItem(27);
 
         private MenuItem nextPage = ItemConstruct.of(Material.PLAYER_HEAD)
                 .setName("<white>[<#94bc80><bold>Next Page</bold><white>]")
                 .setLore("<gray>Click here to change the current page")
-                .setProperty(TEXTURE, x -> x.setValue("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGQ5OTNiOGMxMzU4ODkxOWI5ZjhiNDJkYjA2NWQ1YWRmZTc4YWYxODI4MTViNGU2ZjBmOTFiYTY4M2RlYWM5In19fQ=="))
+                .apply(wrapper -> wrapper.setTexture(
+                        TEXTURE.getAnd(texture -> texture.setValue(
+                                "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGQ5OTNiOGMxMzU4ODkxOWI5ZjhiNDJkYjA2NWQ1YWRmZTc4YWYxODI4MTViNGU2ZjBmOTFiYTY4M2RlYWM5In19fQ=="
+                        )))
+                )
                 .asMenuItem(35);
 
         public Config() {
@@ -266,16 +273,24 @@ public class TotemUpgradeMenu extends PluginMenu<BiPaginatedGui, TotemUpgradeMen
             this.dummyItems.add(new MenuItem(this.border(Material.GREEN_STAINED_GLASS_PANE), FishUtils.parseList("28-34", "37-43")));
             this.dummyItems.add(new MenuItem(
                     ItemConstruct.of(Material.PLAYER_HEAD)
-                            .setProperty(TOOLTIP, HIDDEN)
-                            .setProperty(TEXTURE, x -> x.setValue("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTYzMzlmZjJlNTM0MmJhMThiZGM0OGE5OWNjYTY1ZDEyM2NlNzgxZDg3ODI3MmY5ZDk2NGVhZDNiOGFkMzcwIn19fQ==")),
-                    10
+                            .apply(wrapper -> {
+                                wrapper.setTooltip(TOOLTIP.getAnd(HIDDEN));
+                                wrapper.setTexture(TEXTURE.getAnd(text ->
+                                        text.setValue(
+                                                "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTYzMzlmZjJlNTM0MmJhMThiZGM0OGE5OWNjYTY1ZDEyM2NlNzgxZDg3ODI3MmY5ZDk2NGVhZDNiOGFkMzcwIn19fQ=="
+                                        )));
+                            }), 10
             ));
 
             this.dummyItems.add(new MenuItem(
                     ItemConstruct.of(Material.PLAYER_HEAD)
-                            .setProperty(TOOLTIP, HIDDEN)
-                            .setProperty(TEXTURE, x -> x.setValue("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODU1MGI3Zjc0ZTllZDc2MzNhYTI3NGVhMzBjYzNkMmU4N2FiYjM2ZDRkMWY0Y2E2MDhjZDQ0NTkwY2NlMGIifX19")),
-                    12
+                            .apply(wrapper -> {
+                                wrapper.setTooltip(TOOLTIP.getAnd(HIDDEN));
+                                wrapper.setTexture(TEXTURE.getAnd(text ->
+                                        text.setValue(
+                                                "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODU1MGI3Zjc0ZTllZDc2MzNhYTI3NGVhMzBjYzNkMmU4N2FiYjM2ZDRkMWY0Y2E2MDhjZDQ0NTkwY2NlMGIifX19"
+                                        )));
+                            }), 12
             ));
         }
 

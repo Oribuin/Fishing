@@ -3,7 +3,6 @@ package dev.oribuin.fishing.gui.impl.augment;
 import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.config.TextMessage;
 import dev.oribuin.fishing.config.impl.PluginMessages;
-import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.gui.GuiConfig;
@@ -31,6 +30,7 @@ import java.time.Duration;
 import java.util.function.Supplier;
 
 import static dev.oribuin.fishing.config.item.ConstructType.TOOLTIP;
+import static dev.oribuin.fishing.config.item.component.TooltipItemType.HIDDEN;
 import static dev.oribuin.fishing.storage.util.KeyRegistry.AUGMENT_TYPE;
 
 public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Config> implements GuiTickable {
@@ -236,7 +236,7 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
                         "",
                         " <#93bc80>Click to see all fishing augments"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(4);
 
         private MenuItem upgradeLevel = ItemConstruct.of(Material.PLAYER_HEAD) // TODO: Change
@@ -251,7 +251,12 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
                         "",
                         "<#93bc80>Click to upgrade the augment"
                 )
-                .setProperty(ConstructType.TEXTURE, x -> x.setValue("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTkyZTMxZmZiNTljOTBhYjA4ZmM5ZGMxZmUyNjgwMjAzNWEzYTQ3YzQyZmVlNjM0MjNiY2RiNDI2MmVjYjliNiJ9fX0="))
+                .apply(wrapper -> {
+                    wrapper.setGlowing(ConstructType.GLOWING.get());
+                    wrapper.setTexture(ConstructType.TEXTURE.getAnd(x -> x.setValue(
+                            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTkyZTMxZmZiNTljOTBhYjA4ZmM5ZGMxZmUyNjgwMjAzNWEzYTQ3YzQyZmVlNjM0MjNiY2RiNDI2MmVjYjliNiJ9fX0="
+                    )));
+                })
                 .asMenuItem(31);
 
         private MenuItem missingPieces = ItemConstruct.of(Material.RED_CONCRETE) // TODO: Change
@@ -260,7 +265,7 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
                         "<gray>Make sure that you have put a fishing rod",
                         "<gray>and a fishing augment in the menu"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(31);
 
         public Config() {
@@ -276,7 +281,7 @@ public class AugmentUpgradeMenu extends PluginMenu<Gui, AugmentUpgradeMenu.Confi
             )));
 
             this.dummyItems.add(new MenuItem(ItemConstruct.of(Material.GREEN_STAINED_GLASS_PANE)
-                    .setProperty(TOOLTIP, x -> x.setVisible(false)),
+                    .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN))),
                     0, 8, 9, 17, 18, 26, 27, 35, 36, 44
             ));
 

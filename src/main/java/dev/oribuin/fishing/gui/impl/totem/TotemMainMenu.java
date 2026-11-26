@@ -3,7 +3,6 @@ package dev.oribuin.fishing.gui.impl.totem;
 import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.config.TextMessage;
 import dev.oribuin.fishing.config.impl.PluginMessages;
-import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.gui.GuiConfig;
@@ -28,6 +27,7 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
+import static dev.oribuin.fishing.config.item.ConstructType.TOOLTIP;
 import static dev.oribuin.fishing.config.item.component.TooltipItemType.HIDDEN;
 
 public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> implements GuiTickable {
@@ -203,7 +203,7 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
                         "<gray>Change the display name for this",
                         "<gray>fishing totem"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(20);
 
         private MenuItem totemUpgrades = ItemConstruct.of(Material.PAPER)
@@ -217,14 +217,18 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
                         " <#94bc80>- <white>Duration: <#94bc80><upgrade_duration>",
                         " <#94bc80>- <white>Cooldown: <#94bc80><upgrade_cooldown>"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
-                .setProperty(ConstructType.MODEL, x -> x.setValue("minecraft:netherite_upgrade_smithing_template"))
+                .apply(wrapper -> {
+                    wrapper.setGlowing(ConstructType.GLOWING.get());
+                    wrapper.setModel(ConstructType.MODEL.getAnd(type -> type.setValue(
+                            "minecraft:netherite_upgrade_smithing_template"
+                    )));
+                })
                 .asMenuItem(22);
 
         private MenuItem totemSkin = ItemConstruct.of(Material.GREEN_BANNER)
                 .setName("<white>[<#94bc80><bold>Totem Skin</bold><white>]")
                 .setLore("<gray>Change the way that the totem looks")
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(23);
 
         private MenuItem totemPrivacy = ItemConstruct.of(Material.TRIAL_KEY)
@@ -236,7 +240,7 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
                         " <#94bc80>- <white>Status: <#94bc80><status>"
 
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(24);
 
         private MenuItem totemStats = ItemConstruct.of(Material.OAK_HANGING_SIGN)
@@ -252,7 +256,7 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
                         " <#94bc80>- <white>Duration: <#94bc80><upgrade_duration_total>",
                         " <#94bc80>- <white>Cooldown: <#94bc80><upgrade_cooldown_total>"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(4);
 
         private MenuItem totemActivate = ItemConstruct.of(Material.LIME_DYE)
@@ -265,7 +269,7 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
                         " <#05e653>- <white>Duration: <#05e653><upgrade_duration_total>",
                         " <#05e653>- <white>Cooldown: <#05e653><upgrade_cooldown_total>"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(13);
 
         private MenuItem totemCooldown = ItemConstruct.of(Material.RED_DYE)
@@ -275,7 +279,7 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
                         "",
                         "<#e65f05>- <white>Time Remaining: <#e65f05><upgrade_cooldown_remaining>"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(13);
 
         private MenuItem totemActive = ItemConstruct.of(Material.ORANGE_DYE)
@@ -285,19 +289,19 @@ public class TotemMainMenu extends PluginMenu<Gui, TotemMainMenu.Config> impleme
                         "",
                         "<#e65f05>- <white>Time Remaining: <#e65f05><upgrade_duration_remaining>"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(13);
 
         private MenuItem activateGlass = ItemConstruct.of(Material.LIME_STAINED_GLASS_PANE)
-                .setProperty(ConstructType.TOOLTIP, HIDDEN)
+                .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN)))
                 .asMenuItem(FishUtils.parseList("10-12", "14-16"));
 
         private MenuItem cooldownGlass = ItemConstruct.of(Material.RED_STAINED_GLASS_PANE)
-                .setProperty(ConstructType.TOOLTIP, HIDDEN)
+                .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN)))
                 .asMenuItem(FishUtils.parseList("10-12", "14-16"));
 
         private MenuItem activeGlass = ItemConstruct.of(Material.ORANGE_STAINED_GLASS_PANE)
-                .setProperty(ConstructType.TOOLTIP, HIDDEN)
+                .apply(x -> x.setTooltip(TOOLTIP.getAnd(HIDDEN)))
                 .asMenuItem(FishUtils.parseList("10-12", "14-16"));
 
         public Config() {

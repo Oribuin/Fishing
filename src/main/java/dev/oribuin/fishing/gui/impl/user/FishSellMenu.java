@@ -229,7 +229,7 @@ public class FishSellMenu extends PluginMenu<Gui, FishSellMenu.Config> {
                         "<gray>Sell all the fish that you have",
                         "<gray>placed inside the menu for money"
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .asMenuItem(40);
 
         private MenuItem mainMenu = ItemConstruct.of(Material.ARROW)

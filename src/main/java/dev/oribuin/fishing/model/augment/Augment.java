@@ -52,16 +52,16 @@ public abstract class Augment extends FishEventHandler implements PDCSerializabl
     protected transient final String name;
     protected transient int level;
 
-    protected Boolean enabled;
-    protected Integer maxLevel;
-    protected Integer requiredLevel;
-    protected List<String> description;
-    protected String displayLine;
-    protected String permission;
-    protected List<String> conflictsWith;
-    protected ItemConstruct displayItem;
-    protected int baseUpgradeCost;
-    protected String upgradeCost;
+    private Boolean enabled;
+    private Integer maxLevel;
+    private Integer requiredLevel;
+    private List<String> description;
+    private String displayLine;
+    private String permission;
+    private List<String> conflictsWith;
+    private ItemConstruct displayItem;
+    private int baseUpgradeCost;
+    private String upgradeCost;
 
     /**
      * Create a new type of augment with a name and description.
@@ -93,7 +93,7 @@ public abstract class Augment extends FishEventHandler implements PDCSerializabl
                         " <#94bc80>- <gray>Max Level: <white><max_level>",
                         ""
                 )
-                .setProperty(ConstructType.GLOWING, ConstructComponent::setEnabled)
+                .apply(x -> x.setGlowing(ConstructType.GLOWING.get()))
                 .setFunction(stack -> STACK_FUNCTION.accept(this, stack));
 
     }

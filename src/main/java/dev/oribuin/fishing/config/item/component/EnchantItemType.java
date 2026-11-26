@@ -9,7 +9,7 @@ import org.bukkit.Registry;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.util.HashMap;
@@ -19,19 +19,19 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.ENCHANTMENTS;
 import static io.papermc.paper.datacomponent.DataComponentTypes.STORED_ENCHANTMENTS;
 
 @ConfigSerializable
-public class EnchantItemType extends ConstructComponent<ItemEnchantments> {
+public class EnchantItemType implements ConstructComponent<ItemEnchantments> {
 
     private static final Registry<Enchantment> REGISTRY = ItemConstruct.getRegistry().getRegistry(RegistryKey.ENCHANTMENT);
 
-    private Map<String, Integer> enchantments;
-    private boolean stored;
+    private @Nullable Map<@NotNull String, @NotNull Integer> enchantments;
+    private @Nullable Boolean stored;
 
     /**
      * Create a new EnchantedStack object with default properties
      */
     public EnchantItemType() {
-        this.enchantments = new HashMap<>();
-        this.stored = false;
+        this.enchantments = null;
+        this.stored = null;
     }
 
     /**
@@ -39,10 +39,11 @@ public class EnchantItemType extends ConstructComponent<ItemEnchantments> {
      *
      * @param enchantments The enchantments to apply
      */
-    public EnchantItemType(Map<Enchantment, Integer> enchantments) {
+    public EnchantItemType(@NotNull Map<Enchantment, Integer> enchantments) {
         this.enchantments = new HashMap<>();
-
         enchantments.forEach((enchantment, integer) -> {
+            if (this.enchantments == null) return;
+            
             // Add the enchantment to the map
             this.enchantments.put(enchantment.getKey().getNamespace(), integer);
         });
@@ -54,7 +55,7 @@ public class EnchantItemType extends ConstructComponent<ItemEnchantments> {
      * @param enchantment The enchantment to apply
      * @param level       The level of the enchantment
      */
-    public EnchantItemType(Enchantment enchantment, int level) {
+    public EnchantItemType(@NotNull Enchantment enchantment, int level) {
         this.enchantments = new HashMap<>();
         this.enchantments.put(enchantment.getKey().getKey(), level);
     }
@@ -66,6 +67,8 @@ public class EnchantItemType extends ConstructComponent<ItemEnchantments> {
      */
     @Override
     public @Nullable ItemEnchantments establish() {
+        if (this.enchantments == null || this.enchantments.isEmpty()) return null;
+        
         Map<Enchantment, Integer> result = new HashMap<>();
         this.enchantments.forEach((namespace, integer) -> {
             NamespacedKey namespacedKey = NamespacedKey.fromString(namespace);
@@ -79,7 +82,7 @@ public class EnchantItemType extends ConstructComponent<ItemEnchantments> {
 
         return ItemEnchantments.itemEnchantments(result);
     }
-
+    
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *
@@ -88,9 +91,9 @@ public class EnchantItemType extends ConstructComponent<ItemEnchantments> {
     @Override
     public void apply(@NotNull ItemStack stack) {
         ItemEnchantments established = this.establish();
-        if (established == null || !this.enabled) return;
+        if (established == null) return;
 
-        stack.setData(this.stored ? STORED_ENCHANTMENTS : ENCHANTMENTS, established);
+        stack.setData(Boolean.TRUE.equals(this.stored) ? STORED_ENCHANTMENTS : ENCHANTMENTS, established);
     }
 
     /**
@@ -100,10 +103,10 @@ public class EnchantItemType extends ConstructComponent<ItemEnchantments> {
      */
     @Override
     public void clear(@NotNull ItemStack stack) {
-        stack.unsetData(this.stored ? STORED_ENCHANTMENTS : ENCHANTMENTS);
+        stack.unsetData(Boolean.TRUE.equals(this.stored) ? STORED_ENCHANTMENTS : ENCHANTMENTS);
     }
 
-    public Map<String, Integer> getEnchantments() {
+    public @Nullable Map<String, Integer> getEnchantments() {
         return enchantments;
     }
 
@@ -112,11 +115,11 @@ public class EnchantItemType extends ConstructComponent<ItemEnchantments> {
         return this;
     }
 
-    public boolean isStored() {
+    public @Nullable Boolean isStored() {
         return stored;
     }
 
-    public EnchantItemType setStored(boolean stored) {
+    public EnchantItemType setStored(Boolean stored) {
         this.stored = stored;
         return this;
     }

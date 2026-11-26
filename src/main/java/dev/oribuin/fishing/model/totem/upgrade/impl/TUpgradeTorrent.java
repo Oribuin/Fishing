@@ -5,7 +5,7 @@ import dev.oribuin.fishing.model.totem.upgrade.Toggleable;
 import dev.oribuin.fishing.model.totem.upgrade.TotemUpgrade;
 import org.bukkit.Material;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import java.util.List;
@@ -34,7 +34,7 @@ public class TUpgradeTorrent extends TotemUpgrade implements Toggleable {
      * @param event The fishing event
      */
     @Override
-    public void onCastRod(@NonNull @NotNull RodCastEvent event) {
+    public void onCastRod(@NotNull RodCastEvent event) {
         event.getWrapper().setHookInRain(true); // Apply rain influence buff
     }
 

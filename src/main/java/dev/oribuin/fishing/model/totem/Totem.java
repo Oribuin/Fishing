@@ -43,7 +43,6 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -326,7 +325,7 @@ public class Totem extends FishEventHandler implements PDCSerializable, AsyncTic
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onInitialCatch(@NonNull InitialFishCatchEvent event) {
+    public void onInitialCatch(@NotNull InitialFishCatchEvent event) {
         Location hook = event.getHook().getLocation().clone().add(0, 1, 0);
         Location position = this.position.clone().add(0, 1, 0);
         int distance = (int) hook.distance(position);
@@ -361,7 +360,7 @@ public class Totem extends FishEventHandler implements PDCSerializable, AsyncTic
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onFishCatch(@NonNull FishCatchEvent event) {
+    public void onFishCatch(@NotNull FishCatchEvent event) {
 
         // Increase the experience gain by 15%
         double multiplier = TotemConfig.get().getExperienceMultiplier();

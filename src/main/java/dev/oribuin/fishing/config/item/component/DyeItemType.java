@@ -5,22 +5,22 @@ import io.papermc.paper.datacomponent.item.DyedItemColor;
 import org.bukkit.Color;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import static io.papermc.paper.datacomponent.DataComponentTypes.DYED_COLOR;
 
 @ConfigSerializable
 @SuppressWarnings({ "FieldMayBeFinal" })
-public class DyeItemType extends ConstructComponent<DyedItemColor> {
+public class DyeItemType implements ConstructComponent<DyedItemColor> {
 
-    private Color color;
-
+    private @Nullable Color color;
+    
     /**
      * Create a new ColoredStack object from a Color object
      */
     public DyeItemType() {
-        this.color = Color.WHITE;
+        this.color = null;
     }
 
     /**
@@ -28,7 +28,7 @@ public class DyeItemType extends ConstructComponent<DyedItemColor> {
      *
      * @param color The Color object to create the ColoredStack from
      */
-    public DyeItemType(Color color) {
+    public DyeItemType(@Nullable Color color) {
         this.color = color;
     }
 
@@ -39,6 +39,8 @@ public class DyeItemType extends ConstructComponent<DyedItemColor> {
      */
     @Override
     public @Nullable DyedItemColor establish() {
+        if (this.color == null) return null;
+        
         return DyedItemColor.dyedItemColor(this.color);
     }
 
@@ -50,7 +52,7 @@ public class DyeItemType extends ConstructComponent<DyedItemColor> {
     @Override
     public void apply(@NotNull ItemStack stack) {
         DyedItemColor established = this.establish();
-        if (established == null || !this.enabled) return;
+        if (established == null) return;
 
         stack.setData(DYED_COLOR, established);
     }
@@ -72,7 +74,7 @@ public class DyeItemType extends ConstructComponent<DyedItemColor> {
      *
      * @return The ColoredStack object
      */
-    public static DyeItemType from(ItemStack stack) {
+    public static @Nullable DyeItemType from(ItemStack stack) {
         if (stack == null) return null;
 
         DyedItemColor itemColor = stack.getData(DYED_COLOR);

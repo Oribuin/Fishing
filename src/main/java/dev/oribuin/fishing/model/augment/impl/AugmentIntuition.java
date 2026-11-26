@@ -4,7 +4,7 @@ import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -39,7 +39,7 @@ public class AugmentIntuition extends Augment {
      * @param event The event that was called when the fish was caught
      */
     @Override
-    public void onFishCatch(@NonNull FishCatchEvent event) {
+    public void onFishCatch(@NotNull FishCatchEvent event) {
         Placeholders plc = Placeholders.of("level", level, "entropy", event.getBaseCatchEntropy());
         double entropy = FishUtils.evaluate(plc.applyString(this.formula));
         event.setCatchEntropy((int) (event.getCatchEntropy() + entropy));

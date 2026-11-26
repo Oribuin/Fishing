@@ -4,26 +4,26 @@ import dev.oribuin.fishing.config.item.ConstructComponent;
 import io.papermc.paper.datacomponent.item.FoodProperties;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import static io.papermc.paper.datacomponent.DataComponentTypes.FOOD;
 
 @ConfigSerializable
 @SuppressWarnings({ "FieldMayBeFinal" })
-public class EdibleItemType extends ConstructComponent<FoodProperties> {
+public class EdibleItemType implements ConstructComponent<FoodProperties> {
 
-    private int nutrition;
-    private int saturation;
-    private boolean requireHunger;
+    private @Nullable Integer nutrition;
+    private @Nullable Integer saturation;
+    private @Nullable Boolean requireHunger;
 
     /**
      * Create a new EdibleStack object with default properties
      */
     public EdibleItemType() {
-        this.nutrition = 10;
-        this.saturation = 10;
-        this.requireHunger = false;
+        this.nutrition = null;
+        this.saturation = null;
+        this.requireHunger = null;
     }
 
     /**
@@ -46,7 +46,7 @@ public class EdibleItemType extends ConstructComponent<FoodProperties> {
      *
      * @return The EdibleConstructType object
      */
-    public static EdibleItemType from(ItemStack stack) {
+    public static @Nullable EdibleItemType from(ItemStack stack) {
         if (stack == null) return null;
 
         FoodProperties properties = stack.getData(FOOD);
@@ -64,11 +64,13 @@ public class EdibleItemType extends ConstructComponent<FoodProperties> {
      */
     @Override
     public @Nullable FoodProperties establish() {
-        return FoodProperties.food()
-                .nutrition(this.nutrition)
-                .saturation(this.saturation)
-                .canAlwaysEat(!this.requireHunger)
-                .build();
+        if (this.nutrition == null && this.saturation == null) return null;
+        
+        FoodProperties.Builder properties = FoodProperties.food();
+        if (this.nutrition != null) properties.nutrition(this.nutrition);
+        if (this.saturation != null) properties.saturation(this.saturation);
+        if (this.requireHunger != null) properties.canAlwaysEat(this.requireHunger);
+        return properties.build();
     }
 
     /**
@@ -79,7 +81,7 @@ public class EdibleItemType extends ConstructComponent<FoodProperties> {
     @Override
     public void apply(@NotNull ItemStack stack) {
         FoodProperties established = this.establish();
-        if (established == null || !this.enabled) return;
+        if (established == null) return;
 
         stack.setData(FOOD, established);
     }
