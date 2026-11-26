@@ -151,7 +151,7 @@ public class ItemConstruct implements Cloneable {
         if (this.customModelData != null && this.customModelData > 0)
             item.setData(CUSTOM_MODEL_DATA, CustomModelData.customModelData().addFloat(this.customModelData));
 
-        this.wrapper.apply(item);
+        if (this.wrapper != null) this.wrapper.apply(item);
         if (this.function != null) this.function.accept(item);
         return item.asQuantity(Math.max(1, amount));
     }
