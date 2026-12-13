@@ -1,5 +1,6 @@
 package dev.oribuin.fishing;
 
+import com.sun.jdi.connect.Connector;
 import dev.oribuin.fishing.config.ConfigLoader;
 import dev.oribuin.fishing.config.impl.DatabaseSettings;
 import dev.oribuin.fishing.config.impl.LootConfig;
@@ -20,6 +21,7 @@ import dev.oribuin.fishing.manager.RodManager;
 import dev.oribuin.fishing.manager.TierManager;
 import dev.oribuin.fishing.manager.TotemManager;
 import dev.oribuin.fishing.model.totem.upgrade.TotemUpgradeRegistry;
+import net.minecraft.commands.Commands;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -66,6 +68,8 @@ public class FishingPlugin extends JavaPlugin {
         // register plugin hooks
         if (HeadDbProvider.isEnabled()) manager.registerEvents(new HeadDbProvider(), this);
         if (PAPIProvider.isEnabled()) new PAPIProvider(this).register();
+
+        Commands.argument("builder", )
     }
 
     public void reload() {

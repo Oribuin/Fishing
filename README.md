@@ -93,3 +93,28 @@ passive upgrades for the players
 - a very strong frog........... plague+poison
 - the literal kraken USE SCALE MODIFIER!!!!!!!!
 - turtle boss
+
+### Custom Fishing Rods
+
+Fishing rods have a designated amount of slots in their capacity, allowing them to have mod modification slots on them. Rods could be levelled up by catching fish potentially or crafted upgrades
+
+### Fishing Tribes
+
+Tribes could work similar to fishing parties, could either be server defined or player created
+
+- Tribes fishing in proximity gain additional buffs, similar to fishing parties (Entropy, Experience, Catch Rate & Luck Rate, etc)
+- Tribes could have to challenge each other for buffs / stuff
+- Fishing near enemy tribes could either debuff people, or, more interestingly; Spawn a boss that each tribe has to fight over to gain the rewards for
+    - Triggering boss events requires at least 3 players per tribe
+- Tribes could select their unique path for the server, whether they want more entropy, better luck, better boss spawn rates, etc
+- Standing within each tribe, the more you contribute to the tribe, the more buffs you get, encouraging players to commit to one tribe
+- Joining a tribe has a (server defined) level requirement
+- (If tribes are player created) Limit to users per tribe starts at ~5, As tribe level increases, new member slots are unlocked
+- Totem buffs are limited to the owner's tribe members
+
+**Tribe Boost Seasons**
+
+The tribe that fishes the most/reaches a certain goal in that season gains a boost (like +20% experience).
+
+- Players cannot switch their tribe mid-season
+- Duration of each season should be server defined along with cooldown

@@ -33,7 +33,9 @@ public class AugmentGenius extends Augment {
      * The functionality provided when a player has finished catching a fish, Use this to modify the rewards given to the player once caught
      * <p>
      * Use {@link FishCatchEvent#setCatchEntropy(int)} to change the entropy received
+     * <p>
      * Use {@link FishCatchEvent#setNaturalExp(float)} to change the minecraft experience received
+     * <p>
      * Use {@link FishCatchEvent#setCatchExp(int)} to change the fishing experience received
      *
      * @param event The event that was called when the fish was caught

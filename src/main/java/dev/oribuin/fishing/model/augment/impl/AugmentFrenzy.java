@@ -4,6 +4,7 @@ import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
 import dev.oribuin.fishing.api.event.impl.FishGenerateEvent;
 import dev.oribuin.fishing.api.event.impl.InitialFishCatchEvent;
 import dev.oribuin.fishing.config.TextMessage;
+import dev.oribuin.fishing.manager.AugmentManager;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.model.condition.Weather;
 import dev.oribuin.fishing.util.FishUtils;
@@ -33,10 +34,7 @@ public class AugmentFrenzy extends Augment {
 
     @Comment("The maximum fish to be spawned in")
     private final int maximumFish = 3;
-
-    @Comment("The message sent when a player has caught additional fish")
-    private final TextMessage gotAdditional = TextMessage.ofActionBar("<#93bc80>[<white>Frenzy granted you additional fish<#93bc80>]");
-
+    
     /**
      * Create a new type of augment with a name and description.
      * <p>
@@ -46,6 +44,7 @@ public class AugmentFrenzy extends Augment {
         super("frenzy", "<gray>Increases the amount of fish", "<gray>caught when the weather is clear");
 
         this.setMaxLevel(15);
+        this.addConflict("rain_dance");
         this.registerListener(InitialFishCatchEvent.class, this::onInitialCatch);
         this.registerListener(FishCatchEvent.class, this::onFishCatch);
     }
@@ -69,32 +68,6 @@ public class AugmentFrenzy extends Augment {
 
         int fishCaught = this.minimumFish + (int) (Math.random() * (this.maximumFish - this.minimumFish));
         event.setAmountToCatch(event.getAmountToCatch() + fishCaught);
-        if (fishCaught > 1) ADDITIONAL.put(event.getPlayer().getUniqueId(), System.currentTimeMillis());
-    }
-
-    /**
-     * The functionality provided when a player has finished catching a fish, Use this to modify the rewards given to the player once caught
-     * <p>
-     * Use {@link FishCatchEvent#setCatchEntropy(int)} to change the entropy received
-     * <p>
-     * Use {@link FishCatchEvent#setNaturalExp(float)} to change the minecraft experience received
-     * <p>
-     * Use {@link FishCatchEvent#setCatchExp(int)} to change the fishing experience received
-     *
-     * @param event The event that was called when the fish was caught
-     */
-    @Override
-    public void onFishCatch(@NotNull FishCatchEvent event) {
-        if (!Weather.CLEAR.isState(event.getHook().getLocation())) return;
-        Long last = ADDITIONAL.get(event.getPlayer().getUniqueId());
-        if (last == null) return;
-
-        ADDITIONAL.remove(event.getPlayer().getUniqueId());
-
-        // require their last thing to be less than < 3 seconds ago
-        if (System.currentTimeMillis() - last >= TimeUnit.SECONDS.toMillis(3)) return;
-
-        this.gotAdditional.send(event.getPlayer());
     }
 
 }

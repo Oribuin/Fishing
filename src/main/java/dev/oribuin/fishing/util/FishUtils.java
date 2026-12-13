@@ -18,6 +18,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -266,7 +267,7 @@ public final class FishUtils {
         return createFile(javaPlugin, file.getPath());
     }
 
-    public static <T extends Enum<T>> T getEnum(Class<T> enumClass, String name) {
+    public static <T extends Enum<T>> @Nullable T getEnum(Class<T> enumClass, String name) {
         if (name == null)
             return null;
 

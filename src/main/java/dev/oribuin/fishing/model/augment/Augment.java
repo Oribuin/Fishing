@@ -2,7 +2,6 @@ package dev.oribuin.fishing.model.augment;
 
 import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.api.event.FishEventHandler;
-import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.manager.AugmentManager;
@@ -221,6 +220,15 @@ public abstract class Augment extends FishEventHandler implements PDCSerializabl
                 this.getPlaceholders(),
                 stack -> STACK_FUNCTION.accept(this, stack)
         );
+    }
+
+    /**
+     * Mark the augment as conflicting with another augment type
+     *
+     * @param augment The augment to check
+     */
+    public void addConflict(@NotNull String augment) {
+        this.conflictsWith.add(augment);
     }
 
     /**
