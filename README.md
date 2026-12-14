@@ -20,7 +20,7 @@ This is one of my biggest projects to date, and I was very excited to create som
     - `TournamentStartEvent` - Provides you with the name of the tournament in the form of a string; No enum or additional information provided such as duration
     - `TournamentEndEvent` - Provides you with the name of the tournament (see above), and tells you the "winners" and their score in the form of a `Map<String, Number> scores` map. Winners must be calculated by your plugin independently
     - `PyroFishCatchEvent` - Provides you with the Player, Fish Tier, The Fish **Number**, Whether "hotspot" was used and the itemstack given. No additional information such as augments, active totems, whether it was party fishing.
-    - Things missing from the API: Anything about totems, augments, skills, statistics, **entropy**, bag content, current bait statistics, deliveries. Basic events such as Fish Gutting, Selling and actually anything actually.
+    - Things missing from the API: Anything about totems, augments, skills, statistics, **entropy**, bag content, current bait statistics, deliveries. Basic events such as Fish Gutting, Selling and actually anything.
 - Several features that are not finished would be pushed into production builds
     - If your plugin is on several large servers/networks, You should be utilising branches and not publishing unfinished content onto official releases with no warning. Git has branches for a reason... use them
 - Certain augments are not available outside seasonal events which makes refunding lost/broken fishing rods difficult (This is due to the developer not wishing for servers to sell them outside Crabmas)
@@ -51,7 +51,7 @@ This is one of my biggest projects to date, and I was very excited to create som
 
 ## Plugin Requirements
 
-This plugin will always be compiled against the latest Paper API Versions (as of writing, its 26.3) with no goal in supporting anything lower than latest. this is because i want to be stubborn and defiant, and because their api changes go hard.
+This plugin will always be compiled against the latest Paper API Versions (as of writing, its 26.3) with no goal in supporting anything lower than latest. this is because I want to be stubborn and defiant, and because their api changes go hard.
 
 Folia is also supported too :)
 
@@ -65,7 +65,7 @@ This plugin has a resource pack available within the `/resources/` folder within
 
 ## Future Features/Ideas
 
-a bunch of stuff i do want to add :3
+a bunch of stuff I do want to add :3
 
 ### Augments
 
