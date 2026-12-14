@@ -20,14 +20,14 @@ This is one of my biggest projects to date, and I was very excited to create som
     - `TournamentStartEvent` - Provides you with the name of the tournament in the form of a string; No enum or additional information provided such as duration
     - `TournamentEndEvent` - Provides you with the name of the tournament (see above), and tells you the "winners" and their score in the form of a `Map<String, Number> scores` map. Winners must be calculated by your plugin independently
     - `PyroFishCatchEvent` - Provides you with the Player, Fish Tier, The Fish **Number**, Whether "hotspot" was used and the itemstack given. No additional information such as augments, active totems, whether it was party fishing.
-    - Things missing from the API: Anything about totems, augments, skills, statistics, **entropy**, bag content, current bait statistics, deliveries. Basic events such as Fish Gutting, Selling and actually anything actually. 
+    - Things missing from the API: Anything about totems, augments, skills, statistics, **entropy**, bag content, current bait statistics, deliveries. Basic events such as Fish Gutting, Selling and actually anything actually.
 - Several features that are not finished would be pushed into production builds
     - If your plugin is on several large servers/networks, You should be utilising branches and not publishing unfinished content onto official releases with no warning. Git has branches for a reason... use them
 - Certain augments are not available outside seasonal events which makes refunding lost/broken fishing rods difficult (This is due to the developer not wishing for servers to sell them outside Crabmas)
     - Buyers of the plugin would sell "Crabmas" Augments outside the event, A decision was made to where this is no longer possible, Allegedly due to pyro personally disliking people doing that.
     - If it's true, I don't agree with policing how features of your plugin is utilised where it doesn't concern you.
     - The infamous, anticipated and despised event "Crabmas" is being changed to fit the new festivals system, Which is fine however server owners cannot opt out of this change if they wanted to.
-    - Personally, I imagine the new festivals will be released without any server-side configuration or balanced 
+    - Personally, I imagine the new festivals will be released without any server-side configuration or balanced
     - **Admin Note** - Run the command below, apply the firework star to a basic rod & then strip augments. You should now have a regular snow globe augment that you should probably keep in supply somewhere in case you need it.
     - `/minecraft:give @p firework_star[custom_data={PublicBukkitValues:{"pyrofishingpro:augment":"SNOW_GLOBE"}}]`
     - `/minecraft:give @p player_head[custom_data={PublicBukkitValues:{"pyrofishingpro:frostshell-charm-activated":1,"pyrolib:item-blocker-all":0}}]`
@@ -43,7 +43,9 @@ This is one of my biggest projects to date, and I was very excited to create som
     - What if I want to do complete overhaul of \<insert feature here>?
 - Crabmas event orbs have not been updated to accurately represent the functionality of the event
 - Changes made to the plugin presently and beyond are AI Generated/Vibe Coded
-- `"This purchase is for one server or network and cannot be used on multiple servers."` is cringe lol **On a more direct note: Pyro, You've got a wonderful plugin here, but for whatever reason, you do not grant space for your project to grow beyond your own ability and ideas. I understand having your own vision for something you've dedicated a lot of time into, but you have to place trust in your community to be able to help your vision or their own.**
+- `"This purchase is for one server or network and cannot be used on multiple servers."` is cringe lol
+
+**On a more direct note: Pyro, You've got a wonderful plugin here, but for whatever reason, you do not grant space for your project to grow beyond your own ability and ideas. I understand having your own vision for something you've dedicated a lot of time into, but you have to place trust in your community to be able to help your vision or their own.**
 
 ****
 
