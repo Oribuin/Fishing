@@ -68,8 +68,6 @@ public class FishingPlugin extends JavaPlugin {
         // register plugin hooks
         if (HeadDbProvider.isEnabled()) manager.registerEvents(new HeadDbProvider(), this);
         if (PAPIProvider.isEnabled()) new PAPIProvider(this).register();
-
-        Commands.argument("builder", )
     }
 
     public void reload() {
