@@ -13,7 +13,7 @@ import java.util.Map;
 public class Settings {
 
     private boolean instantLootPickup = false;
-    private boolean rodStatistics = true;
+    private boolean rodStatistics = false; // Rod statistics break stuff that require exact stuff (e.g. QuickShop)
     private String experienceFormula = "<level> * 625";
     private List<String> augmentsHeader = List.of(
             "<dark_gray><st>                                      </st>",

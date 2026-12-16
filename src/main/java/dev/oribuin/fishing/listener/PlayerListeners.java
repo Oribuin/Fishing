@@ -40,7 +40,7 @@ public class PlayerListeners implements Listener {
         Fisher fisher = manager.get(event.getPlayer().getUniqueId());
         if (fisher == null) return;
 
-        manager.saveUser(fisher); // Clear the user's data.
+        manager.saveUser(fisher); // Save the user's data.
         manager.getAll().remove(event.getPlayer().getUniqueId()); // Remove the player from the cache
     }
 
