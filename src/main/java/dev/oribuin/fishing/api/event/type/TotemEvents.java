@@ -1,6 +1,6 @@
-package dev.oribuin.fishing.api.event.def;
+package dev.oribuin.fishing.api.event.type;
 
-import dev.oribuin.fishing.api.event.impl.TotemActivateEvent;
+import dev.oribuin.fishing.api.event.impl.totem.TotemActivateEvent;
 
 /**
  * A global list of methods that can be used to modify all the relevant events in the plugin

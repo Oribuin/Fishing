@@ -1,10 +1,9 @@
 package dev.oribuin.fishing.model.totem.upgrade.impl;
 
-import dev.oribuin.fishing.api.event.impl.RodCastEvent;
+import dev.oribuin.fishing.api.event.impl.catching.RodCastEvent;
 import dev.oribuin.fishing.model.totem.upgrade.Toggleable;
 import dev.oribuin.fishing.model.totem.upgrade.TotemUpgrade;
 import org.bukkit.Material;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 

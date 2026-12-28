@@ -1,41 +1,27 @@
-package dev.oribuin.fishing.api.event.impl;
+package dev.oribuin.fishing.api.event.impl.catching;
 
-import dev.oribuin.fishing.model.totem.Totem;
-import org.bukkit.Bukkit;
+import dev.oribuin.fishing.api.event.FishEventWrapper;
+import dev.oribuin.fishing.api.event.FishingEvent;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
-import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * This event is called when a player activates a fishing totem
- */
-public class TotemDeactivateEvent extends Event implements Cancellable {
+public class FailCatchEvent extends FishingEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
-    private final Totem totem;
     private boolean cancelled;
 
     /**
-     * Define a new Totem Deactivate Event, This is called when a totem deactivates by running out of time.
+     * The event ran when a player fails to catch a fish in time
      *
-     * @param totem The {@link Totem} that is being deactivated
+     * @param who     The {@link Player} who failed to catch the fish
+     * @param wrapper The {@link FishEventWrapper} which stores all potentially relevant fishing data
      */
-    public TotemDeactivateEvent(@NotNull Totem totem) {
-        super(!Bukkit.isPrimaryThread());
-
-        this.totem = totem;
+    public FailCatchEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper) {
+        super(who, wrapper);
     }
-
-    /**
-     * Get the totem that is being deactivated
-     *
-     * @return The totem that is being deactivated
-     */
-    public @NotNull Totem getTotem() {
-        return this.totem;
-    }
-
+    
     /**
      * Get the handlers for this event class
      *

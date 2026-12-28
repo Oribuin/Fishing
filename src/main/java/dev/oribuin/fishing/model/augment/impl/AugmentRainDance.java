@@ -1,8 +1,8 @@
 package dev.oribuin.fishing.model.augment.impl;
 
-import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
-import dev.oribuin.fishing.api.event.impl.FishGenerateEvent;
-import dev.oribuin.fishing.api.event.impl.InitialFishCatchEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FishCatchEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FishGenerateEvent;
+import dev.oribuin.fishing.api.event.impl.catching.InitialFishCatchEvent;
 import dev.oribuin.fishing.config.TextMessage;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.util.FishUtils;
@@ -14,7 +14,6 @@ import org.spongepowered.configurate.objectmapping.meta.Comment;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 
 /**

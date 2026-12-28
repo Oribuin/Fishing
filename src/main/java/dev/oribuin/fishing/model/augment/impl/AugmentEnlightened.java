@@ -1,6 +1,6 @@
 package dev.oribuin.fishing.model.augment.impl;
 
-import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FishCatchEvent;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;

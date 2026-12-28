@@ -1,7 +1,7 @@
 package dev.oribuin.fishing.api.event;
 
-import dev.oribuin.fishing.api.event.def.FishingEvents;
-import dev.oribuin.fishing.api.event.def.TotemEvents;
+import dev.oribuin.fishing.api.event.type.FishingEvents;
+import dev.oribuin.fishing.api.event.type.TotemEvents;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.NotNull;

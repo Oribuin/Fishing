@@ -1,13 +1,14 @@
-package dev.oribuin.fishing.api.event.def;
+package dev.oribuin.fishing.api.event.type;
 
-import dev.oribuin.fishing.api.event.impl.ConditionCheckEvent;
-import dev.oribuin.fishing.api.event.impl.FailCatchEvent;
-import dev.oribuin.fishing.api.event.impl.FishBiteEvent;
-import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
-import dev.oribuin.fishing.api.event.impl.FishGenerateEvent;
-import dev.oribuin.fishing.api.event.impl.FishGutEvent;
-import dev.oribuin.fishing.api.event.impl.InitialFishCatchEvent;
-import dev.oribuin.fishing.api.event.impl.RodCastEvent;
+import dev.oribuin.fishing.api.event.impl.catching.ConditionCheckEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FailCatchEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FishBiteEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FishCatchEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FishGenerateEvent;
+import dev.oribuin.fishing.api.event.impl.catching.InitialFishCatchEvent;
+import dev.oribuin.fishing.api.event.impl.catching.PreFishGenerateEvent;
+import dev.oribuin.fishing.api.event.impl.catching.RodCastEvent;
+import dev.oribuin.fishing.api.event.impl.modifying.FishGutEvent;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -29,7 +30,15 @@ public interface FishingEvents {
     }
 
     /**
-     * The functionality provided when the plugin figures out which fish to give the player.
+     * The functionality provided when the plugin is generating a fish. Use this to modify catch rates for the fish
+     *
+     * @param event The event that was called when the fish is being modified
+     */
+    default void onPreFishGenerate(@NotNull PreFishGenerateEvent event) {
+    }
+
+    /**
+     * The functionality provided when a fish has been generated. Use this to modify the output fish
      *
      * @param event The event that was called when the fish was generated
      */
@@ -57,7 +66,7 @@ public interface FishingEvents {
     /**
      * The functionality provided when the plugin checks if a player could catch a fish. Use this to modify the outcome of the check
      * <p>
-     * Use {@link ConditionCheckEvent#result(boolean)} change the result of the condition check
+     * Use {@link ConditionCheckEvent#setResult(boolean)} change the result of the condition check
      * Use {@link FishGenerateEvent#addIncrease(double)} to change the chances of catching a fish
      *
      * @param event The event that was called when the fish was gutted

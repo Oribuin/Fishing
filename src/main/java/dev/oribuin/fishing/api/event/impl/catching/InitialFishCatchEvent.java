@@ -1,62 +1,46 @@
-package dev.oribuin.fishing.api.event.impl;
+package dev.oribuin.fishing.api.event.impl.catching;
 
 import dev.oribuin.fishing.api.event.FishEventWrapper;
+import dev.oribuin.fishing.api.event.FishingEvent;
 import dev.oribuin.fishing.model.augment.Augment;
+import dev.oribuin.fishing.model.fish.Fish;
 import dev.oribuin.fishing.model.totem.Totem;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
+import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public class InitialFishCatchEvent extends PlayerEvent implements Cancellable {
+public class InitialFishCatchEvent extends FishingEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
-    private final FishEventWrapper wrapper;
     private boolean cancelled;
-    private int amountToCatch;
-
-    public InitialFishCatchEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper) {
-        super(who, false);
-        this.wrapper = wrapper;
-        this.amountToCatch = 1;
-    }
+    private int catchAttempts;
 
     /**
-     * Get the overarching fish event wrapper for all custom fish events
+     * The first event in the thread when catching a custom fish, use this to modify the amount of catch attempts will be made in a single use of the rod
      *
-     * @return The fish event wrapper
+     * @param who     The {@link Player} who caught the fish
+     * @param wrapper The {@link FishEventWrapper} which stores all potentially relevant fishing data
+     *
+     * @see dev.oribuin.fishing.listener.FishListener#onFish(PlayerFishEvent) Where the event is called
      */
-    public FishEventWrapper getWrapper() {
-        return wrapper;
+    public InitialFishCatchEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper) {
+        super(who, !Bukkit.isPrimaryThread(), wrapper);
+        this.catchAttempts = 1;
     }
 
-    public ItemStack getRod() {
-        return this.player.getInventory().getItem(this.wrapper.handSlot());
+    public int getCatchAttempts() {
+        return catchAttempts;
     }
 
-    public FishHook getHook() {
-        return this.wrapper.hook();
-    }
-
-    public Map<String, Augment> getAugments() {
-        return this.wrapper.augments();
-    }
-
-    public Totem getTotem() {
-        return this.wrapper.totem();
-    }
-
-    public int getAmountToCatch() {
-        return amountToCatch;
-    }
-
-    public void setAmountToCatch(int amountToCatch) {
-        this.amountToCatch = amountToCatch;
+    public void setCatchAttempts(int catchAttempts) {
+        this.catchAttempts = catchAttempts;
     }
 
     /**

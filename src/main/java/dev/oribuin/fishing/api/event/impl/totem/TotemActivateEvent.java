@@ -1,57 +1,52 @@
-package dev.oribuin.fishing.api.event.impl;
+package dev.oribuin.fishing.api.event.impl.totem;
 
-import dev.oribuin.fishing.api.event.FishEventWrapper;
-import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.model.totem.Totem;
-import org.bukkit.entity.FishHook;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
-import org.bukkit.inventory.EquipmentSlot;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
-
-public class FailCatchEvent extends PlayerEvent implements Cancellable {
+/**
+ * This event is called when a player activates a fishing totem
+ */
+public class TotemActivateEvent extends PlayerEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
-    private final FishEventWrapper wrapper;
+    private final Totem totem;
+    private final Player activator;
     private boolean cancelled;
 
-    public FailCatchEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper) {
-        super(who, false);
-        this.wrapper = wrapper;
-    }
+    /**
+     * Define a new Totem Activate Event, This is called when a player activates a fishing totem to catch fish
+     *
+     * @param totem     The {@link Totem} that is being activated
+     * @param activator The {@link Player} who is activating the totem
+     */
+    public TotemActivateEvent(@NotNull Totem totem, @NotNull Player activator) {
+        super(activator, !Bukkit.isPrimaryThread());
 
-    public ItemStack getRod() {
-        return this.player.getInventory().getItem(this.wrapper.handSlot());
-    }
-
-    public FishHook getHook() {
-        return this.wrapper.hook();
-    }
-
-    public Map<String, Augment> getAugments() {
-        return this.wrapper.augments();
-    }
-
-    public Totem getTotem() {
-        return this.wrapper.totem();
-    }
-
-    public EquipmentSlot getSlot() {
-        return this.wrapper.handSlot();
+        this.totem = totem;
+        this.activator = activator;
     }
 
     /**
-     * Get the overarching fish event wrapper for all custom fish events
+     * Get the totem that is being activated
      *
-     * @return The fish event wrapper
+     * @return The totem that is being activated
      */
-    public FishEventWrapper getWrapper() {
-        return wrapper;
+    public @NotNull Totem getTotem() {
+        return this.totem;
+    }
+
+    /**
+     * Get the player who is activating the totem
+     *
+     * @return The player who is activating the totem
+     */
+    public @NotNull Player getActivator() {
+        return this.activator;
     }
 
     /**

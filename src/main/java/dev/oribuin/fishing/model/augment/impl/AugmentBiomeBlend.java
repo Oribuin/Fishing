@@ -1,8 +1,8 @@
 package dev.oribuin.fishing.model.augment.impl;
 
-import dev.oribuin.fishing.api.event.impl.ConditionCheckEvent;
-import dev.oribuin.fishing.api.event.impl.FishCatchEvent;
-import dev.oribuin.fishing.api.event.impl.FishGenerateEvent;
+import dev.oribuin.fishing.api.event.impl.catching.ConditionCheckEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FishCatchEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FishGenerateEvent;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.model.condition.impl.BiomeCondition;
 import dev.oribuin.fishing.util.FishUtils;
@@ -38,7 +38,7 @@ public class AugmentBiomeBlend extends Augment {
     /**
      * The functionality provided when the plugin checks if a player could catch a fish. Use this to modify the outcome of the check
      * <p>
-     * Use {@link ConditionCheckEvent#result(boolean)} change the result of the condition check
+     * Use {@link ConditionCheckEvent#setResult(boolean)} change the result of the condition check
      * Use {@link FishGenerateEvent#addIncrease(double)} to change the chances of catching a fish
      *
      * @param event The event that was called when the fish was gutted
@@ -49,7 +49,7 @@ public class AugmentBiomeBlend extends Augment {
 
         if (this.random.nextDouble(100) <= this.getChance()) return;
 
-        event.result(true);
+        event.setResult(true);
     }
 
     /**

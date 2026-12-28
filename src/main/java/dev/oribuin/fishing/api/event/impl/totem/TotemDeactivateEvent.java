@@ -1,52 +1,39 @@
-package dev.oribuin.fishing.api.event.impl;
+package dev.oribuin.fishing.api.event.impl.totem;
 
 import dev.oribuin.fishing.model.totem.Totem;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
+import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * This event is called when a player activates a fishing totem
  */
-public class TotemActivateEvent extends PlayerEvent implements Cancellable {
+public class TotemDeactivateEvent extends Event implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
     private final Totem totem;
-    private final Player activator;
     private boolean cancelled;
 
     /**
-     * Define a new Totem Activate Event, This is called when a player activates a fishing totem to catch fish
+     * Define a new Totem Deactivate Event, This is called when a totem deactivates by running out of time.
      *
-     * @param totem     The {@link Totem} that is being activated
-     * @param activator The {@link Player} who is activating the totem
+     * @param totem The {@link Totem} that is being deactivated
      */
-    public TotemActivateEvent(@NotNull Totem totem, @NotNull Player activator) {
-        super(activator, !Bukkit.isPrimaryThread());
+    public TotemDeactivateEvent(@NotNull Totem totem) {
+        super(!Bukkit.isPrimaryThread());
 
         this.totem = totem;
-        this.activator = activator;
     }
 
     /**
-     * Get the totem that is being activated
+     * Get the totem that is being deactivated
      *
-     * @return The totem that is being activated
+     * @return The totem that is being deactivated
      */
     public @NotNull Totem getTotem() {
         return this.totem;
-    }
-
-    /**
-     * Get the player who is activating the totem
-     *
-     * @return The player who is activating the totem
-     */
-    public @NotNull Player getActivator() {
-        return this.activator;
     }
 
     /**

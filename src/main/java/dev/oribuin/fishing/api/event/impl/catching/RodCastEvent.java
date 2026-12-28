@@ -1,60 +1,52 @@
-package dev.oribuin.fishing.api.event.impl;
+package dev.oribuin.fishing.api.event.impl.catching;
 
+import dev.oribuin.fishing.api.event.FishEventWrapper;
 import dev.oribuin.fishing.model.augment.Augment;
-import dev.oribuin.fishing.model.fish.ProcessedFish;
+import dev.oribuin.fishing.model.totem.Totem;
+import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 import java.util.Map;
 
-public class FishSellEvent extends PlayerEvent implements Cancellable {
+public class RodCastEvent extends PlayerEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
-    private final @Nullable ItemStack rod;
-    private final @NotNull Map<String, Augment> augments;
-    private final @NotNull List<ProcessedFish> sold;
-    private final double baseMoney;
-    private double money;
+    private final FishEventWrapper wrapper;
     private boolean cancelled;
 
-    public FishSellEvent(@NotNull Player who, @Nullable ItemStack rod, @NotNull Map<String, Augment> augments, @NotNull List<ProcessedFish> sold) {
+    public RodCastEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper) {
         super(who, false);
-
-        this.rod = rod;
-        this.augments = augments;
-        this.sold = sold;
-        this.baseMoney = this.sold.stream().mapToDouble(value -> value.tier().getSellMoney() * value.amount()).sum();
-        this.money = baseMoney;
+        this.wrapper = wrapper;
     }
 
-    public @NotNull Map<String, Augment> getAugments() {
-        return augments;
+    public ItemStack getRod() {
+        return this.player.getInventory().getItem(this.wrapper.getHandSlot());
     }
 
-    public @Nullable ItemStack getRod() {
-        return rod;
+    public FishHook getHook() {
+        return this.wrapper.getHook();
     }
 
-    public @NotNull List<ProcessedFish> getSold() {
-        return sold;
+    public Map<String, Augment> getAugments() {
+        return this.wrapper.getAugments();
     }
 
-    public double getBaseMoney() {
-        return baseMoney;
+    public Totem getTotem() {
+        return this.wrapper.getTotem();
     }
 
-    public double getMoney() {
-        return money;
-    }
-
-    public void setMoney(double money) {
-        this.money = money;
+    /**
+     * Get the overarching fish event wrapper for all custom fish events
+     *
+     * @return The fish event wrapper
+     */
+    public FishEventWrapper getWrapper() {
+        return wrapper;
     }
 
     /**

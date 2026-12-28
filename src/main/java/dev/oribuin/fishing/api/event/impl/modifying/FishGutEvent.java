@@ -1,45 +1,42 @@
-package dev.oribuin.fishing.api.event.impl;
+package dev.oribuin.fishing.api.event.impl.modifying;
 
-import dev.oribuin.fishing.model.augment.Augment;
+import dev.oribuin.fishing.api.event.FishEventWrapper;
+import dev.oribuin.fishing.api.event.FishingEvent;
 import dev.oribuin.fishing.model.fish.ProcessedFish;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 
-public class FishGutEvent extends PlayerEvent implements Cancellable {
+/**
+ * Create a new event for when a player guts a fish for the entropy
+ */
+public class FishGutEvent extends FishingEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
-    private final @Nullable ItemStack rod;
-    private final @NotNull Map<String, Augment> augments;
     private final @NotNull List<ProcessedFish> gutted;
     private final int baseEntropy;
     private int entropy;
     private boolean cancelled;
 
-    public FishGutEvent(@NotNull Player who, @Nullable ItemStack rod, @NotNull Map<String, Augment> augments, @NotNull List<ProcessedFish> gutted) {
-        super(who, false);
-
-        this.rod = rod;
-        this.augments = augments;
+    /**
+     * Creates a fish gutting event that listens for when a player has gutted a collection of fish
+     *
+     * @param who     The {@link Player} who gutted the fish
+     * @param wrapper The {@link FishEventWrapper} which stores all potentially relevant fishing data
+     * @param gutted  The list of {@link ProcessedFish} fish which are being gutted
+     */
+    public FishGutEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper, @NotNull List<ProcessedFish> gutted) {
+        super(who, false, wrapper);
         this.gutted = gutted;
-        this.baseEntropy = this.gutted.stream()
-                .filter(Objects::nonNull)
-                .mapToInt(value -> value.tier().getGutEntropy() * value.amount())
-                .sum();
+        this.baseEntropy = this.gutted.stream().mapToInt(x -> x.tier().getGutEntropy() * x.amount()).sum();
         this.entropy = this.baseEntropy;
+        
+        // TODO: Apply gut modifiers to the outcome
     }
 
-    public @NotNull Map<String, Augment> getAugments() {
-        return augments;
-    }
 
     public @NotNull List<ProcessedFish> getGutted() {
         return gutted;
@@ -55,10 +52,6 @@ public class FishGutEvent extends PlayerEvent implements Cancellable {
 
     public void setEntropy(int entropy) {
         this.entropy = entropy;
-    }
-
-    public @Nullable ItemStack getRod() {
-        return rod;
     }
 
     /**

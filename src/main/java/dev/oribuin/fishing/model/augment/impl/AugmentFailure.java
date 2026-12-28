@@ -1,7 +1,7 @@
 package dev.oribuin.fishing.model.augment.impl;
 
 import com.jeff_media.morepersistentdatatypes.DataType;
-import dev.oribuin.fishing.api.event.impl.FailCatchEvent;
+import dev.oribuin.fishing.api.event.impl.catching.FailCatchEvent;
 import dev.oribuin.fishing.config.TextMessage;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.storage.util.KeyRegistry;

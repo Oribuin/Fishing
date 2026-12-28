@@ -1,29 +1,23 @@
-package dev.oribuin.fishing.api.event.impl;
+package dev.oribuin.fishing.api.event.impl.catching;
 
 import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.api.event.FishEventWrapper;
-import dev.oribuin.fishing.model.augment.Augment;
+import dev.oribuin.fishing.api.event.FishingEvent;
 import dev.oribuin.fishing.model.fish.Fish;
 import dev.oribuin.fishing.model.fish.Tier;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
 import org.bukkit.event.player.PlayerFishEvent;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.Map;
 
 /**
  * The event that is fired once a player has caught a fish. This event will be used to modify the rewards and the fish itself.
  */
-public class FishCatchEvent extends PlayerEvent implements Cancellable {
+public class FishCatchEvent extends FishingEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
-    private final FishEventWrapper wrapper;
     private @NotNull Fish fish;
     private int entropy;
     private int fishExp;
@@ -35,59 +29,21 @@ public class FishCatchEvent extends PlayerEvent implements Cancellable {
      * Use this to change how much entropy / xp is earned from the fish.
      *
      * @param who     The {@link Player} who caught the fish
-     * @param wrapper The fishing event stuff
+     * @param wrapper The {@link FishEventWrapper} which stores all potentially relevant fishing data
      * @param fish    The {@link Fish} that was caught
      *
      * @see dev.oribuin.fishing.listener.FishListener#onFish(PlayerFishEvent) Where the event is called
      */
     public FishCatchEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper, @NotNull Fish fish) {
-        super(who, !Bukkit.isPrimaryThread());
-        this.wrapper = wrapper;
+        super(who, !Bukkit.isPrimaryThread(), wrapper);
         this.fish = fish;
         this.cancelled = false;
 
         // Set the base values for the fish
-        Tier tier = FishingPlugin.get().getTierManager().get(this.fish.getTier());
+        Tier tier = FishingPlugin.get().getTierManager().getTier(this.fish.getTier());
         this.entropy = tier.getCatchEntropy();
         this.fishExp = tier.getCatchExperience();
         this.naturalExp = tier.getNaturalExperience();
-    }
-
-    /**
-     * Get the overarching fish event wrapper for all custom fish events
-     *
-     * @return The fish event wrapper
-     */
-    public FishEventWrapper getWrapper() {
-        return wrapper;
-    }
-
-    /**
-     * The list of every {@link Augment} used on the fishing rod used to catch the fish.
-     *
-     * @return The list of augments and the level of the augment
-     */
-    public Map<String, Augment> getAugments() {
-        return this.wrapper.augments();
-    }
-
-    /**
-     * The fishing rod the player is using to catch the fish
-     * -
-     *
-     * @return The fishing rod {@link ItemStack}
-     */
-    public @NotNull ItemStack getRod() {
-        return this.wrapper.rod();
-    }
-
-    /**
-     * The fishhook entity the player is using to catch the fish
-     *
-     * @return The {@link FishHook} entity
-     */
-    public @NotNull FishHook getHook() {
-        return this.wrapper.hook();
     }
 
     /**

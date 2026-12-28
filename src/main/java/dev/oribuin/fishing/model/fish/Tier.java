@@ -5,6 +5,7 @@ import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.util.Placeholders;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.Material;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -63,6 +64,17 @@ public class Tier {
     public Tier(File config) {
         this();
         this.configHandler = new ConfigHandler<>(Tier.class, config);
+    }
+
+    /**
+     * Check two tiers against each other to find out which one is rarer
+     *
+     * @param tier The tier to check against
+     *
+     * @return The chance to check
+     */
+    public boolean isRarer(@NotNull Tier tier) {
+        return this.chance <= tier.getChance();
     }
 
     public Placeholders getPlaceholders() {

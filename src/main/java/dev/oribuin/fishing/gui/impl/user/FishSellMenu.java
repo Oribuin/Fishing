@@ -1,16 +1,15 @@
 package dev.oribuin.fishing.gui.impl.user;
 
 import dev.oribuin.fishing.FishingPlugin;
-import dev.oribuin.fishing.api.event.impl.FishSellEvent;
+import dev.oribuin.fishing.api.event.impl.modifying.FishSellEvent;
 import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.config.impl.Settings;
-import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.gui.GuiConfig;
 import dev.oribuin.fishing.gui.MenuItem;
 import dev.oribuin.fishing.gui.PluginMenu;
-import dev.oribuin.fishing.manager.TierManager;
+import dev.oribuin.fishing.manager.FishManager;
 import dev.oribuin.fishing.model.augment.Augment;
 import dev.oribuin.fishing.model.economy.CurrencyRegistry;
 import dev.oribuin.fishing.model.fish.Fish;
@@ -125,11 +124,11 @@ public class FishSellMenu extends PluginMenu<Gui, FishSellMenu.Config> {
             }
 
             // make sure that shit is GONE
-            TierManager tierManager = this.plugin.getTierManager();
+            FishManager fishManager = this.plugin.getTierManager();
             target.forEach(fish -> fish.stack().setAmount(0));
             config.getSellSlots().forEach(integer -> {
                 ItemStack item = gui.getInventory().getItem(integer);
-                if (tierManager.isFish(item)) gui.getInventory().setItem(0, null);
+                if (fishManager.isFish(item)) gui.getInventory().setItem(0, null);
             });
 
             event.getWhoClicked().closeInventory(PLUGIN);

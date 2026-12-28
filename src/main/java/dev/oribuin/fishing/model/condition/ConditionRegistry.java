@@ -1,7 +1,7 @@
 package dev.oribuin.fishing.model.condition;
 
 import dev.oribuin.fishing.api.event.FishEventWrapper;
-import dev.oribuin.fishing.api.event.impl.ConditionCheckEvent;
+import dev.oribuin.fishing.api.event.impl.catching.ConditionCheckEvent;
 import dev.oribuin.fishing.model.condition.impl.AugmentCondition;
 import dev.oribuin.fishing.model.condition.impl.BiomeCondition;
 import dev.oribuin.fishing.model.condition.impl.BoatCondition;
@@ -94,12 +94,12 @@ public class ConditionRegistry {
             }
 
             // Check the condition
-            boolean result = condition.check(fish, wrapper.player(), wrapper.rod(), wrapper.hook());
-            ConditionCheckEvent event = new ConditionCheckEvent(wrapper.player(), wrapper, condition, result);
+            boolean result = condition.check(fish, wrapper.getPlayer(), wrapper.getRod(), wrapper.getHook());
+            ConditionCheckEvent event = new ConditionCheckEvent(wrapper.getPlayer(), wrapper, condition, result);
             event.callEvent(); // Call the event
 
             if (event.isCancelled()) continue;
-            if (!event.result()) return false;
+            if (!event.getResult()) return false;
         }
 
         return true;

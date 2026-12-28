@@ -1,6 +1,5 @@
 package dev.oribuin.fishing;
 
-import com.sun.jdi.connect.Connector;
 import dev.oribuin.fishing.config.ConfigLoader;
 import dev.oribuin.fishing.config.impl.DatabaseSettings;
 import dev.oribuin.fishing.config.impl.LootConfig;
@@ -18,10 +17,9 @@ import dev.oribuin.fishing.manager.CommandManager;
 import dev.oribuin.fishing.manager.DataManager;
 import dev.oribuin.fishing.manager.MenuManager;
 import dev.oribuin.fishing.manager.RodManager;
-import dev.oribuin.fishing.manager.TierManager;
+import dev.oribuin.fishing.manager.FishManager;
 import dev.oribuin.fishing.manager.TotemManager;
 import dev.oribuin.fishing.model.totem.upgrade.TotemUpgradeRegistry;
-import net.minecraft.commands.Commands;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -33,7 +31,7 @@ public class FishingPlugin extends JavaPlugin {
     private CommandManager commandManager;
     private DataManager dataManager;
     private MenuManager menuManager;
-    private TierManager tierManager;
+    private FishManager fishManager;
     private TotemManager totemManager;
     private RodManager rodManager;
 
@@ -52,7 +50,7 @@ public class FishingPlugin extends JavaPlugin {
         // Load the plugin managers
         this.commandManager = new CommandManager(this);
         this.dataManager = new DataManager(this);
-        this.tierManager = new TierManager(this);
+        this.fishManager = new FishManager(this);
         this.augmentManager = new AugmentManager(this);
         this.totemManager = new TotemManager(this);
         this.rodManager = new RodManager(this);
@@ -74,7 +72,7 @@ public class FishingPlugin extends JavaPlugin {
         this.configLoader.reload();
         this.dataManager.reload(this);
         this.commandManager.reload(this);
-        this.tierManager.reload(this);
+        this.fishManager.reload(this);
         this.augmentManager.reload(this);
         this.totemManager.reload(this);
         this.rodManager.reload(this);
@@ -91,8 +89,8 @@ public class FishingPlugin extends JavaPlugin {
         return totemManager;
     }
 
-    public TierManager getTierManager() {
-        return tierManager;
+    public FishManager getTierManager() {
+        return fishManager;
     }
 
     public CommandManager getCommandManager() {

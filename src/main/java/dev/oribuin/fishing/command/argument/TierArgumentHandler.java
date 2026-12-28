@@ -27,7 +27,7 @@ public class TierArgumentHandler implements ArgumentParser<CommandSender, Tier> 
             @NotNull CommandInput commandInput
     ) {
         String input = commandInput.peekString();
-        Tier tier = FishingPlugin.get().getTierManager().get(input);
+        Tier tier = FishingPlugin.get().getTierManager().getTier(input);
         commandInput.readString();
         if (input.isEmpty() || tier == null)
             return ArgumentParseResult.failure(new TierParserException(input, commandContext));

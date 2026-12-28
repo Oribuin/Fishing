@@ -1,7 +1,7 @@
 package dev.oribuin.fishing.model.condition;
 
 import dev.oribuin.fishing.api.event.FishEventWrapper;
-import dev.oribuin.fishing.api.event.impl.ConditionCheckEvent;
+import dev.oribuin.fishing.api.event.impl.catching.ConditionCheckEvent;
 import dev.oribuin.fishing.model.fish.Fish;
 import dev.oribuin.fishing.util.Placeholders;
 import org.bukkit.entity.FishHook;
