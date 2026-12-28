@@ -236,6 +236,7 @@ public class FishManager implements Manager {
     public @Nullable Fish generateFish(@NotNull FishEventWrapper wrapper) {
         PreFishGenerateEvent generateEvent = new PreFishGenerateEvent(wrapper.getPlayer(), wrapper);
         generateEvent.callEvent();
+        wrapper.handleEvent(generateEvent);
         if (generateEvent.isCancelled()) return null;
 
         double random = ThreadLocalRandom.current().nextDouble(0, 1);
@@ -253,7 +254,7 @@ public class FishManager implements Manager {
 
             // TODO: Make ModifyTargets.CATCH_LUCK actually increase this instead of doing it manually
             double tierChance = tier.getChance() / 100; // e.g. 60.0% -> 0.6%
-            double chance = Math.min(1.0, tierChance * modifier);
+            double chance = Math.min(1.0, tierChance + tierChance * modifier);
             tierChances.put(tier, chance);
         }
         // endregion

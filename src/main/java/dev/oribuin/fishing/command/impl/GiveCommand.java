@@ -91,7 +91,7 @@ public class GiveCommand implements FishCommand {
             return;
         }
 
-        target.give(List.of(item.asQuantity(amount)), true);
+        target.give(List.of(item.asQuantity(Math.min(amount, item.getMaxStackSize()))), true);
         PluginMessages.get().getGivenItem().send(sender,
                 "target", target.getName(),
                 "amount", amount,

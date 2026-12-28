@@ -12,6 +12,7 @@ import dev.oribuin.fishing.model.augment.impl.AugmentFrenzy;
 import dev.oribuin.fishing.model.augment.impl.AugmentGenius;
 import dev.oribuin.fishing.model.augment.impl.AugmentIndulge;
 import dev.oribuin.fishing.model.augment.impl.AugmentIntuition;
+import dev.oribuin.fishing.model.augment.impl.AugmentLucky;
 import dev.oribuin.fishing.model.augment.impl.AugmentRainDance;
 import dev.oribuin.fishing.model.loot.LootRegistry;
 import dev.oribuin.fishing.util.FishUtils;
@@ -70,6 +71,7 @@ public class AugmentManager implements Manager {
         register("indulge", AugmentIndulge.class);
         register("intuition", AugmentIntuition.class);
         //        register(AugmentMakeItRain::new); // TODO: Redo
+        register("lucky", AugmentLucky.class);
         register("rain_dance", AugmentRainDance.class);
 
         this.plugin.getLogger().info("Loaded a total of [" + augments.size() + "] augments into the plugin");

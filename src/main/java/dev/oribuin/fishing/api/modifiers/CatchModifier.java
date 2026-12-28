@@ -53,4 +53,14 @@ public class CatchModifier<T> {
         return this;
     }
 
+    @Override
+    public String toString() {
+        return "CatchModifier{" +
+               "target=" + target +
+               ", increase=" + increase +
+               ", operation=" + operation +
+               ", conditions=" + conditions +
+               ", source=" + source +
+               '}';
+    }
 }
