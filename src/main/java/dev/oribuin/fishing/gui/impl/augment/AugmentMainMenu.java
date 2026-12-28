@@ -1,8 +1,6 @@
 package dev.oribuin.fishing.gui.impl.augment;
 
 import dev.oribuin.fishing.FishingPlugin;
-import dev.oribuin.fishing.config.TextMessage;
-import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.gui.GuiConfig;
 import dev.oribuin.fishing.gui.MenuItem;
@@ -23,11 +21,11 @@ import static dev.oribuin.fishing.config.item.ConstructType.TOOLTIP;
 import static dev.oribuin.fishing.config.item.component.TooltipItemType.HIDDEN;
 
 public class AugmentMainMenu extends PluginMenu<Gui, AugmentMainMenu.Config> {
-    
+
     /**
      * Creates a new menu for the plugin to use
      *
-     * @param plugin      The plugin instance
+     * @param plugin The plugin instance
      */
     public AugmentMainMenu(FishingPlugin plugin, @NotNull Player player) {
         super(plugin, Config.class);
@@ -41,7 +39,7 @@ public class AugmentMainMenu extends PluginMenu<Gui, AugmentMainMenu.Config> {
                 .build();
 
         this.setDummyIcons(placeholders);
-        
+
         // TODO: Augment Applying Menu
         // TODO: Augment Codex Menu
         // TODO: Augment Upgrading
@@ -64,7 +62,7 @@ public class AugmentMainMenu extends PluginMenu<Gui, AugmentMainMenu.Config> {
     @ConfigSerializable
     @SuppressWarnings({ "FieldMayBeFinal", "FieldCanBeLocal" })
     public static class Config extends GuiConfig {
-        
+
         public Config() {
             this.title = "Fishing | Augments";
             this.rows = 5;

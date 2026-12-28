@@ -73,7 +73,7 @@ public class EquippableItemType implements ConstructComponent<Equippable> {
     @Nullable
     public Equippable establish() {
         if (this.slot == null) return null;
-        
+
         Equippable.Builder builder = Equippable.equippable(this.slot);
         if (this.swappable != null) builder.swappable(this.swappable);
         if (this.damageable != null) builder.damageOnHurt(this.damageable);
@@ -82,6 +82,7 @@ public class EquippableItemType implements ConstructComponent<Equippable> {
         // TODO: Asset ID & Camera
         return builder.build();
     }
+
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *

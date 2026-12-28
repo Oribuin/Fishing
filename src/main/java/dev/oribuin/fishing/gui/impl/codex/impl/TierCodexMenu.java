@@ -43,7 +43,7 @@ public class TierCodexMenu extends BasicCodexMenu<Tier, TierCodexMenu.Config> {
      */
     @Override
     public List<Tier> getContent() {
-        return new ArrayList<>(this.plugin.getTierManager().getTiers().values())
+        return new ArrayList<>(this.plugin.getFishManager().getTiers().values())
                 .stream()
                 .sorted(Comparator.comparingDouble(Tier::getChance).reversed())
                 .toList();

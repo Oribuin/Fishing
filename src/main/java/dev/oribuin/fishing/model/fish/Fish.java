@@ -72,7 +72,7 @@ public class Fish {
             return this.itemStack.clone();
 
         // Get the tier of the fish
-        Tier fishTier = FishingPlugin.get().getTierManager().getTier(this.tier);
+        Tier fishTier = FishingPlugin.get().getFishManager().getTier(this.tier);
         if (fishTier == null) return null;
 
         // Add all the information to the item stack
@@ -101,7 +101,7 @@ public class Fish {
 
     @NotNull
     public Tier getTierInstance() {
-        return FishingPlugin.get().getTierManager().getTier(this.tier);
+        return FishingPlugin.get().getFishManager().getTier(this.tier);
     }
 
     public Placeholders getPlaceholders() {

@@ -69,7 +69,7 @@ public class AugmentRainDance extends Augment {
         if (this.random.nextDouble(100) <= chance) return;
 
         int fishCaught = this.minimumFish + (int) (Math.random() * (this.maximumFish - this.minimumFish));
-        event.setAmountToCatch(event.getAmountToCatch() + fishCaught);
+        event.setCatchAttempts(Math.min(3, event.getCatchAttempts() + fishCaught));
     }
-    
+
 }

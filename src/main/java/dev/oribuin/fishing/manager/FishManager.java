@@ -6,8 +6,10 @@ import dev.oribuin.fishing.api.event.impl.catching.FishCatchEvent;
 import dev.oribuin.fishing.api.event.impl.catching.FishGenerateEvent;
 import dev.oribuin.fishing.api.event.impl.catching.InitialFishCatchEvent;
 import dev.oribuin.fishing.api.event.impl.catching.PreFishGenerateEvent;
+import dev.oribuin.fishing.api.modifiers.CatchModifier;
 import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.config.impl.Settings;
+import dev.oribuin.fishing.model.condition.ConditionRegistry;
 import dev.oribuin.fishing.model.fish.Fish;
 import dev.oribuin.fishing.model.fish.Tier;
 import dev.oribuin.fishing.model.fisher.Fisher;
@@ -148,19 +150,30 @@ public class FishManager implements Manager {
      *
      * @param event The catching event
      */
-    private void catchNewFish(@NotNull PlayerFishEvent event, @NotNull FishEventWrapper wrapper) {
+    public void catchNewFish(@NotNull PlayerFishEvent event, @NotNull FishEventWrapper wrapper) {
         // If caught no fish, do nothing
         List<Fish> caught = new ArrayList<>();
         InitialFishCatchEvent catchEvent = new InitialFishCatchEvent(event.getPlayer(), wrapper);
 
         // Run the augments onInitialCatch method
+        catchEvent.callEvent();
         wrapper.handleEvent(catchEvent);
 
         // Cancel the event if it is cancelled
         if (catchEvent.isCancelled()) return;
 
-        for (int i = 0; i < catchEvent.getAmountToCatch(); i++) {
-            caught.add(this.generateFish(wrapper));
+        for (int i = 0; i < catchEvent.getCatchAttempts(); i++) {
+            Fish generated = this.generateFish(wrapper);
+            if (generated == null) continue;
+
+            // Call the event to modify the amount of fish being caught, maybe merge into FishManager#generateFish
+
+            FishGenerateEvent generateEvent = new FishGenerateEvent(event.getPlayer(), wrapper, generated, 1);
+            generateEvent.callEvent();
+            wrapper.handleEvent(generateEvent);
+
+            if (generateEvent.isCancelled()) continue;
+            for (int count = 0; count < generateEvent.getAmount(); count++) caught.add(generated);
         }
 
         // Add the fish into the player inventory
@@ -198,7 +211,7 @@ public class FishManager implements Manager {
         // TODO: increase fisher's total statistics
 
         // Increase fishing rod statistics
-        if (Settings.get().isRodStatistics()) {
+        if (Settings.get().isRodStatistics() && wrapper.getRod() != null) {
             this.plugin.getRodManager().incrementStatistic(
                     wrapper.getRod(),
                     STAT_ROD_CAUGHT,
@@ -223,53 +236,43 @@ public class FishManager implements Manager {
     public @Nullable Fish generateFish(@NotNull FishEventWrapper wrapper) {
         PreFishGenerateEvent generateEvent = new PreFishGenerateEvent(wrapper.getPlayer(), wrapper);
         generateEvent.callEvent();
-
         if (generateEvent.isCancelled()) return null;
 
-        // how the fuck are chance systems supposed to work again....
-        double random = ThreadLocalRandom.current().nextDouble(100);
+        double random = ThreadLocalRandom.current().nextDouble(0, 1);
 
-        // could I just do it like rarity with modifiers?
-        // random = number from 0-100, how many decimals I don't know
+        // region Modify the tier chances with event modifiers
+        Map<Tier, Double> tierChances = new HashMap<>();
+        for (Tier tier : this.tiers.values()) {
+            double modifier = 0.0;
 
-        List<Tier> rarestTiers = this.tiers.values()
+            // TODO: Allow modifiers to stack multiplicative or diminishingly: x2 + + x1.0 + x0.5 = x3.5 vs x2 + x2 + x1 + x0.5 = x2.75
+            for (CatchModifier<Tier> catchModifier : generateEvent.getModifiers()) {
+                if (!generateEvent.isModifierAccepted(tier)) continue;
+                modifier += catchModifier.getIncrease(); // todo: sort modifiers by highest increase, config option whether it should be multiplicative or diminishing
+            }
+
+            // TODO: Make ModifyTargets.CATCH_LUCK actually increase this instead of doing it manually
+            double tierChance = tier.getChance() / 100; // e.g. 60.0% -> 0.6%
+            double chance = Math.min(1.0, tierChance * modifier);
+            tierChances.put(tier, chance);
+        }
+        // endregion
+        // region Check whether the player has caught within that tier rarity and select a random fish
+        List<Map.Entry<Tier, Double>> rarestTiers = tierChances.entrySet()
                 .stream()
-                .sorted(Comparator.comparingDouble(Tier::getChance))
+                .sorted(Comparator.comparingDouble(Map.Entry::getValue))
                 .toList();
 
-        // Apply chance modifiers to tier
-        for (Tier tier : rarestTiers) {
-            double tierChance = tier.getChance();
-            // do all conditions match? how migrate from tier to fish? blah
-            double modifier = generateEvent.getModifiers().stream()
-                    .filter(x -> condition check)
-                    .mapToInt(x -> x.getIncrease()) // how make stack diminishingly?
-                    .sum();
-            double chance = Math.min(1.0, tierChance * modifier);
-            if (random > chance) continue; // no fish for you
+        for (Map.Entry<Tier, Double> entry : rarestTiers) {
+            if (random > entry.getValue()) continue; // no fish for you
+
+            List<Fish> available = new ArrayList<>(entry.getKey().getFish().values());
+            available.removeIf(x -> !ConditionRegistry.check(x, wrapper));
+
+            // TODO: Specific fish catch modifiers (split chance = size / 100)
+            return available.get(FishUtils.RANDOM.nextInt(available.size()));
         }
-
-
-        //         // Obtain the quality of the
-        //        double newChance = this.baseChance + this.chanceIncreases
-        //                .stream()
-        //                .mapToDouble(Double::doubleValue)
-        //                .sum();
-        //
-        //        Tier quality = tierProvider.selectTier(newChance);
-        //        if (quality == null) return;
-        //
-        //        // Make sure the quality is not null
-        //        List<Fish> canCatch = quality.getFish().values().stream()
-        //                .filter(x -> ConditionRegistry.check(x, wrapper))
-        //                .toList();
-        //
-        //        if (canCatch.isEmpty()) return;
-        //
-        //        // Pick a random fish from the list
-        //        int index = FishUtils.RANDOM.nextInt(canCatch.size());
-        //        this.fish = canCatch.get(index);
-
+        // endregion
         return null;
     }
 
@@ -285,7 +288,7 @@ public class FishManager implements Manager {
         Fisher fisher = this.plugin.getDataManager().get(target.getUniqueId());
         if (fisher == null) return;
 
-        this.givePlayerFish(fish, target, wrapper.getHook().getLocation());
+        this.givePlayerFish(fish, target, wrapper.getHook() != null ? wrapper.getHook().getLocation() : target.getLocation());
     }
 
     /**

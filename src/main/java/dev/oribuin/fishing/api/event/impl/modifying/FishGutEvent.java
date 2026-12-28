@@ -33,7 +33,7 @@ public class FishGutEvent extends FishingEvent implements Cancellable {
         this.gutted = gutted;
         this.baseEntropy = this.gutted.stream().mapToInt(x -> x.tier().getGutEntropy() * x.amount()).sum();
         this.entropy = this.baseEntropy;
-        
+
         // TODO: Apply gut modifiers to the outcome
     }
 

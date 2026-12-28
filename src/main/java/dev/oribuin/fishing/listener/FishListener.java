@@ -4,10 +4,8 @@ import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.api.event.FishEventWrapper;
 import dev.oribuin.fishing.api.event.impl.catching.FailCatchEvent;
 import dev.oribuin.fishing.api.event.impl.catching.FishBiteEvent;
-import dev.oribuin.fishing.api.event.impl.catching.FishGenerateEvent;
 import dev.oribuin.fishing.api.event.impl.catching.RodCastEvent;
 import dev.oribuin.fishing.model.augment.Augment;
-import dev.oribuin.fishing.model.fish.Fish;
 import dev.oribuin.fishing.model.totem.Totem;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
@@ -64,7 +62,7 @@ public class FishListener implements Listener {
                             eventWrapper,
                             event
                     );
-            case CAUGHT_FISH -> this.catchNewFish(event, eventWrapper);
+            case CAUGHT_FISH -> this.plugin.getFishManager().catchNewFish(event, eventWrapper);
         }
 
     }
@@ -86,27 +84,6 @@ public class FishListener implements Listener {
         if (event instanceof Cancellable cancellable) {
             fishEvent.setCancelled(cancellable.isCancelled());
         }
+
     }
-
-
-
-    /**
-     * Fires the {@link FishGenerateEvent} and returns the fish
-     * This generates its own fish that can be overridden by augments or other plugins.
-     *
-     * @param wrapper The fish event wrapper
-     *
-     * @return The fish the player caught
-     */
-    private Fish generateFish(FishEventWrapper wrapper) {
-        FishGenerateEvent event = new FishGenerateEvent(wrapper.getPlayer(), wrapper);
-        event.callEvent(); // Call the fish generation event
-
-        wrapper.handleEvent(event);
-        if (event.isCancelled()) return null;
-
-        event.generate();
-        return event.getFish();
-    }
-
 }

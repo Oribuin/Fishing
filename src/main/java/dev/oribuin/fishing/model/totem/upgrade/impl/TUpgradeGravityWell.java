@@ -47,7 +47,7 @@ public class TUpgradeGravityWell extends TotemUpgrade implements Toggleable, Tot
         Collection<Item> nearbyItems = position.getNearbyEntitiesByType(Item.class, radius, radius, radius, item -> {
             if (!this.onlyCustomFish) return true;
 
-            return FishingPlugin.get().getTierManager().isFish(item.getItemStack());
+            return FishingPlugin.get().getFishManager().isFish(item.getItemStack());
         });
 
         for (Item next : nearbyItems) {

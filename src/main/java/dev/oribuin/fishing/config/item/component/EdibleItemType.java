@@ -65,7 +65,7 @@ public class EdibleItemType implements ConstructComponent<FoodProperties> {
     @Override
     public @Nullable FoodProperties establish() {
         if (this.nutrition == null && this.saturation == null) return null;
-        
+
         FoodProperties.Builder properties = FoodProperties.food();
         if (this.nutrition != null) properties.nutrition(this.nutrition);
         if (this.saturation != null) properties.saturation(this.saturation);

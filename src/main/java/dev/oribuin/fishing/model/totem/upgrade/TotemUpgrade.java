@@ -2,7 +2,6 @@ package dev.oribuin.fishing.model.totem.upgrade;
 
 import dev.oribuin.fishing.api.event.FishEventHandler;
 import dev.oribuin.fishing.config.impl.PluginMessages;
-import dev.oribuin.fishing.config.item.ConstructComponent;
 import dev.oribuin.fishing.config.item.ConstructType;
 import dev.oribuin.fishing.config.item.ItemConstruct;
 import dev.oribuin.fishing.model.totem.Totem;

@@ -79,7 +79,7 @@ public class FishSellMenu extends PluginMenu<Gui, FishSellMenu.Config> {
                 ItemStack stack = inventory.getItem(slot);
                 if (stack == null || stack.getType().isAir()) continue;
 
-                Fish fish = this.plugin.getTierManager().getFish(stack);
+                Fish fish = this.plugin.getFishManager().getFish(stack);
                 if (fish == null) continue;
 
                 Tier tier = fish.getTierInstance();
@@ -124,7 +124,7 @@ public class FishSellMenu extends PluginMenu<Gui, FishSellMenu.Config> {
             }
 
             // make sure that shit is GONE
-            FishManager fishManager = this.plugin.getTierManager();
+            FishManager fishManager = this.plugin.getFishManager();
             target.forEach(fish -> fish.stack().setAmount(0));
             config.getSellSlots().forEach(integer -> {
                 ItemStack item = gui.getInventory().getItem(integer);
@@ -176,7 +176,7 @@ public class FishSellMenu extends PluginMenu<Gui, FishSellMenu.Config> {
                             return;
                         }
 
-                        Fish fish = this.plugin.getTierManager().getFish(stack);
+                        Fish fish = this.plugin.getFishManager().getFish(stack);
                         if (fish == null) {
                             CANCELLED.execute(event);
                             return;

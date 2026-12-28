@@ -30,7 +30,7 @@ public class ToolItemType implements ConstructComponent<Tool> {
     private @Nullable List<ToolRule> rules;
     private @Nullable Integer damagePerBlock;
     private @Nullable Float defaultSpeed;
-    
+
     /**
      * Create a new ToolStack object to store the tool information
      */
@@ -61,13 +61,13 @@ public class ToolItemType implements ConstructComponent<Tool> {
     @Override
     public @Nullable Tool establish() {
         if (this.rules == null || this.rules.isEmpty()) return null;
-        
+
         Tool.Builder properties = Tool.tool();
         properties.addRules(this.rules.stream().map(ToolRule::asComponent).toList());
-        
+
         if (this.defaultSpeed != null) properties.defaultMiningSpeed(this.defaultSpeed);
         if (this.damagePerBlock != null) properties.damagePerBlock(this.damagePerBlock);
-        
+
         return properties.build();
     }
 

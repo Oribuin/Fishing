@@ -3,7 +3,7 @@ package dev.oribuin.fishing.api.event.impl.catching;
 import dev.oribuin.fishing.api.event.FishEventWrapper;
 import dev.oribuin.fishing.api.event.FishingEvent;
 import dev.oribuin.fishing.api.modifiers.CatchModifier;
-import dev.oribuin.fishing.model.fish.Fish;
+import dev.oribuin.fishing.model.fish.Tier;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
@@ -12,7 +12,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Predicate;
 
 /**
  * This event is fired whenever the plugin attempts to generate a fish for a player.
@@ -20,8 +19,7 @@ import java.util.function.Predicate;
 public class PreFishGenerateEvent extends FishingEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
-    private final List<Predicate<Fish>> conditions;
-    private final List<CatchModifier<Double>> modifiers;
+    private final List<CatchModifier<Tier>> modifiers;
     private boolean cancelled;
 
     /**
@@ -35,10 +33,21 @@ public class PreFishGenerateEvent extends FishingEvent implements Cancellable {
     public PreFishGenerateEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper) {
         super(who, !Bukkit.isPrimaryThread(), wrapper);
         this.modifiers = new ArrayList<>();
-        this.conditions = new ArrayList<>();
     }
 
-    public List<CatchModifier<Double>> getModifiers() {
+    public void addModifier(@NotNull CatchModifier<Tier> modifier) {
+        this.modifiers.add(modifier);
+    }
+
+    public boolean isModifierAccepted(@NotNull Tier tier) {
+        return this.modifiers.stream().allMatch(x -> {
+            if (x.getConditions().isEmpty()) return true;
+
+            return x.getConditions().stream().allMatch(tierPredicate -> tierPredicate.test(tier));
+        });
+    }
+
+    public List<CatchModifier<Tier>> getModifiers() {
         return modifiers;
     }
 

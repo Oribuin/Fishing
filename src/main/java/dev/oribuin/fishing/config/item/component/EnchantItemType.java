@@ -43,7 +43,7 @@ public class EnchantItemType implements ConstructComponent<ItemEnchantments> {
         this.enchantments = new HashMap<>();
         enchantments.forEach((enchantment, integer) -> {
             if (this.enchantments == null) return;
-            
+
             // Add the enchantment to the map
             this.enchantments.put(enchantment.getKey().getNamespace(), integer);
         });
@@ -68,7 +68,7 @@ public class EnchantItemType implements ConstructComponent<ItemEnchantments> {
     @Override
     public @Nullable ItemEnchantments establish() {
         if (this.enchantments == null || this.enchantments.isEmpty()) return null;
-        
+
         Map<Enchantment, Integer> result = new HashMap<>();
         this.enchantments.forEach((namespace, integer) -> {
             NamespacedKey namespacedKey = NamespacedKey.fromString(namespace);
@@ -82,7 +82,7 @@ public class EnchantItemType implements ConstructComponent<ItemEnchantments> {
 
         return ItemEnchantments.itemEnchantments(result);
     }
-    
+
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *

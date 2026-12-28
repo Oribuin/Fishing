@@ -57,7 +57,7 @@ public final class TextureItemType implements ConstructComponent<ResolvableProfi
             default -> null;
         };
     }
-    
+
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *

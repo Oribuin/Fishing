@@ -33,7 +33,7 @@ public final class ModelItemType implements ConstructComponent<NamespacedKey> {
 
         return NamespacedKey.fromString(value);
     }
-    
+
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *

@@ -112,7 +112,7 @@ public class TooltipItemType implements ConstructComponent<TooltipDisplay> {
                 .hiddenComponents(hiddenTypes)
                 .build();
     }
-    
+
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *

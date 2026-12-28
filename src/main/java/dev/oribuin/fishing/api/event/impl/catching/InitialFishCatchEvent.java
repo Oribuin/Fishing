@@ -2,19 +2,12 @@ package dev.oribuin.fishing.api.event.impl.catching;
 
 import dev.oribuin.fishing.api.event.FishEventWrapper;
 import dev.oribuin.fishing.api.event.FishingEvent;
-import dev.oribuin.fishing.model.augment.Augment;
-import dev.oribuin.fishing.model.fish.Fish;
-import dev.oribuin.fishing.model.totem.Totem;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerFishEvent;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.Map;
 
 public class InitialFishCatchEvent extends FishingEvent implements Cancellable {
 

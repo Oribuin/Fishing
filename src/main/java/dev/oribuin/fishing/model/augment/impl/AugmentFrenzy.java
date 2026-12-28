@@ -30,7 +30,7 @@ public class AugmentFrenzy extends Augment {
 
     @Comment("The maximum fish to be spawned in")
     private final int maximumFish = 3;
-    
+
     /**
      * Create a new type of augment with a name and description.
      * <p>
@@ -63,7 +63,7 @@ public class AugmentFrenzy extends Augment {
         if (this.random.nextDouble(100) <= chance) return;
 
         int fishCaught = this.minimumFish + (int) (Math.random() * (this.maximumFish - this.minimumFish));
-        event.setAmountToCatch(event.getAmountToCatch() + fishCaught);
+        event.setCatchAttempts(Math.min(3, event.getCatchAttempts() + fishCaught));
     }
 
 }

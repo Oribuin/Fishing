@@ -40,7 +40,7 @@ public class FishCatchEvent extends FishingEvent implements Cancellable {
         this.cancelled = false;
 
         // Set the base values for the fish
-        Tier tier = FishingPlugin.get().getTierManager().getTier(this.fish.getTier());
+        Tier tier = FishingPlugin.get().getFishManager().getTier(this.fish.getTier());
         this.entropy = tier.getCatchEntropy();
         this.fishExp = tier.getCatchExperience();
         this.naturalExp = tier.getNaturalExperience();

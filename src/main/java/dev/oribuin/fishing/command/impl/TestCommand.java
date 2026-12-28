@@ -2,9 +2,7 @@ package dev.oribuin.fishing.command.impl;
 
 import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.command.FishCommand;
-import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.scheduler.PluginScheduler;
-import net.minecraft.core.SectionPos;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;

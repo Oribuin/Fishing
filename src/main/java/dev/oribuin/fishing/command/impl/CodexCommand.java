@@ -39,7 +39,7 @@ public class CodexCommand implements FishCommand {
         if (target == null) return;
         new CodexMainMenu(this.plugin, target).open(target);
     }
-    
+
     /**
      * Open the fish codex for a player
      *

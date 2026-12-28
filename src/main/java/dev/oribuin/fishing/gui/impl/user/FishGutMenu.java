@@ -1,6 +1,7 @@
 package dev.oribuin.fishing.gui.impl.user;
 
 import dev.oribuin.fishing.FishingPlugin;
+import dev.oribuin.fishing.api.event.FishEventWrapper;
 import dev.oribuin.fishing.api.event.impl.modifying.FishGutEvent;
 import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.config.impl.Settings;
@@ -16,6 +17,7 @@ import dev.oribuin.fishing.model.fish.Fish;
 import dev.oribuin.fishing.model.fish.ProcessedFish;
 import dev.oribuin.fishing.model.fish.Tier;
 import dev.oribuin.fishing.model.fisher.Fisher;
+import dev.oribuin.fishing.model.totem.Totem;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
 import dev.triumphteam.gui.guis.Gui;
@@ -78,7 +80,7 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
                 ItemStack stack = inventory.getItem(slot);
                 if (stack == null || stack.getType().isAir()) continue;
 
-                Fish fish = this.plugin.getTierManager().getFish(stack);
+                Fish fish = this.plugin.getFishManager().getFish(stack);
                 if (fish == null) continue;
 
                 Tier tier = fish.getTierInstance();
@@ -99,11 +101,20 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
             }
 
             Map<String, Augment> augments = plugin.getAugmentManager().getAugments(strongest);
+            Totem nearby = this.plugin.getTotemManager().getClosestActive(event.getWhoClicked().getLocation());
+
+            FishEventWrapper eventWrapper = new FishEventWrapper(
+                    (Player) event.getWhoClicked(),
+                    null,
+                    strongest,
+                    null,
+                    augments,
+                    nearby
+            );
 
             FishGutEvent gutEvent = new FishGutEvent(
                     (Player) event.getWhoClicked(),
-                    strongest,
-                    augments,
+                    eventWrapper,
                     target
             );
 
@@ -118,7 +129,7 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
             int totalFish = target.stream().mapToInt(ProcessedFish::amount).sum();
 
             // make sure that shit is GONE
-            FishManager fishManager = this.plugin.getTierManager();
+            FishManager fishManager = this.plugin.getFishManager();
             target.forEach(fish -> fish.stack().setAmount(0));
             config.getGuttingSlots().forEach(integer -> {
                 ItemStack item = gui.getInventory().getItem(integer);
@@ -169,7 +180,7 @@ public class FishGutMenu extends PluginMenu<Gui, FishGutMenu.Config> {
                             return;
                         }
 
-                        Fish fish = this.plugin.getTierManager().getFish(stack);
+                        Fish fish = this.plugin.getFishManager().getFish(stack);
                         if (fish == null) {
                             CANCELLED.execute(event);
                             return;

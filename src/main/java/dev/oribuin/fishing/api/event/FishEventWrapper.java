@@ -93,11 +93,6 @@ public final class FishEventWrapper {
                 .toList();
     }
 
-    public <T> T applyModifier(@NotNull ModifyTarget<T> target, T input) {
-        
-        return this.getModifier(target).forEach(x -> x.apply(input));
-    }
-
     /**
      * Register a new modifier to the event
      *
@@ -114,6 +109,8 @@ public final class FishEventWrapper {
      * @return Whether the hook is in rain or rain influenced
      */
     public boolean isHookInRain() {
+        if (this.hook == null) return false;
+
         boolean isInRain = this.hook.isInRain();
         if (isInRain) return true;
 
@@ -126,7 +123,7 @@ public final class FishEventWrapper {
      * @param hookInRain Whether the hook is in rain
      */
     public void setHookInRain(boolean hookInRain) {
-        this.hook.getPersistentDataContainer().set(KeyRegistry.RAIN_INFLUENCED, hookInRain);
+        if (this.hook != null) this.hook.getPersistentDataContainer().set(KeyRegistry.RAIN_INFLUENCED, hookInRain);
     }
 
     /**

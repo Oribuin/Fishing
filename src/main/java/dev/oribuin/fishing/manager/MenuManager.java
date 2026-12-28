@@ -16,7 +16,6 @@ import dev.oribuin.fishing.gui.impl.totem.TotemUpgradeMenu;
 import dev.oribuin.fishing.gui.impl.user.FishGutMenu;
 import dev.oribuin.fishing.gui.impl.user.FishMainMenu;
 import dev.oribuin.fishing.gui.impl.user.FishSellMenu;
-import dev.oribuin.fishing.model.totem.TotemPrivacy;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 

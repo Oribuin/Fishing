@@ -13,10 +13,11 @@ public interface ConstructComponent<T> {
      *
      * @return item component type
      */
-    @Nullable default T establish() {
+    @Nullable
+    default T establish() {
         return null;
     }
-    
+
     /**
      * Apply an {@link ConstructComponent} to an ItemStack
      *

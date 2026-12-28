@@ -21,7 +21,7 @@ public class FailCatchEvent extends FishingEvent implements Cancellable {
     public FailCatchEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper) {
         super(who, wrapper);
     }
-    
+
     /**
      * Get the handlers for this event class
      *

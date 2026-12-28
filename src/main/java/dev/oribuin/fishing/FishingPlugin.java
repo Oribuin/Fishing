@@ -15,9 +15,9 @@ import dev.oribuin.fishing.listener.TotemListeners;
 import dev.oribuin.fishing.manager.AugmentManager;
 import dev.oribuin.fishing.manager.CommandManager;
 import dev.oribuin.fishing.manager.DataManager;
+import dev.oribuin.fishing.manager.FishManager;
 import dev.oribuin.fishing.manager.MenuManager;
 import dev.oribuin.fishing.manager.RodManager;
-import dev.oribuin.fishing.manager.FishManager;
 import dev.oribuin.fishing.manager.TotemManager;
 import dev.oribuin.fishing.model.totem.upgrade.TotemUpgradeRegistry;
 import org.bukkit.plugin.PluginManager;
@@ -89,7 +89,7 @@ public class FishingPlugin extends JavaPlugin {
         return totemManager;
     }
 
-    public FishManager getTierManager() {
+    public FishManager getFishManager() {
         return fishManager;
     }
 

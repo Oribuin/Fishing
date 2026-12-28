@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public record ConstructType<T extends ConstructComponent<?>>(String identifier, Supplier<T> supplier) {
-    
+
     public static final Map<String, ConstructType<?>> REGISTRY = new HashMap<>();
     public static ConstructType<AttributeItemType> ATTRIBUTE = create("attribute", AttributeItemType::new);
     public static ConstructType<DyeItemType> DYED = create("dyed", DyeItemType::new);
@@ -36,13 +36,13 @@ public record ConstructType<T extends ConstructComponent<?>>(String identifier, 
     public T get() {
         return this.supplier.get();
     }
-    
+
     public T getAnd(Consumer<T> additional) {
         T result = this.supplier.get();
         additional.accept(result);
         return result;
     }
-    
+
     /**
      * Create a new construct type within the plugin to register
      *

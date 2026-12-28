@@ -37,7 +37,7 @@ public final class AttributeItemType implements ConstructComponent<ItemAttribute
     @Override
     public @Nullable ItemAttributeModifiers establish() {
         if (this.values == null || this.values.isEmpty()) return null;
-        
+
         NamespacedKey namespacedKey = NamespacedKey.fromString("item_construct", FishingPlugin.get());
         if (namespacedKey == null) return null;
 

@@ -27,7 +27,7 @@ public class FishArgumentHandler implements ArgumentParser<CommandSender, Fish> 
             @NotNull CommandInput commandInput
     ) {
         String input = commandInput.peekString();
-        Fish fish = FishingPlugin.get().getTierManager().getFish(input);
+        Fish fish = FishingPlugin.get().getFishManager().getFish(input);
         commandInput.readString();
         if (input.isEmpty() || fish == null)
             return ArgumentParseResult.failure(new FishParserException(input, commandContext));
@@ -38,7 +38,7 @@ public class FishArgumentHandler implements ArgumentParser<CommandSender, Fish> 
     @Override
     public @NotNull SuggestionProvider<CommandSender> suggestionProvider() {
         return SuggestionProvider.blocking((context, input) ->
-                FishingPlugin.get().getTierManager().getAllFish()
+                FishingPlugin.get().getFishManager().getAllFish()
                         .stream()
                         .map(x -> Suggestion.suggestion(x.getName()))
                         .toList()

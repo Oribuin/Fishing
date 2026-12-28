@@ -15,7 +15,7 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.DYED_COLOR;
 public class DyeItemType implements ConstructComponent<DyedItemColor> {
 
     private @Nullable Color color;
-    
+
     /**
      * Create a new ColoredStack object from a Color object
      */
@@ -40,7 +40,7 @@ public class DyeItemType implements ConstructComponent<DyedItemColor> {
     @Override
     public @Nullable DyedItemColor establish() {
         if (this.color == null) return null;
-        
+
         return DyedItemColor.dyedItemColor(this.color);
     }
 

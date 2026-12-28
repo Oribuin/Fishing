@@ -46,7 +46,7 @@ public class TUpgradeVacuum extends TotemUpgrade implements Toggleable, TotemTic
         Location position = totem.getPosition();
         Collection<Item> nearbyItems = position.getNearbyEntitiesByType(
                 Item.class, 3, 3, 3,
-                item -> FishingPlugin.get().getTierManager().isFish(item.getItemStack())
+                item -> FishingPlugin.get().getFishManager().isFish(item.getItemStack())
         );
 
 

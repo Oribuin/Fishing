@@ -45,7 +45,7 @@ public class CodexMainMenu extends PluginMenu<Gui, CodexMainMenu.Config> {
                 placeholders,
                 event -> new AugmentCodexMenu(this.plugin).open((Player) event.getWhoClicked())
         );
-        
+
         this.config.getFishTierInfo().place(
                 this.gui,
                 placeholders,

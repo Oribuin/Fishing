@@ -1,7 +1,5 @@
 package dev.oribuin.fishing.api.modifiers;
 
-import org.apache.commons.lang3.function.TriConsumer;
-
 import java.util.function.BiFunction;
 
 /**
@@ -12,5 +10,5 @@ import java.util.function.BiFunction;
  * @param <T>         The type of target
  */
 public record ModifyTarget<T>(Class<T> targetClass, BiFunction<Double, Operation, T> action) {
-    
+
 }
