@@ -38,6 +38,8 @@ Augments can be applied to fishing rods to grant them unique buffs to aid the us
 
 If an augment is applied to a rod and causes the slot capacity to be exceeded, It will not be allowed on the rod (If a player manages to apply an augment that exceeds the capacity, The augment cannot be used)
 
+Augments could be assigned a category (entropy boost, catch rate, catch frequency, experience boost) and have a defined limit of augments via category. This would create a more limited and clearly defined meta and less "build" variety, at the cost of being more easily balanceable (Not stacking tons of one boost at once)
+
 #### Augment Ideas
 
 - Biome Blend (Chance to ignore biome restrictions)
@@ -50,6 +52,22 @@ If an augment is applied to a rod and causes the slot capacity to be exceeded, I
 - Make It Rain (Chance to rain multiple fish on the player at once)
 - Rain Dance (While the weather is raining, allows the user to catch multiple fish at once)
 - Thunder (Chance to strike water causing all fish to be electrified, increasing sell value for a period of time)
+
+****
+**Seasonal Augment Ideas**
+
+Certain augments could be limited to seasonal events, This will need more dedicated, community oriented, events that are both intuitive and widely customisable to allow servers to dictate duration and balance.
+
+Seasonal based events can be quite restrictive and grant players "fomo", or be quite punishing to servers that by necessity reset frequently (Skyblock/Factions servers primarily). 
+
+- Spring Bloom (Consecutive low rarity fish catches grant you higher rarity fish luck)
+- April Showers (Increase entropy earned from fish caught in rain)
+- Four-Leaf Clover (Small chance to quadruple entropy from catch)
+- Pollination (Catching High Rarity fish grants nearby players a temporary luck boost)
+- Lotus Blossom (Occasionally spawns floating lotus that grants temporary fish luck boost)
+- After the rain (Grants fish catch luck for 5 minutes after rainfall)
+
+#### Thank you Atari for the ideas and names
 
 ### Totem
 
@@ -94,7 +112,25 @@ The tribe that fishes the most/reaches a certain goal in that season gains a boo
 
 - Players cannot switch their tribe mid-season
 - Duration of each season should be server defined along with cooldown
--
+
+#### Thank you Ernestyn for the initial idea
+
+### Fishing Pets
+
+A floating buff that follows the player that can be upgraded, showcased, customised and provides unique buffs to the fisher of various different types.
+
+- Pets must be fed to maintain their active buff, "fuel" should be reduced while the pet is being used
+- Pets should be a rare drop from custom mobs (kraken maybe...?)
+- Pets could have a happiness level that decreases when a caught pet is underutilised
+- Pets could have meal preferences for certain fish quality. (Fish cost should be relative to the buff)
+
+**Potential Buffs**
+
+- Reduces the time between each catch
+- Increases the rarity of the caught fish
+- Increases drop rate of custom mob loot (not including bosses because that would be busted)
+
+#### Thank you Ernestyn for the initial idea
 
 ****
 
