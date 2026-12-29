@@ -4,6 +4,7 @@ import dev.oribuin.fishing.FishingPlugin;
 import dev.oribuin.fishing.config.ConfigLoader;
 import dev.oribuin.fishing.config.impl.Settings;
 import dev.oribuin.fishing.model.augment.Augment;
+import dev.oribuin.fishing.model.augment.impl.AugmentAprilShowers;
 import dev.oribuin.fishing.model.augment.impl.AugmentBiomeBlend;
 import dev.oribuin.fishing.model.augment.impl.AugmentEnlightened;
 import dev.oribuin.fishing.model.augment.impl.AugmentFailure;
@@ -63,6 +64,7 @@ public class AugmentManager implements Manager {
     public void reload(@NotNull FishingPlugin plugin) {
         loader.reload();
         register("failure", AugmentFailure.class);
+        register("april_showers", AugmentAprilShowers.class);
         register("biome_blend", AugmentBiomeBlend.class);
         register("enlightened", AugmentEnlightened.class);
         register("fine_slicing", AugmentFineSlicing.class);
