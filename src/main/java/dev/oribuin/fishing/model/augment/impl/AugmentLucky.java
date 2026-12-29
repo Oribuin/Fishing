@@ -1,12 +1,9 @@
 package dev.oribuin.fishing.model.augment.impl;
 
-import dev.oribuin.fishing.api.event.impl.catching.FishCatchEvent;
-import dev.oribuin.fishing.api.event.impl.catching.InitialFishCatchEvent;
 import dev.oribuin.fishing.api.event.impl.catching.PreFishGenerateEvent;
 import dev.oribuin.fishing.api.modifiers.CatchModifier;
-import dev.oribuin.fishing.api.modifiers.ModifyTargets;
-import dev.oribuin.fishing.api.modifiers.Operation;
 import dev.oribuin.fishing.model.augment.Augment;
+import dev.oribuin.fishing.model.fish.Tier;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
 import org.jetbrains.annotations.NotNull;
@@ -15,14 +12,14 @@ import org.spongepowered.configurate.objectmapping.meta.Comment;
 
 
 /**
- * When it is raining, there is a chance to catch multiple fish in a single catch.
+ * Increases your chance of gaining higher quality fish
  */
 @ConfigSerializable
 public class AugmentLucky extends Augment {
 
     @Comment("The required formula for the augment to trigger")
     private final String formula = "<level> * 0.005"; // 0.005% per level
-    
+
     /**
      * Create a new type of augment with a name and description.
      * <p>
@@ -44,7 +41,7 @@ public class AugmentLucky extends Augment {
     public void onPreFishGenerate(@NotNull PreFishGenerateEvent event) {
         Placeholders plc = Placeholders.of("level", level);
         double increase = FishUtils.evaluate(plc.applyString(this.formula));
-        event.addModifier(new CatchModifier<>(ModifyTargets.CATCH_LUCK, increase, Operation.MULTIPLY).source(this));
+        event.addModifier(new CatchModifier<>(Tier.class, increase).source(this));
     }
-    
+
 }
