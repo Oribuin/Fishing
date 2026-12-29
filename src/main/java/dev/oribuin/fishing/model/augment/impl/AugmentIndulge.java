@@ -16,10 +16,10 @@ import org.spongepowered.configurate.objectmapping.meta.Comment;
 public class AugmentIndulge extends Augment {
 
     @Comment("The required formula for the augment to trigger")
-    private final String formula = "<level> * 0.15"; // 15% per level
+    private String formula = "<level> * 0.15"; // 15% per level
 
     @Comment("The amount of saturation that is given per fish caught")
-    private final float saturation = 5.0f;
+    private float saturation = 5.0f;
 
     /**
      * Create a new type of augment with a name and description.

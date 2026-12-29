@@ -23,13 +23,13 @@ public class AugmentFrenzy extends Augment {
     private static final Map<UUID, Long> ADDITIONAL = new HashMap<>();
 
     @Comment("The required formula for the augment to trigger")
-    private final String formula = "<level> * 0.05"; // 5% per level
+    private String formula = "<level> * 0.05"; // 5% per level
 
     @Comment("The minimum fish to be spawned in")
-    private final int minimumFish = 1;
+    private int minimumFish = 1;
 
     @Comment("The maximum fish to be spawned in")
-    private final int maximumFish = 3;
+    private int maximumFish = 3;
 
     /**
      * Create a new type of augment with a name and description.

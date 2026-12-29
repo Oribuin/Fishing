@@ -18,7 +18,7 @@ import org.spongepowered.configurate.objectmapping.meta.Comment;
 public class AugmentLucky extends Augment {
 
     @Comment("The required formula for the augment to trigger")
-    private final String formula = "<level> * 0.005"; // 0.005% per level
+    private String formula = "<level> * 0.005"; // 0.005% per level
 
     /**
      * Create a new type of augment with a name and description.

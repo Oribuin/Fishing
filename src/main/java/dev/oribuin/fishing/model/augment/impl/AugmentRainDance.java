@@ -25,16 +25,16 @@ public class AugmentRainDance extends Augment {
     private static final Map<UUID, Long> ADDITIONAL = new HashMap<>();
 
     @Comment("The required formula for the augment to trigger")
-    private final String formula = "<level> * 0.05"; // 5% per level
+    private String formula = "<level> * 0.05"; // 5% per level
 
     @Comment("The minimum fish to be spawned in")
-    private final int minimumFish = 1;
+    private int minimumFish = 1;
 
     @Comment("The maximum fish to be spawned in")
-    private final int maximumFish = 3;
+    private int maximumFish = 3;
 
     @Comment("The message sent when a player has caught additional fish")
-    private final TextMessage gotAdditional = TextMessage.ofActionBar("<#93bc80>[<white>Rain Dance granted you additional fish<#93bc80>]");
+    private TextMessage gotAdditional = TextMessage.ofActionBar("<#93bc80>[<white>Rain Dance granted you additional fish<#93bc80>]");
 
 
     /**
