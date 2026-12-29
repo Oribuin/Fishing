@@ -35,10 +35,22 @@ public class PreFishGenerateEvent extends FishingEvent implements Cancellable {
         this.modifiers = new ArrayList<>();
     }
 
+    /**
+     * Add a catch modifier to the entropy
+     *
+     * @param modifier The modifier to add
+     */
     public void addModifier(@NotNull CatchModifier<Tier> modifier) {
         this.modifiers.add(modifier);
     }
 
+    /**
+     * Check whether the modifier can be applied to the tier of fish
+     *
+     * @param tier The tier of fish to catch
+     *
+     * @return Whether the event modifiers can be applied to the mod
+     */
     public boolean isModifierAccepted(@NotNull Tier tier) {
         return this.modifiers.stream().allMatch(x -> {
             if (x.getConditions().isEmpty()) return true;

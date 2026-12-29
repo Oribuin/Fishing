@@ -1,52 +1,20 @@
 package dev.oribuin.fishing.api.event.impl.catching;
 
 import dev.oribuin.fishing.api.event.FishEventWrapper;
-import dev.oribuin.fishing.model.augment.Augment;
-import dev.oribuin.fishing.model.totem.Totem;
-import org.bukkit.entity.FishHook;
+import dev.oribuin.fishing.api.event.FishingEvent;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
-
-public class RodCastEvent extends PlayerEvent implements Cancellable {
+public class RodCastEvent extends FishingEvent implements Cancellable {
 
     private static final HandlerList HANDLERS = new HandlerList();
-    private final FishEventWrapper wrapper;
     private boolean cancelled;
 
     public RodCastEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper) {
-        super(who, false);
-        this.wrapper = wrapper;
-    }
-
-    public ItemStack getRod() {
-        return this.player.getInventory().getItem(this.wrapper.getHandSlot());
-    }
-
-    public FishHook getHook() {
-        return this.wrapper.getHook();
-    }
-
-    public Map<String, Augment> getAugments() {
-        return this.wrapper.getAugments();
-    }
-
-    public Totem getTotem() {
-        return this.wrapper.getTotem();
-    }
-
-    /**
-     * Get the overarching fish event wrapper for all custom fish events
-     *
-     * @return The fish event wrapper
-     */
-    public FishEventWrapper getWrapper() {
-        return wrapper;
+        super(who, !Bukkit.isPrimaryThread(), wrapper);
     }
 
     /**

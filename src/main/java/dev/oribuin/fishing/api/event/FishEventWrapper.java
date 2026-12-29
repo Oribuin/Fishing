@@ -65,7 +65,7 @@ public final class FishEventWrapper {
      * @param hook   The hook that was bitten by the fish
      * @param rod    The rod used to catch the fish
      */
-    public FishEventWrapper(Player player, ItemStack rod, EquipmentSlot slot, FishHook hook) {
+    public FishEventWrapper(@NotNull Player player, @NotNull ItemStack rod, @NotNull EquipmentSlot slot, @NotNull FishHook hook) {
         this(
                 player,
                 hook,
@@ -133,7 +133,7 @@ public final class FishEventWrapper {
      * @param <T>   The type of event being handled
      */
     public <T extends Event> void handleEvent(T event) {
-        if (this.augments != null && !this.augments.isEmpty()) {
+        if (!this.augments.isEmpty()) {
             this.augments.values().forEach(x -> x.handleEvent(event));
         }
 
