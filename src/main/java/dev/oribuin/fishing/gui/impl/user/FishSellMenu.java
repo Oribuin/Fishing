@@ -1,6 +1,7 @@
 package dev.oribuin.fishing.gui.impl.user;
 
 import dev.oribuin.fishing.FishingPlugin;
+import dev.oribuin.fishing.api.event.FishEventWrapper;
 import dev.oribuin.fishing.api.event.impl.modifying.FishSellEvent;
 import dev.oribuin.fishing.config.impl.PluginMessages;
 import dev.oribuin.fishing.config.impl.Settings;
@@ -16,6 +17,7 @@ import dev.oribuin.fishing.model.fish.Fish;
 import dev.oribuin.fishing.model.fish.ProcessedFish;
 import dev.oribuin.fishing.model.fish.Tier;
 import dev.oribuin.fishing.model.fisher.Fisher;
+import dev.oribuin.fishing.model.totem.Totem;
 import dev.oribuin.fishing.util.FishUtils;
 import dev.oribuin.fishing.util.Placeholders;
 import dev.triumphteam.gui.guis.Gui;
@@ -100,11 +102,20 @@ public class FishSellMenu extends PluginMenu<Gui, FishSellMenu.Config> {
             }
 
             Map<String, Augment> augments = plugin.getAugmentManager().getAugments(strongest);
+            Totem nearby = this.plugin.getTotemManager().getClosestActive(event.getWhoClicked().getLocation());
+
+            FishEventWrapper eventWrapper = new FishEventWrapper(
+                    (Player) event.getWhoClicked(),
+                    null,
+                    strongest,
+                    null,
+                    augments,
+                    nearby
+            );
 
             FishSellEvent sellEvent = new FishSellEvent(
                     (Player) event.getWhoClicked(),
-                    strongest,
-                    augments,
+                    eventWrapper,
                     target
             );
 

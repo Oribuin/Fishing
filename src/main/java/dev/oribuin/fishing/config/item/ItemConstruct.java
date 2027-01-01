@@ -295,9 +295,11 @@ public class ItemConstruct implements Cloneable {
         return this;
     }
 
-    public ItemConstruct setLore(List<String> preLore, List<String> additional) {
+    public ItemConstruct setLore(@NotNull List<String> preLore, @Nullable List<String> additional) {
         this.lore = new ArrayList<>(preLore);
-        this.lore.addAll(additional);
+        if (additional != null) {
+            this.lore.addAll(additional);
+        }
         return this;
     }
 

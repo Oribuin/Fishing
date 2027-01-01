@@ -269,6 +269,7 @@ public class FishManager implements Manager {
 
             List<Fish> available = new ArrayList<>(entry.getKey().getFish().values());
             available.removeIf(x -> !ConditionRegistry.check(x, wrapper));
+            if (available.isEmpty()) continue;
 
             // TODO: Specific fish catch modifiers (split chance = size / 100)
             return available.get(FishUtils.RANDOM.nextInt(available.size()));

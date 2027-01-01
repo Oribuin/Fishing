@@ -27,6 +27,7 @@ public class AugmentFourLeafClover extends Augment {
 
     @Comment("The message sent when a player has gained additional entropy")
     private TextMessage additional = new TextMessage(PREFIX + "Your Four-Leafed Clover has granted you x4 Entropy (<#93bc80>+<gain><white>)");
+
     /**
      * Create a new type of augment with a name and description.
      * <p>
@@ -56,5 +57,5 @@ public class AugmentFourLeafClover extends Augment {
         event.setCatchEntropy(event.getCatchEntropy() + increase);
         this.additional.send(event.getPlayer(), "gain", increase);
     }
-    
+
 }

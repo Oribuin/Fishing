@@ -44,11 +44,11 @@ public class AugmentAprilShowers extends Augment {
     @Override
     public void onFishCatch(@NotNull FishCatchEvent event) {
         if (event.getHook() == null) return;
-        
+
         // Do not run the augment if it's not raining
         boolean shouldApply = this.allowFalseRain ? event.getWrapper().isHookInRain() : event.getHook().isInRain();
         if (!shouldApply) return;
-        
+
         Placeholders plc = Placeholders.of("level", level, "entropy", event.getBaseCatchEntropy());
         double entropy = FishUtils.evaluate(plc.applyString(this.formula));
         event.setCatchEntropy((int) (event.getCatchEntropy() + entropy));

@@ -12,5 +12,5 @@ public enum Operation {
     /**
      * Multiply amount by this value, after adding 1 to it.
      */
-    MULTIPLY;
+    MULTIPLY
 }

@@ -1,6 +1,5 @@
 package dev.oribuin.fishing.api.modifiers;
 
-import dev.oribuin.fishing.model.fish.Fish;
 import dev.oribuin.fishing.model.fish.Tier;
 import dev.oribuin.fishing.model.fisher.Fisher;
 

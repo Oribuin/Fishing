@@ -26,7 +26,7 @@ public class CatchModifier<T> {
     public double getIncrease() {
         return increase;
     }
-    
+
     public List<Predicate<T>> getConditions() {
         return conditions;
     }
@@ -49,5 +49,5 @@ public class CatchModifier<T> {
         this.source = source;
         return this;
     }
-    
+
 }

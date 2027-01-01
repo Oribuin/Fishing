@@ -67,7 +67,6 @@ public interface FishingEvents {
      * The functionality provided when the plugin checks if a player could catch a fish. Use this to modify the outcome of the check
      * <p>
      * Use {@link ConditionCheckEvent#setResult(boolean)} change the result of the condition check
-     * Use {@link FishGenerateEvent#addIncrease(double)} to change the chances of catching a fish
      *
      * @param event The event that was called when the fish was gutted
      */

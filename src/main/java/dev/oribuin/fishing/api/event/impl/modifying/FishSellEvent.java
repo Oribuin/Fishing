@@ -17,13 +17,13 @@ public class FishSellEvent extends FishingEvent implements Cancellable {
     private final double baseMoney;
     private double money;
     private boolean cancelled;
-    
+
     /**
      * Creates a fish selling event that listens for when a player has sold a collection of fish
      *
      * @param who     The {@link Player} who sold the fish
      * @param wrapper The {@link FishEventWrapper} which stores all potentially relevant fishing data
-     * @param sold  The list of {@link ProcessedFish} fish which are being sold
+     * @param sold    The list of {@link ProcessedFish} fish which are being sold
      */
     public FishSellEvent(@NotNull Player who, @NotNull FishEventWrapper wrapper, @NotNull List<ProcessedFish> sold) {
         super(who, false, wrapper);
